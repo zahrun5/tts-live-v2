@@ -454,13 +454,6 @@ function Dashboard() {
   return (
     <div
       className="min-h-screen overflow-x-hidden bg-[#111827] text-gray-50"
-      onDoubleClick={(e) => {
-        // Ketuk 2x di area kosong dashboard: layar penuh / keluar,
-        // tanpa buka tab overlay. Abaikan ketuk di tombol/input/link.
-        if (e.target.closest('button, input, select, textarea, a, label, iframe')) return;
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-        else document.documentElement.requestFullscreen?.().catch(() => {});
-      }}
     >
       <nav className="border-b border-gray-700 bg-[#111827]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
@@ -882,14 +875,15 @@ function Dashboard() {
         {/* Link overlay + pratinjau */}
         <section className="mt-6 rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
           <h2 className="text-base font-bold">Overlay</h2>
-          <p className="mb-4 text-xs text-gray-400">Pratinjau tampilan yang dilihat penonton. Ketuk 2x pratinjaunya untuk layar penuh, ketuk 2x lagi untuk keluar.</p>
-          <div
-            className="mb-5 overflow-hidden rounded-xl border border-gray-700 bg-black"
-            onDoubleClick={(e) => {
-              if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-              else e.currentTarget.requestFullscreen?.().catch(() => {});
-            }}
+          <p className="mb-4 text-xs text-gray-400">Pratinjau tampilan yang dilihat penonton. Tombol di bawah membuka overlay layar penuh, ketuk 2x di overlay untuk keluar.</p>
+          <button
+            type="button"
+            onClick={() => { window.location.href = 'https://live.albiontools.fun/overlay/' + user?.username; }}
+            className="mb-4 min-h-[52px] w-full rounded-xl bg-amber-500 px-4 py-3 font-bold text-gray-900 transition hover:bg-amber-400"
           >
+            Buka Overlay Layar Penuh
+          </button>
+          <div className="mb-5 overflow-hidden rounded-xl border border-gray-700 bg-black">
             <iframe
               title="Pratinjau overlay"
               src={'https://live.albiontools.fun/overlay/' + user?.username}
