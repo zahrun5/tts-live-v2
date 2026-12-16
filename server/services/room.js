@@ -14,11 +14,12 @@ const { cleanPlayerName, cleanProfileUrl } = require('./sanitize');
 const fs = require('fs');
 const path = require('path');
 
-// ── Ghost Bot (Nindy cs) ─────────────────────────────────────────────────────
-const GHOST_NAMES = ['Nindy', 'Rara', 'Sinta', 'Amel', 'Devi', 'Tiara', 'Nisa', 'Putri', 'Lala', 'Mega'];
-const GHOST_TIMEOUT_MS = 10 * 1000; // 10 detik tidak ada jawaban benar
+// ── Ghost Bot ────────────────────────────────────────────────────────────────
+// Pengaturan per pengguna dari dashboard (services/botSettings.js):
+// aktif/nonaktif, jeda sebelum bot menjawab, jeda antar jawaban bot,
+// maksimal jawaban bot per ronde, anti-macet, dan nama samaran bot.
+const { normalizeBotSettings, botNamePool } = require('./botSettings');
 const GHOST_SKIP_GAMES = new Set(['ular-tangga', 'labirin', 'memory-card', 'spam-tap']);
-function ghostName() { return GHOST_NAMES[Math.floor(Math.random() * GHOST_NAMES.length)]; }
 // ─────────────────────────────────────────────────────────────────────────────
 
 const createVoteController = require('../vote-controller');
@@ -197,6 +198,11 @@ class Room {
     this.initialSettings = settings || {};
     this.avatarType = this.initialSettings.avatarType || 'emoji';
     this.lastAnswerTime = Date.now();
+    this.lastProgressTime = Date.now(); // jawaban benar/reveal terakhir, buat anti-macet
+    this.lastBotAnswerTime = 0;
+    this.botAnswersThisRound = 0;
+    this.botBusy = false;
+    this.botSettings = normalizeBotSettings(this.initialSettings.botSettings);
     this.ghostTimer = null;
   }
 
@@ -460,6 +466,11 @@ class Room {
 
   resetRoundStats() {
     this.roundStats = { scores: {}, answers: [] };
+    // Ronde baru: hitungan bot mulai dari nol, penonton dapat waktu
+    // penuh sebelum bot ikut menjawab.
+    this.botAnswersThisRound = 0;
+    this.lastAnswerTime = Date.now();
+    this.lastProgressTime = Date.now();
   }
 
   // label = teks jawaban (opsional). Kalau ada, ikut masuk daftar "siapa menjawab apa".
@@ -601,6 +612,13 @@ class Room {
     this.saveState();
     this.emit('mode:changed', { mode: this.mode, gameId: this.activeGameId });
     return { switched, mode: this.mode, gameId: this.activeGameId };
+  }
+
+  // Dipanggil dari POST /bot-settings. Langsung berlaku tanpa restart,
+  // termasuk saat sedang live.
+  applyBotSettings(settings) {
+    this.botSettings = normalizeBotSettings(settings);
+    return this.botSettings;
   }
 
   // ---------- ganti game / ronde ----------
@@ -850,46 +868,75 @@ class Room {
   startGhostBot() {
     this.stopGhostBot();
     this.lastAnswerTime = Date.now();
-    this.ghostTimer = setInterval(async () => {
-      try {
-        if (!this.activeGame || !this.activeGameId) return;
-        if (GHOST_SKIP_GAMES.has(this.activeGameId)) return;
-        if (Date.now() - this.lastAnswerTime < GHOST_TIMEOUT_MS) return;
-        if (!this.activeGame.getAdminAnswers) return;
-
-        const { items } = this.activeGame.getAdminAnswers();
-        const unsolved = (items || []).filter(it => !it.solved && it.answer);
-        if (unsolved.length === 0) return;
-
-        // Pilih satu jawaban unsolved secara random
-        const pick = unsolved[Math.floor(Math.random() * unsolved.length)];
-        const name = ghostName();
-        const answer = String(pick.answer).trim();
-
-        console.log();
-
-        // Parse dulu supaya format payload cocok dengan game
-        let parsed = null;
-        if (this.activeGame.parseComment) {
-          parsed = await this.activeGame.parseComment(answer);
-        }
-        if (parsed) {
-          await this.handleAnswer({ ...parsed, player: name });
-        } else {
-          // Fallback: inject langsung sebagai answer field
-          await this.handleAnswer({ answer, player: name });
-        }
-
-        // Reset timer setelah jawab
-        this.lastAnswerTime = Date.now();
-      } catch (err) {
-        console.error('[GhostBot] error:', err.message);
-      }
-    }, 30_000); // cek tiap 30 detik
+    this.lastProgressTime = Date.now();
+    // Cek tiap 1 detik supaya pengaturan detik terasa pas. Isi ceknya
+    // ringan: banding waktu saja, getAdminAnswers hanya saat bot mau jalan.
+    this.ghostTimer = setInterval(() => { this.ghostTick(); }, 1000);
   }
 
   stopGhostBot() {
     if (this.ghostTimer) { clearInterval(this.ghostTimer); this.ghostTimer = null; }
+  }
+
+  async ghostTick() {
+    if (this.botBusy) return;
+    this.botBusy = true;
+    try {
+      const cfg = this.botSettings;
+      if (!this.activeGame || !this.activeGameId) return;
+      if (this.isGeneratingNext || this.summaryActive) return;
+      if (GHOST_SKIP_GAMES.has(this.activeGameId)) return;
+      if (!this.activeGame.getAdminAnswers) return;
+
+      const now = Date.now();
+      const stuckMs = now - this.lastProgressTime;
+      const idleMs = now - this.lastAnswerTime;
+      const antiStuckDue = cfg.antiStuckMode !== 'off' && stuckMs >= cfg.antiStuckSec * 1000;
+      const botDue = cfg.enabled
+        && idleMs >= cfg.answerAfterSec * 1000
+        && now - this.lastBotAnswerTime >= cfg.cooldownSec * 1000
+        && (cfg.maxPerRound === 0 || this.botAnswersThisRound < cfg.maxPerRound);
+      if (!antiStuckDue && !botDue) return;
+
+      const { items } = this.activeGame.getAdminAnswers();
+      const unsolved = (items || []).filter(it => !it.solved && it.answer);
+      if (unsolved.length === 0) return;
+
+      // Anti-macet didahulukan: soal yang benar-benar buntu dibuka
+      // satu jawabannya atau di-skip, sesuai pilihan pemilik.
+      if (antiStuckDue) {
+        this.lastProgressTime = Date.now();
+        this.lastAnswerTime = Date.now();
+        if (cfg.antiStuckMode === 'skip') {
+          await this.performForceNext('anti-macet');
+        } else {
+          const revealed = await this.performReveal();
+          if (!revealed.ok) await this.performForceNext('anti-macet');
+        }
+        return;
+      }
+
+      // Bot menjawab satu jawaban yang belum terpecahkan, nama samaran.
+      const pick = unsolved[Math.floor(Math.random() * unsolved.length)];
+      const pool = botNamePool(cfg);
+      const name = pool[Math.floor(Math.random() * pool.length)];
+      const answer = String(pick.answer).trim();
+
+      let parsed = null;
+      if (this.activeGame.parseComment) {
+        parsed = await this.activeGame.parseComment(answer);
+      }
+      const result = parsed
+        ? await this.handleAnswer({ ...parsed, player: name })
+        : await this.handleAnswer({ answer, player: name });
+      this.lastBotAnswerTime = Date.now();
+      if (result && result.ok) this.botAnswersThisRound += 1;
+      this.lastAnswerTime = Date.now();
+    } catch (err) {
+      console.error('[GhostBot] error:', err.message);
+    } finally {
+      this.botBusy = false;
+    }
   }
   // ───────────────────────────────────────────────────────────────────────────
 
@@ -899,6 +946,7 @@ class Room {
     const result = game.handleAnswer(payload);
     if (!result.ok) return result;
     this.lastAnswerTime = Date.now(); // reset ghost bot timer
+    this.lastProgressTime = Date.now();
 
     const player = payload.player || 'Anonim';
     this.addScore(player, result.points || 0);

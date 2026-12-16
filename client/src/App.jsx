@@ -115,6 +115,11 @@ function Dashboard() {
   const [showAnswers, setShowAnswers] = useState(false);
   const [answers, setAnswers] = useState(null);
   const [answersError, setAnswersError] = useState('');
+  const [botSettings, setBotSettings] = useState({
+    enabled: true, answerAfterSec: 10, cooldownSec: 10, maxPerRound: 0,
+    antiStuckMode: 'off', antiStuckSec: 60, names: ''
+  });
+  const [botSaving, setBotSaving] = useState(false);
 
   const allGames = [
     { id: 'game-random', label: 'Game Random' },
@@ -188,6 +193,9 @@ function Dashboard() {
         setActiveGame(res.data.user.activeGame || 'tts');
         setRandomGames(res.data.user.randomGames || ['tts', 'susun-kata-acak', 'family100', 'cari-kata', 'sambung-kata', 'tts-tema', 'susun-kalimat']);
         setAvatarType(res.data.user.avatarType || 'emoji');
+        if (res.data.user.botSettings) {
+          setBotSettings(prev => ({ ...prev, ...res.data.user.botSettings }));
+        }
         setIsConnected(res.data.isConnected);
         setIsYoutubeConnected(!!res.data.isYoutubeConnected);
         refreshActiveSoal(res.data.user.username);
@@ -209,6 +217,26 @@ function Dashboard() {
       setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
     } catch (err) {
       setStatusMsg({ text: 'Gagal menyimpan', type: 'error' });
+    }
+  };
+
+  const saveBotSettings = async () => {
+    setBotSaving(true);
+    try {
+      const res = await axios.post('/api/sys/bot-settings', {
+        ...botSettings,
+        answerAfterSec: Number(botSettings.answerAfterSec),
+        cooldownSec: Number(botSettings.cooldownSec),
+        maxPerRound: Number(botSettings.maxPerRound),
+        antiStuckSec: Number(botSettings.antiStuckSec)
+      });
+      setBotSettings(res.data.botSettings);
+      setStatusMsg({ text: 'Pengaturan bot disimpan, langsung berlaku.', type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
+    } catch (err) {
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal menyimpan pengaturan bot', type: 'error' });
+    } finally {
+      setBotSaving(false);
     }
   };
 
@@ -470,6 +498,73 @@ function Dashboard() {
                 className={`min-h-[48px] w-full rounded-xl py-2.5 font-bold transition ${isYoutubeConnected ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-amber-500 text-gray-900 hover:bg-amber-400'}`}
               >
                 {isYoutubeConnected ? 'Putus YouTube' : 'Sambungkan YouTube'}
+              </button>
+            </section>
+
+
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <div className="mb-1 flex items-center justify-between gap-3">
+                <h2 className="text-base font-bold">Pengaturan Bot</h2>
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-gray-300">
+                  <span>{botSettings.enabled ? 'Aktif' : 'Nonaktif'}</span>
+                  <input
+                    type="checkbox"
+                    checked={botSettings.enabled}
+                    onChange={e => setBotSettings(prev => ({ ...prev, enabled: e.target.checked }))}
+                    className="h-5 w-5 accent-amber-500"
+                  />
+                </label>
+              </div>
+              <p className="mb-4 text-xs text-gray-400">Bot ikut menjawab kalau penonton buntu, supaya game tidak macet di pertanyaan sulit.</p>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-300">Bot menjawab setelah (detik)</label>
+                  <input type="number" min="5" max="120" value={botSettings.answerAfterSec}
+                    onChange={e => setBotSettings(prev => ({ ...prev, answerAfterSec: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 focus:border-amber-500 focus:outline-none" />
+                  <p className="mt-1 text-xs text-gray-500">Tanpa jawaban benar, 5-120</p>
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-300">Jeda antar jawaban bot (detik)</label>
+                  <input type="number" min="0" max="120" value={botSettings.cooldownSec}
+                    onChange={e => setBotSettings(prev => ({ ...prev, cooldownSec: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 focus:border-amber-500 focus:outline-none" />
+                  <p className="mt-1 text-xs text-gray-500">Biar bot tidak memborong</p>
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-300">Maksimal jawaban bot per ronde</label>
+                  <input type="number" min="0" max="50" value={botSettings.maxPerRound}
+                    onChange={e => setBotSettings(prev => ({ ...prev, maxPerRound: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 focus:border-amber-500 focus:outline-none" />
+                  <p className="mt-1 text-xs text-gray-500">0 = tanpa batas</p>
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-gray-300">Anti-macet setelah (detik)</label>
+                  <input type="number" min="15" max="600" value={botSettings.antiStuckSec}
+                    onChange={e => setBotSettings(prev => ({ ...prev, antiStuckSec: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 focus:border-amber-500 focus:outline-none" />
+                  <p className="mt-1 text-xs text-gray-500">Tanpa kemajuan sama sekali</p>
+                </div>
+              </div>
+              <label className="mb-2 mt-4 block text-sm font-medium text-gray-300">Kalau macet, bot</label>
+              <div className="mb-4 grid grid-cols-3 gap-2">
+                {[['off', 'Diam saja'], ['reveal', 'Buka jawaban'], ['skip', 'Skip soal']].map(([value, label]) => (
+                  <label key={value} className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border px-2 py-2.5 text-center text-sm font-medium transition ${botSettings.antiStuckMode === value ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
+                    <input type="radio" name="antiStuckMode" value={value} checked={botSettings.antiStuckMode === value}
+                      onChange={() => setBotSettings(prev => ({ ...prev, antiStuckMode: value }))} className="hidden" />
+                    {label}
+                  </label>
+                ))}
+              </div>
+              <label className="mb-2 block text-sm font-medium text-gray-300">Nama bot</label>
+              <input type="text" value={botSettings.names}
+                onChange={e => setBotSettings(prev => ({ ...prev, names: e.target.value }))}
+                className="mb-1 min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                placeholder="Nindy, Rara, Sinta" />
+              <p className="mb-4 text-xs text-gray-500">Pisahkan dengan koma. Kosongkan untuk nama bawaan.</p>
+              <button onClick={saveBotSettings} disabled={botSaving}
+                className="min-h-[48px] w-full rounded-xl bg-amber-500 py-2.5 font-bold text-gray-900 transition hover:bg-amber-400 disabled:opacity-50">
+                {botSaving ? 'Menyimpan...' : 'Simpan Pengaturan Bot'}
               </button>
             </section>
 
