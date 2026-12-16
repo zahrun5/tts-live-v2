@@ -162,7 +162,15 @@ function Dashboard() {
     const label = found ? found.label : action;
     return action === 'bonus_score' ? `${label} +${Number(value) || 0}` : label;
   };
-  const giftSuggestions = ['Rose', 'TikTok', 'Finger Heart', 'GG', 'Ice Cream Cone', 'Doughnut', 'Cap', 'Perfume', 'Galaxy', 'Lion', 'Universe', 'Money Gun', 'Sports Car', 'Yacht'];
+  // Jumlah koin perkiraan katalog TikTok, bisa berubah menurut wilayah.
+  const giftSuggestions = [
+    { name: 'Rose', coins: 1 }, { name: 'TikTok', coins: 1 }, { name: 'GG', coins: 1 },
+    { name: 'Ice Cream Cone', coins: 1 }, { name: 'Finger Heart', coins: 5 },
+    { name: 'Perfume', coins: 20 }, { name: 'Doughnut', coins: 30 }, { name: 'Cap', coins: 99 },
+    { name: 'Money Gun', coins: 500 }, { name: 'Galaxy', coins: 1000 },
+    { name: 'Sports Car', coins: 7000 }, { name: 'Yacht', coins: 7499 },
+    { name: 'Lion', coins: 29999 }, { name: 'Universe', coins: 44999 }
+  ];
   const statusGame = (game) => {
     if (tanpaBankIds.includes(game.id)) return { teks: 'Siap', kosong: false };
     const stats = gameStats[game.id];
@@ -681,10 +689,10 @@ function Dashboard() {
 
               <label className="mb-2 block text-sm font-medium text-gray-300">Tambah aturan gift</label>
               <div className="mb-3 flex flex-wrap gap-1.5">
-                {giftSuggestions.map(name => (
+                {giftSuggestions.map(({ name, coins }) => (
                   <button key={name} onClick={() => setGiftForm(prev => ({ ...prev, giftName: name }))}
                     className={`min-h-[36px] rounded-full border px-3 py-1.5 text-xs font-medium transition ${giftForm.giftName === name ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
-                    {name}
+                    {name} <span className="text-amber-400">• {coins.toLocaleString('id-ID')} koin</span>
                   </button>
                 ))}
               </div>
