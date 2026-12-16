@@ -7,10 +7,13 @@
  *
  * Cara kerja: script ini TIDAK mengubah kode game. Game tetap membuat elemen
  * `.mini-avatar` di `#avatarZone`; di sini kita
- *   1. membagi avatar ke slot grid tetap (maks 2 baris), tidak mungkin tumpang tindih,
- *   2. mematikan posisi acak milik game lewat CSS `!important` (aturan stylesheet
+ *   1. membagi avatar ke slot grid (maks 2 baris), tidak mungkin tumpang tindih,
+ *   2. avatar jalan-jalan di dalam slotnya sendiri (geser kiri-kanan +
+ *      memantul kecil + arah hadap mengikuti arah jalan), jadi tetap hidup
+ *      tapi nama/poin tidak saling tumpuk,
+ *   3. mematikan posisi acak milik game lewat CSS `!important` (aturan stylesheet
  *      !important mengalahkan `el.style.left = ...` dari game),
- *   3. kalau penonton lebih banyak dari slot, yang paling lama diam disembunyikan
+ *   4. kalau penonton lebih banyak dari slot, yang paling lama diam disembunyikan
  *      dan yang baru komen/masuk dapat slot.
  *
  * Pasang SETELAH script game: <script src="/shared/avatar-zone.js"></script>
@@ -38,8 +41,12 @@
         'width:var(--aw,' + SLOT_MIN + 'px);' +
         'transition:left .6s ease,bottom .6s ease!important}' +
       '#avatarZone .mini-avatar.az-hidden{display:none!important}' +
-      /* arah hadap tidak lagi relevan karena avatar tidak berjalan */
-      '#avatarZone .mini-avatar.facing-right .emoji{transform:none!important}' +
+      /* jalan-jalan di dalam slot: geser halus mengikuti --walk (px) */
+      '#avatarZone .mini-avatar{transform:translateX(var(--walk,0px))}' +
+      '#avatarZone .mini-avatar .emoji,#avatarZone .mini-avatar img{transition:transform .3s ease}' +
+      '#avatarZone .mini-avatar.az-face-left .emoji,#avatarZone .mini-avatar.az-face-left img{transform:scaleX(-1)}' +
+      '@keyframes az-bob{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}' +
+      '#avatarZone .mini-avatar .emoji,#avatarZone .mini-avatar img{animation:az-bob .9s ease-in-out infinite}' +
       '#avatarZone .mini-avatar .name-tag{max-width:calc(var(--aw,' + SLOT_MIN + 'px) - 6px)!important;' +
         'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}' +
       '#avatarZone .mini-avatar .av-score{max-width:100%;overflow:hidden;text-overflow:clip}' +
@@ -131,6 +138,38 @@
       });
     });
     schedule();
+    startWander();
+  }
+
+  // ── Jalan-jalan di dalam slot ──────────────────────────────────────────
+  // Tiap avatar punya target geser acak di dalam slotnya (maks setengah
+  // lebar slot dikurangi sedikit), bergerak pelan ke sana, berhenti
+  // sebentar, lalu jalan lagi. Slot tetap, jadi tidak pernah tumpuk.
+  var walkTimer = 0;
+  function wander() {
+    if (!zone) return;
+    var els = zone.querySelectorAll('.mini-avatar:not(.az-hidden)');
+    els.forEach(function (el) {
+      var m = info(el);
+      var slotW = parseFloat(el.style.getPropertyValue('--aw')) || SLOT_MIN;
+      var maxOff = Math.max(0, slotW / 2 - 14);
+      if (m.walkX === undefined) { m.walkX = 0; m.walkTarget = 0; m.walkWait = Math.random() * 2000; }
+      if (m.walkWait > 0) { m.walkWait -= 120; return; }
+      var dx = m.walkTarget - m.walkX;
+      if (Math.abs(dx) < 1.5) {
+        m.walkTarget = (Math.random() * 2 - 1) * maxOff;
+        m.walkWait = 600 + Math.random() * 2400; // berhenti sebentar
+        return;
+      }
+      var step = Math.sign(dx) * Math.min(Math.abs(dx), 1.6); // kecepatan jalan
+      m.walkX += step;
+      el.style.setProperty('--walk', m.walkX.toFixed(1) + 'px');
+      el.classList.toggle('az-face-left', step < 0);
+    });
+  }
+  function startWander() {
+    if (walkTimer) return;
+    walkTimer = setInterval(wander, 120);
   }
 
   function start() {
@@ -140,6 +179,7 @@
     new MutationObserver(onMutations).observe(zone, { childList: true, subtree: true });
     window.addEventListener('resize', schedule);
     schedule();
+    startWander();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
