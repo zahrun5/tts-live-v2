@@ -48,29 +48,25 @@ function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 animate-gradient">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-40"></div>
-      <div className="relative p-8 backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl shadow-2xl w-96 transform hover:scale-105 transition-transform duration-300">
-        <div className="mb-6 text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 mb-3 bg-gradient-to-br from-purple-500 to-blue-500 rounded-2xl shadow-lg">
-            <span className="text-3xl">🎮</span>
-          </div>
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent">TTS Live Studio</h2>
-          <p className="mt-1 text-sm text-slate-300">Masuk ke dashboard game interaktif</p>
+    <div className="flex items-center justify-center min-h-screen bg-[#111827] px-4 py-8">
+      <div className="w-full max-w-sm rounded-2xl border border-gray-700 bg-[#1f2937] p-6 sm:p-8">
+        <div className="mb-6">
+          <h2 className="text-2xl font-extrabold text-gray-50">TTS<span className="text-amber-500">-Live</span> Studio</h2>
+          <p className="mt-1 text-sm text-gray-400">Masuk ke ruang kontrol game interaktif</p>
         </div>
         {error && (
-          <div className="p-3 mb-4 text-sm text-rose-100 bg-rose-500/20 border border-rose-500/30 rounded-lg backdrop-blur-sm animate-shake">
+          <div className="mb-4 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">
             {error}
           </div>
         )}
         <button
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full px-4 py-3 font-bold text-white bg-white text-slate-800 rounded-xl hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-105 transition-all duration-200 shadow-lg flex items-center justify-center gap-3"
+          className="flex min-h-[48px] w-full items-center justify-center gap-3 rounded-xl bg-amber-500 px-4 py-3 font-bold text-gray-900 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? (
             <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+              <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -85,10 +81,11 @@ function Login() {
                 <path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
               </svg>
               Masuk dengan Google
+              Masuk dengan Google
             </>
           )}
         </button>
-        <p className="mt-4 text-xs text-center text-slate-400">
+        <p className="mt-4 text-center text-xs text-gray-400">
           Login hanya dengan akun Google. Akun baru otomatis dibuat.
         </p>
       </div>
@@ -120,24 +117,38 @@ function Dashboard() {
   const [answersError, setAnswersError] = useState('');
 
   const allGames = [
-    { id: 'game-random', label: '🎲 Game Random', icon: '🎲', color: 'from-violet-500 to-purple-600' },
-    { id: 'tts', label: '📝 Teka Teki Silang', icon: '📝', color: 'from-blue-500 to-cyan-600' },
-    { id: 'family100', label: '👨‍👩‍👧‍👦 Family 100', icon: '👨‍👩‍👧‍👦', color: 'from-emerald-500 to-teal-600' },
-    { id: 'susun-kata-acak', label: '🔤 Susun Kata Acak', icon: '🔤', color: 'from-amber-500 to-orange-600' },
-    { id: 'cari-kata', label: '🔍 Cari Kata', icon: '🔍', color: 'from-pink-500 to-rose-600' },
-    { id: 'sambung-kata', label: '⛓️ Sambung Kata', icon: '⛓️', color: 'from-indigo-500 to-blue-600' },
-    { id: 'tts-tema', label: '🎯 TTS Tema', icon: '🎯', color: 'from-cyan-500 to-teal-600' },
-    { id: 'susun-kalimat', label: '📑 Susun Kalimat', icon: '📑', color: 'from-purple-500 to-pink-600' },
-    { id: 'sinonim-dan-bahasa-daerah', label: '🔄 Sinonim dan Bahasa Daerah', icon: '🔄', color: 'from-purple-500 to-blue-500' },
-    { id: 'lengkapi-kalimat', label: '✍️ Lengkapi Kalimat', icon: '✍️', color: 'from-amber-500 to-pink-500' },
-    { id: 'hitung-cepat', label: '🧮 Hitung Cepat', icon: '🧮', color: 'from-red-500 to-orange-600' },
-    { id: 'spam-tap', label: '❤️ Spam Tap Battle', icon: '⚔️', color: 'from-red-500 to-blue-600' },
-    { id: 'memory-card', label: '🎴 Memory Card', icon: '🃏', color: 'from-purple-500 to-pink-600' },
-    { id: 'labirin', label: '🌀 Labirin', icon: '🌀', color: 'from-violet-500 to-fuchsia-600' },
-    { id: 'ular-tangga', label: '🐍 Ular Tangga', icon: '🐍', color: 'from-emerald-500 to-lime-600' },
-    { id: 'huruf-hilang', label: '🔠 Huruf Hilang', icon: '🔠', color: 'from-sky-500 to-indigo-600' },
-    { id: 'tebak-bendera', label: '🚩 Tebak Bendera', icon: '🚩', color: 'from-rose-500 to-amber-500' },
+    { id: 'game-random', label: 'Game Random' },
+    { id: 'family100', label: 'Family 100' },
+    { id: 'cari-kata', label: 'Cari Kata' },
+    { id: 'tts', label: 'Teka Teki Silang' },
+    { id: 'tts-tema', label: 'TTS Tema' },
+    { id: 'sambung-kata', label: 'Sambung Kata' },
+    { id: 'susun-kalimat', label: 'Susun Kalimat' },
+    { id: 'hitung-cepat', label: 'Hitung Cepat' },
+    { id: 'tebak-bendera', label: 'Tebak Bendera' },
+    { id: 'susun-kata-acak', label: 'Susun Kata Acak' },
+    { id: 'huruf-hilang', label: 'Huruf Hilang' },
+    { id: 'sinonim-dan-bahasa-daerah', label: 'Sinonim dan Bahasa Daerah' },
+    { id: 'lengkapi-kalimat', label: 'Lengkapi Kalimat' },
+    { id: 'spam-tap', label: 'Spam Tap Battle' },
+    { id: 'memory-card', label: 'Memory Card' },
+    { id: 'labirin', label: 'Labirin' },
+    { id: 'ular-tangga', label: 'Ular Tangga' },
   ];
+  const andalanIds = ['family100', 'cari-kata', 'tts', 'tts-tema', 'sambung-kata', 'susun-kalimat', 'hitung-cepat', 'tebak-bendera'];
+  const tanpaBankIds = ['hitung-cepat', 'tebak-bendera', 'spam-tap', 'memory-card', 'labirin', 'ular-tangga'];
+  const satuanStok = {
+    'family100': 'kategori', 'cari-kata': 'kategori', 'tts': 'papan', 'tts-tema': 'kategori',
+    'susun-kata-acak': 'kata', 'huruf-hilang': 'kata',
+  };
+  const statusGame = (game) => {
+    if (tanpaBankIds.includes(game.id)) return { teks: 'Siap', kosong: false };
+    const stats = gameStats[game.id];
+    if (!stats) return { teks: 'Siap', kosong: false };
+    const total = stats.total || 0;
+    if (total <= 0) return { teks: 'Belum ada stok', kosong: true };
+    return { teks: `Siap • ${total} ${satuanStok[game.id] || 'stok'}`, kosong: false };
+  };
   const refreshActiveSoal = async (username) => {
     if (!username) return;
     try {
@@ -291,543 +302,364 @@ function Dashboard() {
     });
   };
 
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="flex min-h-screen items-center justify-center bg-[#111827]">
         <div className="text-center">
-          <div className="inline-block w-16 h-16 mb-4 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
-          <p className="text-slate-300">Loading dashboard...</p>
+          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-gray-700 border-t-amber-500"></div>
+          <p className="text-gray-300">Memuat dashboard...</p>
         </div>
       </div>
     );
   }
+
+  const paket = user?.plan || user?.package || user?.subscriptionPlan || null;
+  const statusLive = isConnected ? 'Tersambung TikTok' : isYoutubeConnected ? 'Tersambung YouTube' : 'Belum tersambung';
+  const gameAktifLabel = allGames.find(g => g.id === (activeSoal || activeGame))?.label || activeSoal || activeGame;
+
+  const kartuGame = (game) => {
+    const status = statusGame(game);
+    const aktif = activeGame === game.id;
+    return (
+      <label
+        key={game.id}
+        className={`relative block min-h-[64px] cursor-pointer rounded-xl border p-3 transition sm:p-4 ${
+          aktif
+            ? 'border-amber-500 bg-[#292524]'
+            : 'border-gray-700 bg-[#1f2937] hover:border-gray-500'
+        } ${status.kosong && !aktif ? 'opacity-50' : ''}`}
+      >
+        <input
+          type="radio"
+          name="game"
+          checked={activeGame === game.id}
+          onChange={() => setActiveGame(game.id)}
+          className="hidden"
+        />
+        <span className="block pr-6 text-sm font-bold text-gray-50">{game.label}</span>
+        <span className={`mt-1 block text-xs ${status.kosong ? 'text-red-400' : 'text-emerald-400'}`}>{status.teks}</span>
+        {aktif && (
+          <span className="absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-gray-900">✓</span>
+        )}
+      </label>
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-40"></div>
-      
-      <nav className="relative backdrop-blur-xl bg-slate-900/50 border-b border-white/10 shadow-2xl">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl shadow-lg">
-                <span className="text-2xl">🎮</span>
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent">TTS-Live Studio</h1>
-                <p className="text-xs text-slate-400">Interactive Game Dashboard</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-4 py-2 backdrop-blur-sm bg-white/5 border border-white/10 rounded-xl">
-                <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
-                <span className="text-slate-300 text-sm">Halo, <strong className="text-white">{user.username}</strong></span>
-              </div>
-              <button
-                onClick={() => { localStorage.clear(); navigate('/login'); }}
-                className="px-4 py-2 text-sm font-medium text-rose-100 bg-rose-500/20 border border-rose-500/30 rounded-xl hover:bg-rose-500/30 transition-all"
-              >
-                Logout
-              </button>
-            </div>
+    <div className="min-h-screen overflow-x-hidden bg-[#111827] text-gray-50">
+      <nav className="border-b border-gray-700 bg-[#111827]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <div>
+            <h1 className="text-xl font-extrabold sm:text-2xl">TTS<span className="text-amber-500">-Live</span> Studio</h1>
+            <p className="text-xs text-gray-400">Ruang kontrol streamer</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-[#1f2937] px-3 py-1.5 text-xs">
+              <span className={`h-2 w-2 rounded-full ${(isConnected || isYoutubeConnected) ? 'bg-emerald-400' : 'bg-gray-500'}`}></span>
+              {statusLive}
+            </span>
+            {paket && (
+              <span className="rounded-full border border-amber-500/50 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-400">Paket {paket}</span>
+            )}
+            <span className="rounded-full border border-gray-700 bg-[#1f2937] px-3 py-1.5 text-xs text-gray-300">
+              Halo, <strong className="text-gray-50">{user?.username}</strong>
+            </span>
+            <button
+              onClick={() => { localStorage.clear(); navigate('/login'); }}
+              className="min-h-[36px] rounded-xl border border-gray-700 bg-[#1f2937] px-3 py-1.5 text-xs font-medium text-gray-200 transition hover:border-red-400 hover:text-red-300"
+            >
+              Logout
+            </button>
           </div>
         </div>
       </nav>
 
-      <main className="relative max-w-7xl mx-auto p-6 md:p-8">
+      <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-6">
         {statusMsg.text && (
-          <div className={`p-4 mb-6 rounded-xl backdrop-blur-xl border font-medium animate-slideDown ${
-            statusMsg.type === 'error' 
-              ? 'bg-rose-500/20 border-rose-500/30 text-rose-100' 
-              : statusMsg.type === 'info' 
-              ? 'bg-blue-500/20 border-blue-500/30 text-blue-100' 
-              : 'bg-emerald-500/20 border-emerald-500/30 text-emerald-100'
+          <div className={`mb-5 rounded-xl border p-4 font-medium ${
+            statusMsg.type === 'error'
+              ? 'border-red-500/40 bg-red-500/10 text-red-200'
+              : statusMsg.type === 'info'
+              ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+              : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
           }`}>
-            <div className="flex items-center gap-2">
-              <span className="text-xl">{statusMsg.type === 'error' ? '⚠️' : statusMsg.type === 'info' ? '⏳' : '✅'}</span>
-              {statusMsg.text}
-            </div>
+            {statusMsg.text}
           </div>
         )}
 
+        {/* Kartu status */}
+        <section className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="rounded-xl border border-gray-700 bg-[#1f2937] p-4">
+            <span className="block text-xs text-gray-400">Status live</span>
+            <strong className="mt-1 block text-base">{statusLive}</strong>
+          </div>
+          <div className="rounded-xl border border-gray-700 bg-[#1f2937] p-4">
+            <span className="block text-xs text-gray-400">Game aktif</span>
+            <strong className="mt-1 block text-base">{gameAktifLabel}</strong>
+          </div>
+          <div className="rounded-xl border border-gray-700 bg-[#1f2937] p-4">
+            <span className="block text-xs text-gray-400">Mode</span>
+            <strong className="mt-1 block text-base">{activeGame === 'game-random' ? 'Rotasi random' : 'Satu game'}</strong>
+          </div>
+          <div className="rounded-xl border border-gray-700 bg-[#1f2937] p-4">
+            <span className="block text-xs text-gray-400">Soal aktif</span>
+            <strong className="mt-1 block text-base">{activeSoal ? 'Sudah ada' : 'Belum ada'}</strong>
+          </div>
+        </section>
+
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Left Column - Connection & Testing */}
+          {/* Kolom kiri: koneksi & test */}
           <div className="space-y-6 lg:col-span-1">
-            {/* TikTok Connection Card */}
-            <div className="p-6 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-2xl hover:shadow-purple-500/20 transition-all">
-              <div className="flex items-center gap-2 mb-5">
-                <span className="text-2xl">📱</span>
-                <h2 className="text-lg font-bold text-white">Koneksi TikTok</h2>
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <h2 className="mb-4 text-base font-bold">Koneksi TikTok</h2>
+              <label className="mb-2 block text-sm font-medium text-gray-300">Username TikTok Target</label>
+              <input
+                type="text"
+                value={tiktokUsername}
+                onChange={e => setTiktokUsername(e.target.value)}
+                className="mb-4 min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                placeholder="@username_tiktok"
+              />
+              <label className="mb-2 block text-sm font-medium text-gray-300">Tampilan Avatar</label>
+              <div className="mb-4 flex gap-3">
+                <label className={`flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-medium transition ${avatarType === 'emoji' ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
+                  <input type="radio" name="avatarType" value="emoji" checked={avatarType === 'emoji'} onChange={() => setAvatarType('emoji')} className="hidden" />
+                  Emoji
+                </label>
+                <label className={`flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-medium transition ${avatarType === 'tiktok' ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
+                  <input type="radio" name="avatarType" value="tiktok" checked={avatarType === 'tiktok'} onChange={() => setAvatarType('tiktok')} className="hidden" />
+                  Profil TT
+                </label>
               </div>
-              
-              <div className="mb-4">
-                <label className="block mb-2 text-sm font-medium text-slate-300">Username TikTok Target</label>
-                <input
-                  type="text"
-                  value={tiktokUsername}
-                  onChange={e => setTiktokUsername(e.target.value)}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                  placeholder="@username_tiktok"
-                />
-              </div>
-
-              <div className="mb-4">
-                <label className="block mb-2 text-sm font-medium text-slate-300">Tampilan Avatar</label>
-                <div className="flex gap-3">
-                  <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl cursor-pointer transition-all border border-white/10 hover:border-purple-500/50" style={{
-                    background: avatarType === 'emoji' ? 'rgba(168, 85, 247, 0.2)' : 'rgba(255,255,255,0.05)',
-                    borderColor: avatarType === 'emoji' ? 'rgba(168, 85, 247, 0.5)' : 'rgba(255,255,255,0.1)'
-                  }}>
-                    <input
-                      type="radio"
-                      name="avatarType"
-                      value="emoji"
-                      checked={avatarType === 'emoji'}
-                      onChange={() => setAvatarType('emoji')}
-                      className="hidden"
-                    />
-                    <span className="text-xl">🟢</span>
-                    <span className="text-sm text-white font-medium">Emoji</span>
-                  </label>
-                  <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl cursor-pointer transition-all border border-white/10 hover:border-purple-500/50" style={{
-                    background: avatarType === 'tiktok' ? 'rgba(168, 85, 247, 0.2)' : 'rgba(255,255,255,0.05)',
-                    borderColor: avatarType === 'tiktok' ? 'rgba(168, 85, 247, 0.5)' : 'rgba(255,255,255,0.1)'
-                  }}>
-                    <input
-                      type="radio"
-                      name="avatarType"
-                      value="tiktok"
-                      checked={avatarType === 'tiktok'}
-                      onChange={() => setAvatarType('tiktok')}
-                      className="hidden"
-                    />
-                    <span className="text-xl">🖼</span>
-                    <span className="text-sm text-white font-medium">Profil TT</span>
-                  </label>
-                </div>
-              </div>
-
-              <div className="flex gap-2 mb-3">
-                <button
-                  onClick={saveSettings}
-                  className="px-4 py-2.5 text-sm font-medium text-blue-100 bg-blue-500/20 border border-blue-500/30 rounded-xl hover:bg-blue-500/30 transition-all"
-                >
-                  💾 Simpan
+              <div className="mb-3 flex gap-2">
+                <button onClick={saveSettings} className="min-h-[48px] rounded-xl border border-gray-600 px-4 py-2.5 text-sm font-medium text-gray-100 transition hover:border-amber-500 hover:text-amber-300">
+                  Simpan
                 </button>
                 <button
                   onClick={toggleConnection}
-                  className={`flex-1 font-medium rounded-xl py-2.5 transition-all text-white ${
-                    isConnected 
-                      ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 shadow-lg shadow-rose-500/30' 
-                      : 'bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 shadow-lg shadow-emerald-500/30'
-                  }`}
+                  className={`min-h-[48px] flex-1 rounded-xl py-2.5 font-bold transition ${isConnected ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-amber-500 text-gray-900 hover:bg-amber-400'}`}
                 >
-                  {isConnected ? '🔴 Putus Koneksi' : '🟢 Sambungkan'}
+                  {isConnected ? 'Putus Koneksi' : 'Sambungkan'}
                 </button>
               </div>
-
               <div className="grid grid-cols-2 gap-2">
-                <button
-                  onClick={skipRound}
-                  className="px-3 py-2.5 text-sm font-medium text-amber-100 bg-amber-500/20 border border-amber-500/30 rounded-xl hover:bg-amber-500/30 transition-all"
-                >
-                  ⏭ Skip Soal
+                <button onClick={skipRound} className="min-h-[48px] rounded-xl border border-gray-600 px-3 py-2.5 text-sm font-medium text-gray-100 transition hover:border-amber-500 hover:text-amber-300">
+                  Skip Soal
                 </button>
-                <button
-                  onClick={resetLeaderboard}
-                  className="px-3 py-2.5 text-sm font-medium text-rose-100 bg-rose-500/20 border border-rose-500/30 rounded-xl hover:bg-rose-500/30 transition-all"
-                >
-                  🗑️ Reset Skor
+                <button onClick={resetLeaderboard} className="min-h-[48px] rounded-xl border border-gray-600 px-3 py-2.5 text-sm font-medium text-gray-100 transition hover:border-red-400 hover:text-red-300">
+                  Reset Skor
                 </button>
               </div>
-            </div>
+            </section>
 
-            {/* YouTube Connection Card */}
-            <div className="p-6 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-2xl hover:shadow-red-500/20 transition-all">
-              <div className="flex items-center gap-2 mb-5">
-                <span className="text-2xl">▶️</span>
-                <h2 className="text-lg font-bold text-white">Koneksi YouTube</h2>
-              </div>
-
-              <div className="mb-4">
-                <label className="block mb-2 text-sm font-medium text-slate-300">Link Live / @handle YouTube</label>
-                <input
-                  type="text"
-                  value={youtubeTarget}
-                  onChange={e => setYoutubeTarget(e.target.value)}
-                  className="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
-                  placeholder="https://youtube.com/live/... atau @channel"
-                />
-                <p className="mt-2 text-xs text-slate-400">Live harus sudah berjalan. Menyambung YouTube otomatis memutus TikTok.</p>
-              </div>
-
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <h2 className="mb-4 text-base font-bold">Koneksi YouTube</h2>
+              <label className="mb-2 block text-sm font-medium text-gray-300">Link Live / @handle YouTube</label>
+              <input
+                type="text"
+                value={youtubeTarget}
+                onChange={e => setYoutubeTarget(e.target.value)}
+                className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                placeholder="https://youtube.com/live/... atau @channel"
+              />
+              <p className="mb-4 mt-2 text-xs text-gray-400">Live harus sudah berjalan. Menyambung YouTube otomatis memutus TikTok.</p>
               <button
                 onClick={toggleYoutube}
-                className={`w-full font-medium rounded-xl py-2.5 transition-all text-white ${
-                  isYoutubeConnected
-                    ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 shadow-lg shadow-rose-500/30'
-                    : 'bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 shadow-lg shadow-red-500/30'
-                }`}
+                className={`min-h-[48px] w-full rounded-xl py-2.5 font-bold transition ${isYoutubeConnected ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-amber-500 text-gray-900 hover:bg-amber-400'}`}
               >
-                {isYoutubeConnected ? '🔴 Putus YouTube' : '🟢 Sambungkan YouTube'}
+                {isYoutubeConnected ? 'Putus YouTube' : 'Sambungkan YouTube'}
               </button>
-            </div>
+            </section>
 
-            {/* Test & Debug Card */}
-            <div className="p-6 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-2xl hover:shadow-blue-500/20 transition-all">
-              <div className="flex items-center gap-2 mb-5">
-                <span className="text-2xl">🧪</span>
-                <h2 className="text-lg font-bold text-white">Test & Debug</h2>
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <h2 className="mb-4 text-base font-bold">Test &amp; Debug</h2>
+              <label className="mb-2 block text-sm font-medium text-gray-300">Test Koneksi ke Live:</label>
+              <div className="mb-4 flex gap-2">
+                <input
+                  type="text"
+                  value={testUsername}
+                  onChange={e => setTestUsername(e.target.value)}
+                  className="min-h-[48px] min-w-0 flex-1 rounded-xl border border-gray-600 bg-[#111827] px-4 py-2.5 text-sm text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                  placeholder="username"
+                />
+                <button onClick={testConnectStreamer} className="min-h-[48px] shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
+                  Sambung
+                </button>
               </div>
-
-              <div className="mb-4">
-                <label className="block mb-2 text-sm font-medium text-slate-300">Test Koneksi ke Live:</label>
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={testUsername}
-                    onChange={e => setTestUsername(e.target.value)}
-                    className="flex-1 px-4 py-2.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm"
-                    placeholder="username"
-                  />
-                  <button
-                    onClick={testConnectStreamer}
-                    className="px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl hover:from-purple-500 hover:to-blue-500 transition-all shadow-lg"
-                  >
-                    🔗
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-white/10">
-                <label className="block mb-2 text-sm font-medium text-slate-300">Kirim Test Comment:</label>
-                <form onSubmit={sendTestComment} className="flex gap-2">
-                  <input
-                    type="text"
-                    value={testComment}
-                    onChange={e => setTestComment(e.target.value)}
-                    className="flex-1 px-4 py-2.5 bg-white/5 border border-white/20 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all text-sm"
-                    placeholder="Ketik jawaban..."
-                  />
-                  <button
-                    type="submit"
-                    className="px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-teal-600 to-cyan-600 rounded-xl hover:from-teal-500 hover:to-cyan-500 transition-all shadow-lg"
-                  >
-                    📤
-                  </button>
-                </form>
-              </div>
-
+              <label className="mb-2 block text-sm font-medium text-gray-300">Kirim Test Comment:</label>
+              <form onSubmit={sendTestComment} className="flex gap-2">
+                <input
+                  type="text"
+                  value={testComment}
+                  onChange={e => setTestComment(e.target.value)}
+                  className="min-h-[48px] min-w-0 flex-1 rounded-xl border border-gray-600 bg-[#111827] px-4 py-2.5 text-sm text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                  placeholder="Ketik jawaban..."
+                />
+                <button type="submit" className="min-h-[48px] shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
+                  Kirim
+                </button>
+              </form>
               {testHistory.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-white/10 space-y-1 max-h-32 overflow-y-auto">
+                <div className="mt-4 max-h-32 space-y-1 overflow-y-auto border-t border-gray-700 pt-3">
                   {testHistory.map((h, i) => (
-                    <div
-                      key={i}
-                      className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs ${
-                        h.sent ? 'bg-teal-500/10 text-teal-200' : 'bg-purple-500/10 text-purple-200'
-                      }`}
-                    >
-                      <span className="truncate flex-1">{h.sent ? '→' : '🔗'} {h.text}</span>
-                      <span className="text-slate-500 ml-2">{h.time}</span>
+                    <div key={i} className="flex items-center justify-between rounded-lg bg-[#111827] px-3 py-2 text-xs text-gray-300">
+                      <span className="min-w-0 flex-1 truncate">{h.sent ? '→' : '•'} {h.text}</span>
+                      <span className="ml-2 shrink-0 text-gray-500">{h.time}</span>
                     </div>
                   ))}
                 </div>
               )}
-            </div>
+            </section>
           </div>
-          {/* Middle Column - Game Selection */}
+
+          {/* Kolom kanan: pilih game */}
           <div className="lg:col-span-2">
-            <div className="p-6 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-2xl hover:shadow-purple-500/20 transition-all">
-              <div className="flex items-center gap-2 mb-5">
-                <span className="text-2xl">🎮</span>
-                <h2 className="text-lg font-bold text-white">Pilih Game Aktif</h2>
-              </div>
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <h2 className="mb-4 text-base font-bold">Pilih Game Aktif</h2>
 
-              {/* Active Game Status Banner */}
-              <div className={`flex items-center gap-3 px-4 py-3 mb-5 rounded-xl border backdrop-blur-sm ${
-                activeSoal
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                  : 'bg-amber-500/10 border-amber-500/30 text-amber-200'
-              }`}>
-                <span className="text-2xl">{activeSoal ? '✅' : '⚠️'}</span>
-                <div className="flex-1">
-                  {activeSoal ? (
-                    <div>
-                      <div className="text-xs font-medium text-emerald-300/80">Soal aktif:</div>
-                      <div className="font-bold">{allGames.find(g => g.id === activeSoal)?.label || activeSoal}</div>
-                    </div>
-                  ) : (
-                    <div>
-                      <div className="font-medium">Belum ada soal aktif</div>
-                      <div className="text-xs text-amber-300/70">Pilih game lalu klik Simpan</div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Game Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
-                {allGames.map(game => (
-                  <label
-                    key={game.id}
-                    className={`group relative p-4 rounded-xl cursor-pointer transition-all duration-300 border ${
-                      activeGame === game.id
-                        ? 'bg-gradient-to-br ' + game.color + ' border-white/30 shadow-lg scale-105'
-                        : 'bg-white/5 border-white/10 hover:border-white/30 hover:bg-white/10'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="game"
-                      checked={activeGame === game.id}
-                      onChange={() => setActiveGame(game.id)}
-                      className="hidden"
-                    />
-                    <div className="flex items-start gap-3">
-                      <div className={`flex items-center justify-center w-12 h-12 rounded-xl transition-all ${
-                        activeGame === game.id
-                          ? 'bg-white/20 shadow-lg'
-                          : 'bg-white/5 group-hover:bg-white/10'
-                      }`}>
-                        <span className="text-2xl">{game.icon}</span>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className={`font-bold text-sm mb-1 ${
-                          activeGame === game.id ? 'text-white' : 'text-slate-200'
-                        }`}>
-                          {game.label.replace(/^[^\s]+\s/, '')}
-                        </div>
-                        {gameStats[game.id] && (
-                          <div className={`flex items-center gap-3 text-xs ${
-                            activeGame === game.id ? 'text-white/70' : 'text-slate-400'
-                          }`}>
-                            <span className="flex items-center gap-1">
-                              <span className="font-medium">{gameStats[game.id].total || 0}</span>
-                              <span className="text-[10px]">bank</span>
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <span className="font-medium">{gameStats[game.id].used || 0}</span>
-                              <span className="text-[10px]">pakai</span>
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                      {activeGame === game.id && (
-                        <div className="absolute top-2 right-2">
-                          <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-lg">
-                            <span className="text-xs">✓</span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </label>
-                ))}
-              </div>
-
-              {/* Random Game Config */}
-              {activeGame === 'game-random' && (
-                <div className="p-4 mb-5 backdrop-blur-sm bg-purple-500/10 border border-purple-500/30 rounded-xl">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-lg">🎲</span>
-                    <p className="text-sm font-medium text-purple-200">Pilih game yang akan diacak:</p>
+              <div className={`mb-5 rounded-xl border px-4 py-3 ${activeSoal ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200' : 'border-amber-500/40 bg-amber-500/10 text-amber-200'}`}>
+                {activeSoal ? (
+                  <div>
+                    <div className="text-xs font-medium opacity-80">Soal aktif:</div>
+                    <div className="font-bold">{allGames.find(g => g.id === activeSoal)?.label || activeSoal}</div>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto pr-1">
+                ) : (
+                  <div>
+                    <div className="font-medium">Belum ada soal aktif</div>
+                    <div className="text-xs opacity-80">Pilih game lalu klik Simpan</div>
+                  </div>
+                )}
+              </div>
+
+              <label className={`mb-5 block cursor-pointer rounded-xl border p-4 transition ${activeGame === 'game-random' ? 'border-amber-500 bg-amber-500' : 'border-amber-500/60 bg-amber-500/10 hover:bg-amber-500/20'}`}>
+                <input
+                  type="radio"
+                  name="game"
+                  checked={activeGame === 'game-random'}
+                  onChange={() => setActiveGame('game-random')}
+                  className="hidden"
+                />
+                <span className={`block text-base font-extrabold ${activeGame === 'game-random' ? 'text-gray-900' : 'text-amber-300'}`}>Mulai rotasi random</span>
+                <span className={`mt-1 block text-xs ${activeGame === 'game-random' ? 'text-gray-800' : 'text-gray-400'}`}>Game berganti acak dari daftar pilihan di bawah, lalu klik Simpan &amp; Ganti Game.</span>
+              </label>
+
+              {activeGame === 'game-random' && (
+                <div className="mb-5 rounded-xl border border-gray-700 bg-[#111827] p-4">
+                  <p className="mb-3 text-sm font-medium text-gray-200">Pilih game yang akan diacak:</p>
+                  <div className="grid max-h-56 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
                     {allGames.filter(g => g.id !== 'game-random').map(game => (
                       <label
                         key={game.id}
-                        className={`flex items-center gap-2 px-3 py-2.5 text-xs rounded-lg cursor-pointer transition-all border ${
-                          randomGames.includes(game.id)
-                            ? 'bg-purple-500/20 border-purple-400/50 text-white'
-                            : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
-                        }`}
+                        className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-xs transition ${randomGames.includes(game.id) ? 'border-amber-500 bg-amber-500/10 text-gray-50' : 'border-gray-700 text-gray-300 hover:border-gray-500'}`}
                       >
-                        <input
-                          type="checkbox"
-                          checked={randomGames.includes(game.id)}
-                          onChange={() => toggleRandomGame(game.id)}
-                          className="hidden"
-                        />
-                        <span className="text-base">{game.icon}</span>
-                        <span className="flex-1 truncate">{game.label.replace(/^[^\s]+\s/, '')}</span>
-                        {randomGames.includes(game.id) && <span className="text-purple-300">✓</span>}
+                        <input type="checkbox" checked={randomGames.includes(game.id)} onChange={() => toggleRandomGame(game.id)} className="hidden" />
+                        <span className="min-w-0 flex-1 truncate">{game.label}</span>
+                        {randomGames.includes(game.id) && <span className="font-bold text-amber-400">✓</span>}
                       </label>
                     ))}
                   </div>
                 </div>
               )}
 
-              <button
-                onClick={saveSettings}
-                className="w-full py-3 font-bold text-white bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl hover:from-blue-500 hover:to-purple-500 transition-all shadow-lg hover:shadow-blue-500/50 transform hover:scale-105"
-              >
-                💾 Simpan & Ganti Game
+              <h3 className="mb-2 text-sm font-bold text-amber-400">Game andalan</h3>
+              <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {allGames.filter(g => andalanIds.includes(g.id)).map(kartuGame)}
+              </div>
+
+              <h3 className="mb-2 text-sm font-bold text-amber-400">Game lainnya</h3>
+              <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {allGames.filter(g => g.id !== 'game-random' && !andalanIds.includes(g.id)).map(kartuGame)}
+              </div>
+
+              <button onClick={saveSettings} className="min-h-[52px] w-full rounded-xl bg-amber-500 py-3 font-extrabold text-gray-900 transition hover:bg-amber-400">
+                Simpan &amp; Ganti Game
               </button>
-            </div>
+            </section>
           </div>
         </div>
-        {/* Admin Answers Section */}
-        <div className="mt-6 p-6 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-2xl">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <span className="text-2xl">🔑</span>
-              <h2 className="text-lg font-bold text-white">Jawaban Soal Aktif (Admin)</h2>
-            </div>
+
+        {/* Jawaban admin */}
+        <section className="mt-6 rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-base font-bold">Jawaban Soal Aktif (Admin)</h2>
             <button
               onClick={() => setShowAnswers(v => !v)}
-              className={`px-4 py-2 text-sm font-medium rounded-xl transition-all ${
-                showAnswers
-                  ? 'bg-slate-500/20 text-slate-200 border border-slate-500/30 hover:bg-slate-500/30'
-                  : 'bg-amber-500/20 text-amber-200 border border-amber-500/30 hover:bg-amber-500/30'
-              }`}
+              className={`min-h-[44px] rounded-xl border px-4 py-2 text-sm font-medium transition ${showAnswers ? 'border-gray-600 text-gray-200 hover:border-gray-400' : 'border-amber-500/60 text-amber-300 hover:bg-amber-500/10'}`}
             >
-              {showAnswers ? '🙈 Sembunyikan' : '👁 Tampilkan'}
+              {showAnswers ? 'Sembunyikan' : 'Tampilkan'}
             </button>
           </div>
-
           {!showAnswers && (
-            <p className="text-sm text-slate-400 bg-slate-800/30 px-4 py-3 rounded-xl border border-slate-700/30">
+            <p className="rounded-xl border border-gray-700 bg-[#111827] px-4 py-3 text-sm text-gray-400">
               Disembunyikan supaya aman kalau layar dashboard ikut terlihat di stream. Klik Tampilkan kalau game macet atau perlu cek jawaban.
             </p>
           )}
-
           {showAnswers && (
             <div>
               {answersError && (
-                <div className="px-4 py-3 text-sm text-rose-200 bg-rose-500/20 border border-rose-500/30 rounded-xl">
-                  {answersError}
-                </div>
+                <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{answersError}</div>
               )}
               {answers && answers.ok && (
                 <div>
-                  <div className="flex items-center gap-2 mb-4 px-4 py-3 bg-blue-500/10 border border-blue-500/30 rounded-xl">
-                    <span className="text-2xl">{allGames.find(g => g.id === answers.gameId)?.icon || '🎮'}</span>
-                    <div>
-                      <div className="font-bold text-white">
-                        {allGames.find(g => g.id === answers.gameId)?.label || answers.gameId}
-                      </div>
-                      {answers.title && <div className="text-sm text-blue-200">{answers.title}</div>}
-                    </div>
+                  <div className="mb-4 rounded-xl border border-gray-700 bg-[#111827] px-4 py-3">
+                    <div className="font-bold text-gray-50">{allGames.find(g => g.id === answers.gameId)?.label || answers.gameId}</div>
+                    {answers.title && <div className="text-sm text-gray-400">{answers.title}</div>}
                   </div>
-
-                  <div className="space-y-2 max-h-96 overflow-y-auto pr-2 custom-scrollbar">
+                  <div className="max-h-96 space-y-2 overflow-y-auto pr-1">
                     {answers.items.map((it, i) => (
-                      <div
-                        key={i}
-                        className={`flex items-start gap-3 p-4 rounded-xl border transition-all ${
-                          it.solved
-                            ? 'bg-emerald-500/10 border-emerald-500/30'
-                            : 'bg-amber-500/10 border-amber-500/30'
-                        }`}
-                      >
-                        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 text-xs font-bold text-white shrink-0">
-                          {i + 1}
+                      <div key={i} className={`flex items-start gap-3 rounded-xl border p-4 ${it.solved ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-gray-700 bg-[#111827]'}`}>
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1f2937] text-xs font-bold text-gray-100">{i + 1}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="mb-1 text-xs font-medium text-gray-400">{it.label}</div>
+                          <div className={`break-words text-lg font-bold ${it.solved ? 'text-gray-500 line-through' : 'text-gray-50'}`}>{it.answer}</div>
+                          {it.hint && <div className="mt-1 break-words text-xs text-gray-400">{it.hint}</div>}
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="text-xs font-medium text-slate-400 mb-1">{it.label}</div>
-                          <div className={`font-bold text-lg break-words ${
-                            it.solved ? 'line-through text-slate-400' : 'text-white'
-                          }`}>
-                            {it.answer}
-                          </div>
-                          {it.hint && (
-                            <div className="text-xs text-slate-400 mt-1 break-words">💡 {it.hint}</div>
-                          )}
-                        </div>
-                        <div className={`text-2xl shrink-0 ${it.solved ? '' : 'opacity-50'}`}>
-                          {it.solved ? '✅' : '⏳'}
-                        </div>
+                        <div className="shrink-0 text-sm font-semibold">{it.solved ? <span className="text-emerald-400">Terjawab</span> : <span className="text-gray-500">Menunggu</span>}</div>
                       </div>
                     ))}
                   </div>
-
-                  <p className="mt-4 text-xs text-slate-500 text-center bg-slate-800/30 px-3 py-2 rounded-lg">
-                    ⚡ Update otomatis tiap 4 detik • Jawab lewat komentar atau kolom test di atas
+                  <p className="mt-4 rounded-lg bg-[#111827] px-3 py-2 text-center text-xs text-gray-500">
+                    Update otomatis tiap 4 detik • Jawab lewat komentar atau kolom test di atas
                   </p>
                 </div>
               )}
             </div>
           )}
-        </div>
+        </section>
 
-        {/* OBS Browser Source Link */}
-        <div className="mt-6 p-6 backdrop-blur-xl bg-gradient-to-br from-slate-800/50 to-purple-900/30 border border-white/10 rounded-2xl shadow-2xl">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="text-2xl">🔗</span>
-            <div>
-              <h2 className="font-bold text-white text-lg">OBS Browser Source</h2>
-              <p className="text-xs text-slate-400">Tambahkan link ini ke OBS sebagai Browser Source</p>
-            </div>
+        {/* Link overlay + pratinjau */}
+        <section className="mt-6 rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+          <h2 className="text-base font-bold">Overlay</h2>
+          <p className="mb-4 text-xs text-gray-400">Pratinjau tampilan yang dilihat penonton, plus link untuk OBS dan layar penuh PC.</p>
+          <div className="mb-5 overflow-hidden rounded-xl border border-gray-700 bg-black">
+            <iframe
+              title="Pratinjau overlay"
+              src={'https://live.albiontools.fun/overlay/' + user?.username}
+              loading="lazy"
+              className="aspect-video w-full border-0"
+            />
           </div>
-          <div className="flex items-center gap-3">
-            <code className="flex-1 px-4 py-3 text-sm text-emerald-300 bg-slate-900/70 border border-slate-700/50 rounded-xl select-all overflow-x-auto font-mono">
-              https://live.albiontools.fun/overlay/{user.username}
-            </code>
-          </div>
-        </div>
-
-        {/* Fullscreen PC Link */}
-        <div className="mt-4 p-6 backdrop-blur-xl bg-gradient-to-br from-slate-800/50 to-indigo-900/30 border border-white/10 rounded-2xl shadow-2xl">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="text-2xl">🖥️</span>
-            <div>
-              <h2 className="font-bold text-white text-lg">Fullscreen PC</h2>
-              <p className="text-xs text-slate-400">Buka di browser PC — fullscreen otomatis terjaga saat ganti game</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <code className="flex-1 px-4 py-3 text-sm text-purple-300 bg-slate-900/70 border border-slate-700/50 rounded-xl select-all overflow-x-auto font-mono">
-              https://live.albiontools.fun/overlay-shell/{user.username}
+          <label className="mb-2 block text-sm font-medium text-gray-300">OBS Browser Source</label>
+          <code className="mb-4 block overflow-x-auto whitespace-nowrap rounded-xl border border-gray-700 bg-[#111827] px-4 py-3 font-mono text-sm text-amber-300 select-all">
+            https://live.albiontools.fun/overlay/{user?.username}
+          </code>
+          <label className="mb-2 block text-sm font-medium text-gray-300">Fullscreen PC</label>
+          <div className="flex flex-wrap items-center gap-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-xl border border-gray-700 bg-[#111827] px-4 py-3 font-mono text-sm text-amber-300 select-all">
+              https://live.albiontools.fun/overlay-shell/{user?.username}
             </code>
             <a
-              href={'https://live.albiontools.fun/overlay-shell/' + user.username}
+              href={'https://live.albiontools.fun/overlay-shell/' + user?.username}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 font-medium text-white bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl hover:from-purple-500 hover:to-indigo-500 transition-all shadow-lg hover:shadow-purple-500/50 whitespace-nowrap"
+              className="inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 py-3 font-bold text-gray-900 transition hover:bg-amber-400"
             >
-              🖥️ Buka
+              Buka
             </a>
           </div>
-        </div>
+        </section>
       </main>
-
-      <style>{`
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 15s ease infinite;
-        }
-        @keyframes gradient {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-shake {
-          animation: shake 0.5s ease;
-        }
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-5px); }
-          75% { transform: translateX(5px); }
-        }
-        .animate-slideDown {
-          animation: slideDown 0.3s ease;
-        }
-        @keyframes slideDown {
-          from { opacity: 0; transform: translateY(-10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(168, 85, 247, 0.5);
-          border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(168, 85, 247, 0.7);
-        }
-      `}</style>
     </div>
   );
 }

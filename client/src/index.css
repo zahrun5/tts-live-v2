@@ -11,3 +11,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   
 }
+
+html, body {
+  background-color: #111827;
+  overflow-x: hidden;
+}
