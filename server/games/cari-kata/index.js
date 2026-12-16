@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { generateNewRound } = require('./ai-word-generator');
+const { generateNewRound } = require('./round-from-bank');
 
 const PUZZLE_PATH = path.join(__dirname, 'puzzle.json');
 const USED_THEMES_PATH = path.join(__dirname, 'used-themes.json');
@@ -17,10 +17,17 @@ function getLevel() {
 }
 
 function loadPuzzleFromDisk() {
-  puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  // puzzle.json bisa belum ada (bank pohon masih kosong / baru dibersihkan).
+  try {
+    puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  } catch (e) {
+    puzzle = null;
+  }
+  return !!puzzle;
 }
 
 function buildStatePayload() {
+  if (!puzzle) return { error: 'Belum ada soal' };
   return {
     level: puzzle.level || 1,
     rows: puzzle.rows,
@@ -44,6 +51,7 @@ function buildStatePayload() {
 
 // Dipakai bot Telegram buat command /soal -- nunjukin tema & progres.
 function buildClueList() {
+  if (!puzzle) return { theme: null, words: [] };
   return {
     theme: puzzle.theme,
     words: puzzle.words.map(w => ({
@@ -56,11 +64,14 @@ function buildClueList() {
 }
 
 function isComplete() {
+  // Belum ada ronde = butuh ronde segar dari bank.
+  if (!puzzle) return true;
   return puzzle.words.every(w => w.found);
 }
 
 function handleAnswer({ answer }) {
   if (!answer) return { ok: false, msg: 'Jawaban kosong' };
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
 
   const norm = s => s.toString().trim().toUpperCase().replace(/[^A-Z]/g, '');
   const normAnswer = norm(answer);
@@ -88,9 +99,9 @@ function handleAnswer({ answer }) {
 
 async function preGenerate(level = null) {
   const targetLevel = level !== null ? level : currentLevel;
-  // Dipanggil di background sebelum ronde aktif selesai -- boleh coba AI
-  // dulu (delay beberapa detik gak masalah, penonton belum lihat apa-apa).
-  const result = await generateNewRound(targetLevel, false);
+  // Dipanggil di background sebelum ronde aktif selesai -- langsung
+  // ambil tema berikutnya dari bank pohon.
+  const result = await generateNewRound(targetLevel);
   if (!result.success) return { success: false, error: result.error };
   // JANGAN load puzzle dari disk, biar puzzle aktif gak ke-replace
   if (result.level) currentLevel = result.level;
@@ -100,8 +111,8 @@ async function preGenerate(level = null) {
 async function onComplete(level = null) {
   const targetLevel = level !== null ? level : currentLevel;
   // Dipanggil pas ronde BENAR-BENAR selesai di live -- HARUS instan,
-  // skip AI, langsung pakai bank fallback (statis + hasil ai-worker.js).
-  const result = await generateNewRound(targetLevel, true);
+  // langsung pakai bank pohon.
+  const result = await generateNewRound(targetLevel);
   if (!result.success) return { success: false, error: result.error };
   loadPuzzleFromDisk(); // Load baru setelah round BENAR-BENAR selesai
   if (result.level) currentLevel = result.level;
@@ -109,6 +120,7 @@ async function onComplete(level = null) {
 }
 
 function reset() {
+  if (!puzzle) return;
   puzzle.words.forEach(w => { w.found = false; });
 }
 
@@ -116,6 +128,7 @@ function reset() {
 // Dipanggil dari vote-controller.js (hasil vote "nyerah" penonton). Nggak
 // nambah skor ke siapa-siapa, cuma reveal 1 kata di grid.
 function revealRandomAnswer() {
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
   const unfound = puzzle.words.filter(w => !w.found);
   if (unfound.length === 0) return { ok: false, msg: 'Semua kata sudah ditemukan' };
 

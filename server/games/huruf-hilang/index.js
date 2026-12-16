@@ -55,6 +55,7 @@ function pickWord(excludeWords) {
   if (candidates.length === 0) candidates = bank.filter(w => !exclude.has(w));
   if (candidates.length === 0) candidates = bank;
 
+  if (candidates.length === 0) return null; // bank kata kosong
   const word = candidates[Math.floor(Math.random() * candidates.length)];
   saveUsed([...used, word]);
   return word;
@@ -80,6 +81,7 @@ function fillAllSlots() {
   const usedInBatch = [];
   for (let i = 1; i <= TOTAL_SLOTS; i++) {
     const word = pickWord(usedInBatch);
+    if (!word) break;
     usedInBatch.push(word);
     fresh.push({
       id: i,
@@ -141,6 +143,9 @@ function handleAnswer({ answer, player }) {
 async function onComplete() {
   await sleep(ROUND_COMPLETE_DELAY_MS);
   slots = fillAllSlots();
+  if (slots.length === 0) {
+    return { success: false, error: 'Bank kata masih kosong, Huruf Hilang istirahat dulu' };
+  }
   return { success: true, source: 'wordbank' };
 }
 

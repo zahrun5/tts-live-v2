@@ -1,13 +1,12 @@
 /**
  * Word Bank - Susun Kata Acak
  *
- * Beda sama Sambung Kata/TTS: di sini nggak butuh AI generate real-time,
- * karena tiap slot perlu diganti CEPAT (tiap kali kejawab + cooldown 3-5
- * detik) — manggil AI per-kata bakal kelamaan dan gampang gagal pas live.
- *
- * Jadi sumber katanya cukup wordbank statis (fallback-wordbank.json) yang
- * di-cycle pake riwayat used-words.json (mirip pola used-words TTS), biar
- * kata nggak keulang-ulang berdekatan tapi tetep instan diambil.
+ * Sumber kata: bank lokal (fallback-manager, folder fallback/) kalau
+ * nanti diisi kurasi manual, ditambah file statis fallback-wordbank.json
+ * kalau masih ada. Bank lama dan AI worker sudah dicabut permanen;
+ * selama stok kosong, loadWordbank mengembalikan [] dan pickNextWord
+ * mengembalikan null -- game istirahat, tidak crash.
+ * Huruf Hilang ikut memakai loadWordbank dari sini.
  */
 
 const fs = require('fs');
@@ -16,22 +15,25 @@ const { getAllFallbackWords } = require('./fallback-manager');
 
 const WORDBANK_PATH = path.join(__dirname, 'fallback-wordbank.json');
 const USED_WORDS_PATH = path.join(__dirname, 'used-words.json');
-const USED_HISTORY_LIMIT = 900; // digedein karena sumber kata sekarang gabungan static + bank AI
+const USED_HISTORY_LIMIT = 900;
 
-// Gabungan kata statis (fallback-wordbank.json, selalu ada dari awal) +
-// kata hasil AI yang udah ditabung ai-worker.js ke fallback/bank-*.json.
-// Kalau bank AI masih kosong (worker belum sempat isi), tetep jalan normal
-// pakai wordbank statis doang -- nggak pernah nge-block game.
 function loadWordbank() {
-  const staticWords = JSON.parse(fs.readFileSync(WORDBANK_PATH, 'utf8'));
-  const aiWords = getAllFallbackWords();
-  return Array.from(new Set([...staticWords, ...aiWords]));
+  let staticWords = [];
+  try {
+    const data = JSON.parse(fs.readFileSync(WORDBANK_PATH, 'utf8'));
+    if (Array.isArray(data)) staticWords = data.filter(w => typeof w === 'string');
+  } catch (e) {
+    staticWords = []; // file statis sudah dihapus = stok dari bank lokal saja
+  }
+  const bankWords = getAllFallbackWords();
+  return Array.from(new Set([...staticWords, ...bankWords]));
 }
 
 function loadUsedWords() {
   try {
     if (!fs.existsSync(USED_WORDS_PATH)) return [];
-    return JSON.parse(fs.readFileSync(USED_WORDS_PATH, 'utf8'));
+    const data = JSON.parse(fs.readFileSync(USED_WORDS_PATH, 'utf8'));
+    return Array.isArray(data) ? data : [];
   } catch (e) {
     console.error('⚠️ [Susun Kata Acak] Gagal baca used-words.json, mulai dari kosong:', e.message);
     return [];
@@ -39,26 +41,28 @@ function loadUsedWords() {
 }
 
 function saveUsedWords(used) {
-  fs.writeFileSync(USED_WORDS_PATH, JSON.stringify(used.slice(-USED_HISTORY_LIMIT), null, 2), 'utf8');
+  try {
+    fs.writeFileSync(USED_WORDS_PATH, JSON.stringify(used.slice(-USED_HISTORY_LIMIT), null, 2), 'utf8');
+  } catch (e) {
+    console.error('⚠️ [Susun Kata Acak] Gagal simpan used-words.json:', e.message);
+  }
 }
 
 /**
- * Ambil 1 kata baru dari wordbank yang belum kepakai di daftar `excludeWords`
- * (kata-kata yang lagi AKTIF di slot lain, biar 6 slot nggak dobel) DAN
- * belum ada di riwayat used-words terbaru (biar nggak keulang berdekatan
- * lintas ronde). Kalau semua kehabisan, mulai cycle dari awal lagi.
+ * Ambil 1 kata baru yang belum kepakai di slot lain dan belum ada di
+ * riwayat used-words terbaru. Bank kosong -> null.
  */
 function pickNextWord(excludeWords = []) {
   const bank = loadWordbank();
+  if (bank.length === 0) return null;
   const used = loadUsedWords();
-  const excludeSet = new Set(excludeWords.map(w => w.toUpperCase()));
+  const excludeSet = new Set(excludeWords.map(w => String(w).toUpperCase()));
 
   let candidates = bank.filter(w => !used.includes(w) && !excludeSet.has(w));
   if (candidates.length === 0) {
     candidates = bank.filter(w => !excludeSet.has(w));
   }
   if (candidates.length === 0) {
-    // Kepepet banget (wordbank lebih kecil dari 6 slot) -- ambil random dari semua
     candidates = bank;
   }
 
@@ -69,11 +73,10 @@ function pickNextWord(excludeWords = []) {
 
 /**
  * Acak huruf 1 kata. Dijamin hasilnya beda dari kata asli (kecuali kata
- * cuma 1 huruf unik berulang semua, misal "AAAA" -- kasus ini nggak ada
- * di wordbank kita karena minimal panjang 3 huruf dan bukan kata aneh).
+ * cuma 1 huruf unik berulang semua).
  */
 function scrambleWord(word) {
-  const letters = word.split('');
+  const letters = String(word).split('');
   let attempt = 0;
   let scrambled = word;
 

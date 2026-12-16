@@ -76,38 +76,78 @@ function syncTemplate(srcDir, destDir) {
   }
 }
 
-// Bank soal (fallback/, fallback-themes.json) hanya disalin kalau belum ada, jadi
-// pembersihan bank di repo tidak pernah sampai ke room yang sudah berjalan.
-// Solusi: kalau isi games/BANK_VERSION di template berbeda dengan penanda di room,
-// bank room diganti dengan bank template (sekali). Naikkan BANK_VERSION setiap
-// kali bank di repo dibersihkan/diganti. File state (used-*, puzzle, question) aman.
+// Bank soal lama per-room tidak ikut bersih hanya dengan menghapus bank di
+// repo: syncTemplate tidak pernah menghapus file di room. Jadi kalau isi
+// games/BANK_VERSION di template berbeda dengan penanda di room, sisa bank
+// lama di room dibersihkan sekali: folder fallback/ dan quarantine/, file
+// used-*.json, state ronde lama (puzzle/question/state), file statis
+// fallback-*.json, dan file ai-worker/ai-*-generator yang sudah dicabut.
+// Pembersihan ini jalan walaupun template sudah tidak punya folder bank.
+// Yang disentuh hanya nama-nama dikenal di dalam games/<game>/ room;
+// data pengguna lain (leaderboard, room-state, pengaturan) tidak disentuh.
+// Bank pohon bersama (bank-pohon/kategori.json) disalin ulang dari template
+// supaya isi kurasi terbaru sampai ke room. Naikkan BANK_VERSION setiap
+// kali isi bank di repo berubah.
+const BANK_STATE_FILES = [
+  'puzzle.json', 'puzzle-generated.json', 'puzzle-input.json',
+  'question.json', 'state.json'
+];
+const BANK_STATIC_FILES = [
+  'fallback-themes.json', 'fallback-wordbank.json'
+];
+
 function refreshBanksIfNeeded(srcDir, destDir) {
   let want = '';
-  try { want = fs.readFileSync(path.join(srcDir, 'BANK_VERSION'), 'utf8').trim(); } catch (e) { return; }
-  if (!want) return;
+  try { want = fs.readFileSync(path.join(srcDir, 'BANK_VERSION'), 'utf8').trim(); } catch (e) { return false; }
+  if (!want) return false;
   const markerFile = path.join(destDir, '.bank-version');
   let have = '';
   try { have = fs.readFileSync(markerFile, 'utf8').trim(); } catch (e) {}
-  if (have === want) return;
+  if (have === want) return false;
 
-  const replaceDir = (src, dest) => {
-    fs.rmSync(dest, { recursive: true, force: true });
-    fs.mkdirSync(dest, { recursive: true });
-    for (const e of fs.readdirSync(src, { withFileTypes: true })) {
-      if (e.isFile()) fs.copyFileSync(path.join(src, e.name), path.join(dest, e.name));
-    }
-  };
-  for (const g of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    if (!g.isDirectory()) continue;
-    const gs = path.join(srcDir, g.name), gd = path.join(destDir, g.name);
-    for (const sub of ['fallback', 'quarantine']) {
-      if (fs.existsSync(path.join(gs, sub))) replaceDir(path.join(gs, sub), path.join(gd, sub));
-    }
-    const themes = path.join(gs, 'fallback-themes.json');
-    if (fs.existsSync(themes)) fs.copyFileSync(themes, path.join(gd, 'fallback-themes.json'));
+  // Daftar folder game: gabungan template dan room (game yang sudah
+  // tidak ada di template pun sisa banknya tetap dibersihkan).
+  const gameNames = new Set();
+  for (const dir of [srcDir, destDir]) {
+    try {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (e.isDirectory()) gameNames.add(e.name);
+      }
+    } catch (e) {}
   }
+
+  for (const name of gameNames) {
+    if (name === 'bank-pohon') continue;
+    const gd = path.join(destDir, name);
+    if (!fs.existsSync(gd)) continue;
+
+    for (const sub of ['fallback', 'quarantine']) {
+      fs.rmSync(path.join(gd, sub), { recursive: true, force: true });
+    }
+    let entries = [];
+    try { entries = fs.readdirSync(gd); } catch (e) {}
+    for (const file of entries) {
+      const isUsed = /^used-.*\.json$/.test(file);
+      const isState = BANK_STATE_FILES.includes(file);
+      const isStatic = BANK_STATIC_FILES.includes(file);
+      const isAiLeftover = file === 'ai-worker.js' || /^ai-.*-generator\.js$/.test(file);
+      if (isUsed || isState || isStatic || isAiLeftover) {
+        fs.rmSync(path.join(gd, file), { force: true });
+      }
+    }
+  }
+
+  // Bank pohon bersama: salin versi template menimpa salinan room.
+  const kategoriSrc = path.join(srcDir, 'bank-pohon', 'kategori.json');
+  if (fs.existsSync(kategoriSrc)) {
+    const kategoriDestDir = path.join(destDir, 'bank-pohon');
+    fs.mkdirSync(kategoriDestDir, { recursive: true });
+    fs.copyFileSync(kategoriSrc, path.join(kategoriDestDir, 'kategori.json'));
+  }
+
   fs.writeFileSync(markerFile, want);
-  console.log(`[Room] Bank soal diperbarui ke versi ${want}`);
+  console.log(`[Room] Bank soal diperbarui ke versi ${want} (sisa bank lama dibersihkan)`);
+  return true;
 }
 
 // Game yang menerima event LIKE (tap layar) dari TikTok.
@@ -160,13 +200,23 @@ class Room {
   async start() {
     fs.mkdirSync(this.roomDir, { recursive: true });
     syncTemplate(this.templateDir, path.join(this.roomDir, 'games'));
-    refreshBanksIfNeeded(this.templateDir, path.join(this.roomDir, 'games'));
-    fs.copyFileSync(this.aiClientPath, path.join(this.roomDir, 'ai-client.js'));
-    // Penjaga kualitas bank (require('../../tools/bank-rules') dari games/<game>/) ikut disalin.
-    fs.mkdirSync(path.join(this.roomDir, 'tools'), { recursive: true });
-    fs.copyFileSync(path.join(__dirname, '../tools/bank-rules.js'), path.join(this.roomDir, 'tools', 'bank-rules.js'));
-    fs.mkdirSync(path.join(this.roomDir, 'tools', 'data'), { recursive: true });
-    fs.copyFileSync(path.join(__dirname, '../tools/data/id-common.txt'), path.join(this.roomDir, 'tools', 'data', 'id-common.txt'));
+    const bankRefreshed = refreshBanksIfNeeded(this.templateDir, path.join(this.roomDir, 'games'));
+    // ai-client.js dan penjaga kualitas bank hanya disalin kalau file
+    // sumbernya masih ada (AI generator soal sudah dicabut permanen,
+    // jadi ketiadaan file ini tidak boleh bikin room gagal start).
+    if (this.aiClientPath && fs.existsSync(this.aiClientPath)) {
+      fs.copyFileSync(this.aiClientPath, path.join(this.roomDir, 'ai-client.js'));
+    }
+    const bankRulesSrc = path.join(__dirname, '../tools/bank-rules.js');
+    if (fs.existsSync(bankRulesSrc)) {
+      fs.mkdirSync(path.join(this.roomDir, 'tools'), { recursive: true });
+      fs.copyFileSync(bankRulesSrc, path.join(this.roomDir, 'tools', 'bank-rules.js'));
+      const commonWordsSrc = path.join(__dirname, '../tools/data/id-common.txt');
+      if (fs.existsSync(commonWordsSrc)) {
+        fs.mkdirSync(path.join(this.roomDir, 'tools', 'data'), { recursive: true });
+        fs.copyFileSync(commonWordsSrc, path.join(this.roomDir, 'tools', 'data', 'id-common.txt'));
+      }
+    }
 
     this.games = require(path.join(this.roomDir, 'games', 'game-registry'));
     const allIds = Object.keys(this.games);
@@ -175,6 +225,9 @@ class Room {
     this.liveTarget = saved.liveTarget || saved.liveUsername || null;
     this.leaderboard = saved.leaderboard || {};
     this.initialized = new Set(saved.initialized || []);
+    // Bank baru dibersihkan: state ronde lama ikut terhapus, jadi tanda
+    // initialized lama tidak berlaku -- semua game harus ambil ronde segar.
+    if (bankRefreshed) this.initialized.clear();
 
     const s = this.initialSettings;
     this.pool = this.cleanPool(s.randomGames) || saved.pool || allIds;
@@ -249,10 +302,20 @@ class Room {
     try {
       const g = this.activeGame;
       const needsFresh = !this.initialized.has(this.activeGameId) || (g.isComplete && g.isComplete());
-      if (needsFresh && g.onComplete) await g.onComplete(this.getRandomLevel());
+      if (needsFresh && g.onComplete) {
+        const result = await g.onComplete(this.getRandomLevel());
+        if (result && result.success === false) {
+          // Stok soal game ini kosong: jangan tandai initialized, biar
+          // dicoba lagi nanti setelah bank terisi. Bukan error fatal.
+          console.log(`[Room ${this.username}] ${this.activeGameId} belum ada soal: ${result.error || 'stok kosong'}`);
+          return false;
+        }
+      }
       this.initialized.add(this.activeGameId);
+      return true;
     } catch (err) {
       console.error(`[Room ${this.username}] ensureRoundReady gagal:`, err.message);
+      return false;
     }
   }
 
@@ -564,44 +627,70 @@ class Room {
     return { ok: true, id: gameId };
   }
 
-  async switchGameAndGenerateRound(nextId) {
-    const nextGame = this.games[nextId];
+  // Coba buat ronde di satu game. Return { ok, result } atau { ok: false, error }.
+  // Game aktif room TIDAK diganti di sini; pemanggil yang memutuskan.
+  async tryGenerateRound(gameId) {
+    const game = this.games[gameId];
+    if (!game) return { ok: false, error: `Game "${gameId}" tidak ada` };
     try {
-      await nextGame.init();
+      await game.init();
     } catch (err) {
-      console.error(`❌ [Room ${this.username}] gagal init "${nextId}" (rotasi):`, err.message);
-      this.emit('puzzle:error', { message: `Gagal menyiapkan game "${nextId}"` });
-      return;
+      console.error(`❌ [Room ${this.username}] gagal init "${gameId}" (rotasi):`, err.message);
+      return { ok: false, error: `Gagal menyiapkan game "${gameId}"` };
     }
+    if (!game.onComplete) return { ok: true, result: { success: true } };
+    try {
+      const result = await game.onComplete(this.getRandomLevel());
+      if (!result || result.success === false) {
+        return { ok: false, error: (result && result.error) || `Stok soal "${gameId}" kosong` };
+      }
+      return { ok: true, result };
+    } catch (err) {
+      console.error(`❌ [Room ${this.username}] error generate ronde "${gameId}":`, err.stack || err.message);
+      return { ok: false, error: 'Error internal saat ganti game' };
+    }
+  }
 
-    this.activeGame = nextGame;
-    this.activeGameId = nextId;
-    this.bindBroadcaster();
-    this.saveState();
+  // Rotasi: coba kandidat satu per satu. Game yang stok soalnya kosong
+  // dilewati, bukan bikin rotasi macet. Kalau semua kandidat kosong,
+  // game aktif lama tetap dipertahankan dan penonton dikasih tahu sekali.
+  async switchGameAndGenerateRound(nextId) {
+    const pool = (this.pool && this.pool.length > 0) ? this.pool : Object.keys(this.games);
+    const candidates = [nextId, ...pool.filter(id => id !== nextId && id !== this.activeGameId)]
+      .filter(id => this.games[id] && this.hasReadyFrontend(id));
 
     this.isGeneratingNext = true;
-    this.emit('puzzle:completed', { message: `Ronde selesai! Ganti ke game "${nextId}"...` });
     try {
-      const result = await this.activeGame.onComplete(this.getRandomLevel());
-      if (!result || result.success === false) {
-        this.emit('puzzle:error', { message: `Gagal membuat soal buat game "${nextId}"` });
-        return;
+      for (const candidateId of candidates) {
+        const attempt = await this.tryGenerateRound(candidateId);
+        if (!attempt.ok) {
+          console.log(`[Room ${this.username}] Rotasi melewati "${candidateId}": ${attempt.error}`);
+          continue;
+        }
+
+        const result = attempt.result;
+        this.activeGame = this.games[candidateId];
+        this.activeGameId = candidateId;
+        this.bindBroadcaster();
+        this.initialized.add(candidateId);
+        this.saveState();
+
+        this.emit('puzzle:completed', { message: `Ronde selesai! Ganti ke game "${candidateId}"...` });
+        const statePayload = this.activeGame.buildStatePayload();
+        this.emit('game:switched', { gameId: candidateId, state: statePayload, mode: this.mode });
+        this.emit('leaderboard:update', this.buildLeaderboardPayload()); this.emit('scores:update', this.buildFullScorePayload());
+        this.emit('update', statePayload);
+        this.emit('puzzle:new', {
+          clues: this.activeGame.buildClueList ? this.activeGame.buildClueList() : null,
+          source: result.source || 'random-rotation',
+          level: result.level
+        });
+        setTimeout(() => this.emit('update', this.activeGame.buildStatePayload()), 500);
+        return true;
       }
-      this.initialized.add(nextId);
-      this.saveState();
-      const statePayload = this.activeGame.buildStatePayload();
-      this.emit('game:switched', { gameId: nextId, state: statePayload, mode: this.mode });
-      this.emit('leaderboard:update', this.buildLeaderboardPayload()); this.emit('scores:update', this.buildFullScorePayload());
-      this.emit('update', statePayload);
-      this.emit('puzzle:new', {
-        clues: this.activeGame.buildClueList ? this.activeGame.buildClueList() : null,
-        source: result.source || 'random-rotation',
-        level: result.level
-      });
-      setTimeout(() => this.emit('update', this.activeGame.buildStatePayload()), 500);
-    } catch (err) {
-      console.error(`❌ [Room ${this.username}] error generate ronde "${nextId}":`, err.stack || err.message);
-      this.emit('puzzle:error', { message: 'Error internal saat ganti game' });
+
+      this.emit('puzzle:error', { message: 'Semua game di rotasi belum ada soalnya' });
+      return false;
     } finally {
       this.isGeneratingNext = false;
     }
@@ -660,6 +749,12 @@ class Room {
     try {
       const result = await this.activeGame.onComplete(this.getRandomLevel());
       if (!result || result.success === false) {
+        // Stok game aktif kosong: di mode random jangan macet di sini,
+        // pindah ke game lain di pool yang masih punya soal.
+        if (this.mode === MODE_RANDOM) {
+          const moved = await this.switchGameAndGenerateRound(this.pickRandomGameId(this.activeGameId));
+          if (moved) return { ok: true, source: 'random-rotation' };
+        }
         return { ok: false, error: result ? result.error : 'Gagal skip soal' };
       }
       this.resetRoundStats();

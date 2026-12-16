@@ -1,13 +1,20 @@
 const fs = require('fs');
 const path = require('path');
-const { generateNewRound, BOARD_SLOTS } = require('./ai-question-generator');
+const { generateNewRound, BOARD_SLOTS } = require('./round-from-bank');
 
 const QUESTION_PATH = path.join(__dirname, 'question.json');
 
 let state = null;
 
 function loadFromDisk() {
-  state = JSON.parse(fs.readFileSync(QUESTION_PATH, 'utf8'));
+  // question.json bisa belum ada (bank pohon masih kosong / baru dibersihkan).
+  // State kosong itu aman: payload menampilkan "Menunggu soal...".
+  try {
+    state = JSON.parse(fs.readFileSync(QUESTION_PATH, 'utf8'));
+  } catch (e) {
+    state = null;
+  }
+  return !!state;
 }
 
 function saveToDisk() {
@@ -118,6 +125,7 @@ function buildClueList() {
 
 function handleAnswer({ answer, player }) {
   if (!answer) return { ok: false, msg: 'Jawaban kosong' };
+  if (!state) return { ok: false, msg: 'Belum ada soal aktif' };
 
   const norm = s => s.toString().trim().toUpperCase().replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim();
   const normAnswer = norm(answer);
@@ -162,25 +170,28 @@ function handleAnswer({ answer, player }) {
 // ---------- Game lifecycle ----------
 
 function isComplete() {
+  // Belum ada ronde = butuh ronde segar dari bank.
+  if (!state) return true;
   return boardFilledCount() >= state.boardSlots;
 }
 
 async function preGenerate() {
-  const result = await generateNewRound(false); // false = coba AI dulu
+  const result = await generateNewRound(); // langsung dari bank pohon
   if (!result.success) return { success: false, error: result.error };
   // Jangan load — biar soal aktif gak ke-replace
   return { success: true, source: result.source };
 }
 
 async function onComplete() {
-  // Kalau dipanggil langsung (tanpa cache), skip AI biar cepat — langsung pakai fallback
-  const result = await generateNewRound(true); // true = skip AI, langsung fallback
+  // Langsung ambil soal berikutnya dari bank pohon (instan, tanpa AI).
+  const result = await generateNewRound();
   if (!result.success) return { success: false, error: result.error };
   loadFromDisk();
   return { success: true, source: result.source };
 }
 
 function reset() {
+  if (!state) return;
   state.answers.forEach(a => {
     a.found = false;
     a.foundBy = null;
@@ -193,6 +204,7 @@ function reset() {
 // Dipanggil dari vote-controller.js (hasil vote "nyerah" penonton). Nggak
 // nambah skor ke siapa-siapa, cuma isi 1 slot board yang masih kosong.
 function revealRandomAnswer() {
+  if (!state) return { ok: false, msg: 'Belum ada soal aktif' };
   const unfound = state.answers.filter(a => !a.found);
   if (unfound.length === 0) return { ok: false, msg: 'Semua jawaban sudah ketemu' };
 

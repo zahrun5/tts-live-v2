@@ -17,8 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { callAIGenerator } = require('./ai-sentence-generator');
-const { saveFallbackSentence, pickFallbackSentences, getTotalCount } = require('./fallback-manager');
+const { pickFallbackSentences, getTotalCount } = require('./fallback-manager');
 
 const STATE_FILE = path.join(__dirname, 'state.json');
 const USED_FILE = path.join(__dirname, 'used-sentences.json');
@@ -84,32 +83,12 @@ function saveStateToDisk() {
 
 // ---------- Generate ronde baru (banyak soal sekaligus) ----------
 
-async function generateNewRound(skipAI = false) {
+async function generateNewRound() {
   const used = loadUsedSentences();
   const targetCount = randomRoundSize();
 
-  if (!skipAI) {
-    try {
-      console.log('🤖 [Susun Kalimat] Mencoba AI...');
-      const generated = await callAIGenerator();
-      const fresh = generated.filter(i => !used.includes(i.sentence));
-      const pool = fresh.length >= targetCount ? fresh : generated;
-      const picks = pool.slice(0, targetCount);
-
-      if (picks.length > 0) {
-        saveUsedSentences(used, picks.map(p => p.sentence));
-        picks.forEach(p => saveFallbackSentence(p));
-        state = buildState(picks);
-        saveStateToDisk();
-        console.log(`✓ [Susun Kalimat] AI: ${picks.length} soal baru`);
-        return { success: true, source: 'ai', count: picks.length };
-      }
-    } catch (err) {
-      console.warn(`⚠️ [Susun Kalimat] AI gagal: ${err.message}`);
-    }
-  }
-
-  // Bank fallback
+  // Bank lokal saja (kurasi manual). Tidak ada AI generator lagi:
+  // kalau bank kosong, ronde gagal rapi dan rotasi melewati game ini.
   const picks = pickFallbackSentences(used, targetCount);
   if (picks.length > 0) {
     saveUsedSentences(used, picks.map(p => p.sentence));
@@ -119,7 +98,7 @@ async function generateNewRound(skipAI = false) {
     return { success: true, source: 'bank', count: picks.length };
   }
 
-  return { success: false, error: 'Bank kalimat kosong dan AI gagal' };
+  return { success: false, error: 'Bank kalimat masih kosong, Susun Kalimat istirahat dulu' };
 }
 
 // ---------- Game interface ----------
@@ -218,22 +197,16 @@ function handleAnswer({ number, answer, player }) {
 }
 
 async function preGenerate() {
-  // Dipanggil di background — coba AI, simpan ke bank, jangan replace state aktif
-  try {
-    const items = await callAIGenerator();
-    let saved = 0;
-    for (const item of items) {
-      if (saveFallbackSentence(item)) saved++;
-    }
-    return { success: true, source: 'ai', saved };
-  } catch (err) {
-    return { success: false, error: err.message };
-  }
+  // Tidak ada yang perlu disiapkan di background: bank dibaca langsung
+  // saat onComplete. Cukup laporkan stoknya.
+  const total = getTotalCount();
+  if (total === 0) return { success: false, error: 'Bank kalimat masih kosong' };
+  return { success: true, source: 'bank', total };
 }
 
 async function onComplete() {
-  // Dipanggil saat ronde selesai (semua soal kejawab) — skip AI, langsung dari bank
-  const result = await generateNewRound(true);
+  // Dipanggil saat ronde selesai (semua soal kejawab) — langsung dari bank
+  const result = await generateNewRound();
   return result;
 }
 

@@ -1,0 +1,1434 @@
+{
+ "induk": [
+  {
+   "id": "hewan",
+   "nama": "Hewan",
+   "turunan": [
+    {
+     "anggota": [
+      "SAPI",
+      "KAMBING",
+      "KUDA",
+      "GAJAH",
+      "JERAPAH",
+      "SINGA",
+      "HARIMAU",
+      "RUSA",
+      "ZEBRA",
+      "BADAK",
+      "KERBAU",
+      "MONYET"
+     ],
+     "id": "hewan-darat",
+     "nama": "Hewan Darat",
+     "pertanyaan": "Sebutkan hewan darat"
+    },
+    {
+     "anggota": [
+      "IKAN",
+      "HIU",
+      "PAUS",
+      "LUMBA-LUMBA",
+      "GURITA",
+      "CUMI",
+      "UDANG",
+      "KEPITING",
+      "KERANG",
+      "UBUR-UBUR",
+      "PENYU",
+      "LELE"
+     ],
+     "id": "hewan-air",
+     "nama": "Hewan Air",
+     "pertanyaan": "Sebutkan hewan air"
+    },
+    {
+     "anggota": [
+      "AYAM",
+      "BEBEK",
+      "ANGSA",
+      "MERPATI",
+      "ELANG",
+      "GAGAK",
+      "KENARI",
+      "NURI",
+      "CENDRAWASIH",
+      "FLAMINGO",
+      "PENGUIN",
+      "KASUARI"
+     ],
+     "id": "burung",
+     "nama": "Burung",
+     "pertanyaan": "Sebutkan burung"
+    },
+    {
+     "anggota": [
+      "SEMUT",
+      "LEBAH",
+      "KUPU-KUPU",
+      "CAPUNG",
+      "BELALANG",
+      "JANGKRIK",
+      "KUMBANG",
+      "NYAMUK",
+      "LALAT",
+      "KECOA",
+      "RAYAP",
+      "ULAT"
+     ],
+     "id": "serangga",
+     "nama": "Serangga",
+     "pertanyaan": "Sebutkan serangga"
+    },
+    {
+     "anggota": [
+      "KUCING",
+      "ANJING",
+      "KELINCI",
+      "HAMSTER",
+      "KURA-KURA",
+      "LANDAK",
+      "MUSANG",
+      "MARMUT",
+      "KENARI",
+      "AYAM",
+      "BEBEK",
+      "IKAN"
+     ],
+     "id": "hewan-peliharaan",
+     "nama": "Hewan Peliharaan",
+     "pertanyaan": "Sebutkan hewan peliharaan"
+    },
+    {
+     "anggota": [
+      "SINGA",
+      "HARIMAU",
+      "MACAN",
+      "SERIGALA",
+      "BUAYA",
+      "ULAR",
+      "ELANG",
+      "HIU",
+      "JAGUAR",
+      "CITAH",
+      "BERUANG",
+      "KOMODO"
+     ],
+     "id": "hewan-pemakan-daging",
+     "nama": "Hewan Pemakan Daging",
+     "pertanyaan": "Sebutkan hewan pemakan daging"
+    }
+   ]
+  },
+  {
+   "id": "kendaraan",
+   "nama": "Kendaraan",
+   "turunan": [
+    {
+     "id": "kendaraan-darat",
+     "nama": "Kendaraan Darat",
+     "pertanyaan": "Sebutkan kendaraan darat",
+     "anggota": [
+      "MOBIL",
+      "MOTOR",
+      "SEPEDA",
+      "BUS",
+      "TRUK",
+      "KERETA",
+      "BECAK",
+      "BAJAJ",
+      "DELMAN",
+      "SKUTER",
+      "ANGKOT",
+      "TRAKTOR"
+     ]
+    },
+    {
+     "id": "kendaraan-air",
+     "nama": "Kendaraan Air",
+     "pertanyaan": "Sebutkan kendaraan air",
+     "anggota": [
+      "KAPAL",
+      "PERAHU",
+      "SAMPAN",
+      "RAKIT",
+      "FERI",
+      "KANO",
+      "TONGKANG",
+      "SEKOCI",
+      "JUKUNG",
+      "PINISI",
+      "KELOTOK",
+      "GETEK"
+     ]
+    },
+    {
+     "id": "kendaraan-udara",
+     "nama": "Kendaraan Udara",
+     "pertanyaan": "Sebutkan kendaraan udara",
+     "anggota": [
+      "PESAWAT",
+      "HELIKOPTER",
+      "ROKET",
+      "BALON",
+      "DRONE",
+      "PARALAYANG",
+      "GANTOLLE",
+      "ZEPPELIN",
+      "JET",
+      "LAYANGAN"
+     ]
+    },
+    {
+     "id": "kendaraan-berat",
+     "nama": "Kendaraan Berat",
+     "pertanyaan": "Sebutkan kendaraan berat",
+     "anggota": [
+      "TRUK",
+      "TRAKTOR",
+      "EKSKAVATOR",
+      "BULDOZER",
+      "FORKLIFT",
+      "LOADER",
+      "GRADER",
+      "ROLLER",
+      "TANGKI",
+      "GERBONG",
+      "LOKOMOTIF",
+      "DEREK"
+     ]
+    },
+    {
+     "id": "kendaraan-laju-cepat",
+     "nama": "Kendaraan Laju Cepat",
+     "pertanyaan": "Sebutkan kendaraan laju cepat",
+     "anggota": [
+      "PESAWAT",
+      "ROKET",
+      "JET",
+      "HELIKOPTER",
+      "MOTOR",
+      "MOBIL",
+      "KERETA",
+      "JETSKI",
+      "SPEEDBOAT",
+      "AMBULANS"
+     ]
+    },
+    {
+     "id": "kendaraan-tradisional",
+     "nama": "Kendaraan Tradisional",
+     "pertanyaan": "Sebutkan kendaraan tradisional",
+     "anggota": [
+      "BECAK",
+      "DELMAN",
+      "ANDONG",
+      "DOKAR",
+      "BENDI",
+      "GEROBAK",
+      "SAMPAN",
+      "RAKIT",
+      "JUKUNG",
+      "KANO"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "makanan",
+   "nama": "Makanan",
+   "turunan": [
+    {
+     "id": "buah",
+     "nama": "Buah",
+     "pertanyaan": "Sebutkan buah",
+     "anggota": [
+      "APEL",
+      "JERUK",
+      "PISANG",
+      "MANGGA",
+      "ANGGUR",
+      "SEMANGKA",
+      "MELON",
+      "NANAS",
+      "PEPAYA",
+      "DURIAN",
+      "RAMBUTAN",
+      "SALAK"
+     ]
+    },
+    {
+     "id": "sayuran",
+     "nama": "Sayuran",
+     "pertanyaan": "Sebutkan sayuran",
+     "anggota": [
+      "BAYAM",
+      "KANGKUNG",
+      "WORTEL",
+      "KENTANG",
+      "BAWANG",
+      "CABAI",
+      "TOMAT",
+      "TERONG",
+      "BUNCIS",
+      "BROKOLI",
+      "KOL",
+      "LABU"
+     ]
+    },
+    {
+     "id": "jajanan-pasar",
+     "nama": "Jajanan Pasar",
+     "pertanyaan": "Sebutkan jajanan pasar",
+     "anggota": [
+      "LEMPER",
+      "KLEPON",
+      "ONDE-ONDE",
+      "SERABI",
+      "DODOL",
+      "WAJIK",
+      "LAPIS",
+      "NAGASARI",
+      "PUTU",
+      "CENIL",
+      "GETUK",
+      "APEM"
+     ]
+    },
+    {
+     "id": "makanan-khas-indonesia",
+     "nama": "Makanan Khas Indonesia",
+     "pertanyaan": "Sebutkan makanan khas indonesia",
+     "anggota": [
+      "RENDANG",
+      "SATE",
+      "BAKSO",
+      "SOTO",
+      "RAWON",
+      "GUDEG",
+      "PEMPEK",
+      "PAPEDA",
+      "COTO",
+      "KONRO",
+      "OPOR",
+      "LONTONG"
+     ]
+    },
+    {
+     "id": "minuman",
+     "nama": "Minuman",
+     "pertanyaan": "Sebutkan minuman",
+     "anggota": [
+      "TEH",
+      "KOPI",
+      "SUSU",
+      "SIRUP",
+      "BANDREK",
+      "BAJIGUR",
+      "JAMU",
+      "SODA",
+      "YOGURT",
+      "COKLAT",
+      "MARKISA",
+      "KELAPA"
+     ]
+    },
+    {
+     "id": "bumbu-dapur",
+     "nama": "Bumbu Dapur",
+     "pertanyaan": "Sebutkan bumbu dapur",
+     "anggota": [
+      "GARAM",
+      "GULA",
+      "MERICA",
+      "KETUMBAR",
+      "KUNYIT",
+      "JAHE",
+      "LENGKUAS",
+      "SERAI",
+      "KEMIRI",
+      "PALA",
+      "CENGKEH",
+      "JINTAN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rumah",
+   "nama": "Rumah",
+   "turunan": [
+    {
+     "id": "alat-dapur",
+     "nama": "Alat Dapur",
+     "pertanyaan": "Sebutkan alat dapur",
+     "anggota": [
+      "PISAU",
+      "GARPU",
+      "SENDOK",
+      "PIRING",
+      "GELAS",
+      "PANCI",
+      "WAJAN",
+      "KOMPOR",
+      "BLENDER",
+      "TALENAN",
+      "SPATULA",
+      "KULKAS"
+     ]
+    },
+    {
+     "id": "benda-kamar-mandi",
+     "nama": "Benda di Kamar Mandi",
+     "pertanyaan": "Sebutkan benda di kamar mandi",
+     "anggota": [
+      "SABUN",
+      "SAMPO",
+      "SIKAT",
+      "ODOL",
+      "HANDUK",
+      "GAYUNG",
+      "EMBER",
+      "CERMIN",
+      "SISIR",
+      "WASTAFEL",
+      "KLOSET",
+      "SHOWER"
+     ]
+    },
+    {
+     "id": "benda-kamar-tidur",
+     "nama": "Benda di Kamar Tidur",
+     "pertanyaan": "Sebutkan benda di kamar tidur",
+     "anggota": [
+      "KASUR",
+      "BANTAL",
+      "GULING",
+      "SELIMUT",
+      "LEMARI",
+      "MEJA",
+      "LAMPU",
+      "KIPAS",
+      "GORDEN",
+      "JAM",
+      "BONEKA",
+      "KARPET"
+     ]
+    },
+    {
+     "id": "perabot-rumah",
+     "nama": "Perabot Rumah",
+     "pertanyaan": "Sebutkan perabot rumah",
+     "anggota": [
+      "MEJA",
+      "KURSI",
+      "LEMARI",
+      "SOFA",
+      "RAK",
+      "CERMIN",
+      "LAMPU",
+      "KARPET",
+      "GORDEN",
+      "DIPAN",
+      "BUFET",
+      "NAKAS"
+     ]
+    },
+    {
+     "id": "alat-kebersihan",
+     "nama": "Alat Kebersihan",
+     "pertanyaan": "Sebutkan alat kebersihan",
+     "anggota": [
+      "SAPU",
+      "PEL",
+      "KEMOCENG",
+      "SIKAT",
+      "SABUN",
+      "EMBER",
+      "GAYUNG",
+      "LAP",
+      "PENYEDOT",
+      "SEROK",
+      "KANEBO",
+      "SPONS"
+     ]
+    },
+    {
+     "id": "bahan-bangunan",
+     "nama": "Bahan Bangunan",
+     "pertanyaan": "Sebutkan bahan bangunan",
+     "anggota": [
+      "SEMEN",
+      "PASIR",
+      "BATU",
+      "KAYU",
+      "BESI",
+      "BAJA",
+      "KACA",
+      "GENTENG",
+      "KERAMIK",
+      "CAT",
+      "PAKU",
+      "TRIPLEK"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alam",
+   "nama": "Alam",
+   "turunan": [
+    {
+     "id": "bunga",
+     "nama": "Bunga",
+     "pertanyaan": "Sebutkan bunga",
+     "anggota": [
+      "MAWAR",
+      "MELATI",
+      "ANGGREK",
+      "TULIP",
+      "MATAHARI",
+      "KAMBOJA",
+      "DAHLIA",
+      "KRISAN",
+      "LAVENDER",
+      "TERATAI",
+      "SAKURA",
+      "KENANGA"
+     ]
+    },
+    {
+     "id": "pohon",
+     "nama": "Pohon",
+     "pertanyaan": "Sebutkan pohon",
+     "anggota": [
+      "JATI",
+      "MAHONI",
+      "BERINGIN",
+      "KELAPA",
+      "PINUS",
+      "CEMARA",
+      "AKASIA",
+      "TREMBESI",
+      "SENGON",
+      "RANDU",
+      "WARU",
+      "MANGGA"
+     ]
+    },
+    {
+     "id": "cuaca-dan-alam",
+     "nama": "Cuaca dan Alam",
+     "pertanyaan": "Sebutkan cuaca dan alam",
+     "anggota": [
+      "HUJAN",
+      "PANAS",
+      "MENDUNG",
+      "BERANGIN",
+      "PETIR",
+      "GUNTUR",
+      "PELANGI",
+      "KABUT",
+      "EMBUN",
+      "SALJU",
+      "BADAI",
+      "GERIMIS"
+     ]
+    },
+    {
+     "id": "tempat-wisata-alam",
+     "nama": "Tempat Wisata Alam",
+     "pertanyaan": "Sebutkan tempat wisata alam",
+     "anggota": [
+      "PANTAI",
+      "GUNUNG",
+      "DANAU",
+      "HUTAN",
+      "GUA",
+      "LEMBAH",
+      "NGARAI",
+      "TELUK",
+      "TANJUNG",
+      "PULAU",
+      "SUNGAI",
+      "KAWAH"
+     ]
+    },
+    {
+     "id": "benda-langit",
+     "nama": "Benda Langit",
+     "pertanyaan": "Sebutkan benda langit",
+     "anggota": [
+      "MATAHARI",
+      "BULAN",
+      "BINTANG",
+      "PLANET",
+      "KOMET",
+      "METEOR",
+      "ASTEROID",
+      "GALAKSI",
+      "NEBULA",
+      "AURORA"
+     ]
+    },
+    {
+     "id": "sungai-indonesia",
+     "nama": "Sungai di Indonesia",
+     "pertanyaan": "Sebutkan sungai di indonesia",
+     "anggota": [
+      "KAPUAS",
+      "MAHAKAM",
+      "BARITO",
+      "MUSI",
+      "BRANTAS",
+      "SOLO",
+      "CITARUM",
+      "CISADANE",
+      "KAHAYAN",
+      "MAMBERAMO",
+      "DIGUL",
+      "KAMPAR"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indonesia",
+   "nama": "Indonesia",
+   "turunan": [
+    {
+     "id": "kota-indonesia",
+     "nama": "Kota di Indonesia",
+     "pertanyaan": "Sebutkan kota di indonesia",
+     "anggota": [
+      "JAKARTA",
+      "BANDUNG",
+      "SURABAYA",
+      "MEDAN",
+      "SEMARANG",
+      "MAKASSAR",
+      "PALEMBANG",
+      "DENPASAR",
+      "YOGYAKARTA",
+      "MALANG",
+      "BOGOR",
+      "PADANG"
+     ]
+    },
+    {
+     "id": "pulau-indonesia",
+     "nama": "Pulau di Indonesia",
+     "pertanyaan": "Sebutkan pulau di indonesia",
+     "anggota": [
+      "JAWA",
+      "SUMATRA",
+      "KALIMANTAN",
+      "SULAWESI",
+      "PAPUA",
+      "BALI",
+      "LOMBOK",
+      "MADURA",
+      "BATAM",
+      "BINTAN",
+      "FLORES",
+      "TIMOR"
+     ]
+    },
+    {
+     "id": "gunung-indonesia",
+     "nama": "Gunung di Indonesia",
+     "pertanyaan": "Sebutkan gunung di indonesia",
+     "anggota": [
+      "MERAPI",
+      "BROMO",
+      "SEMERU",
+      "RINJANI",
+      "KERINCI",
+      "AGUNG",
+      "GEDE",
+      "PANGRANGO",
+      "SLAMET",
+      "LAWU",
+      "SINDORO",
+      "SUMBING"
+     ]
+    },
+    {
+     "id": "suku-indonesia",
+     "nama": "Suku di Indonesia",
+     "pertanyaan": "Sebutkan suku di indonesia",
+     "anggota": [
+      "JAWA",
+      "SUNDA",
+      "MADURA",
+      "MINANG",
+      "BATAK",
+      "BUGIS",
+      "MAKASSAR",
+      "BANJAR",
+      "ACEH",
+      "BALI",
+      "DAYAK",
+      "SASAK"
+     ]
+    },
+    {
+     "id": "tarian-daerah",
+     "nama": "Tarian Daerah",
+     "pertanyaan": "Sebutkan tarian daerah",
+     "anggota": [
+      "SAMAN",
+      "PENDET",
+      "KECAK",
+      "PIRING",
+      "JAIPONG",
+      "REMO",
+      "GAMBYONG",
+      "SERIMPI",
+      "TOPENG",
+      "LILIN",
+      "PAYUNG",
+      "PAKARENA"
+     ]
+    },
+    {
+     "id": "rumah-adat",
+     "nama": "Rumah Adat",
+     "pertanyaan": "Sebutkan rumah adat",
+     "anggota": [
+      "GADANG",
+      "JOGLO",
+      "LIMAS",
+      "HONAI",
+      "TONGKONAN",
+      "BOLON",
+      "BETANG",
+      "BAILEO",
+      "BUBUNGAN",
+      "SOURAJA"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tubuh-dan-kesehatan",
+   "nama": "Tubuh dan Kesehatan",
+   "turunan": [
+    {
+     "id": "anggota-tubuh",
+     "nama": "Anggota Tubuh",
+     "pertanyaan": "Sebutkan anggota tubuh",
+     "anggota": [
+      "KEPALA",
+      "MATA",
+      "HIDUNG",
+      "MULUT",
+      "TELINGA",
+      "TANGAN",
+      "KAKI",
+      "JARI",
+      "PERUT",
+      "PUNGGUNG",
+      "LEHER",
+      "RAMBUT"
+     ]
+    },
+    {
+     "id": "emosi",
+     "nama": "Emosi",
+     "pertanyaan": "Sebutkan emosi",
+     "anggota": [
+      "SENANG",
+      "SEDIH",
+      "MARAH",
+      "TAKUT",
+      "MALU",
+      "BANGGA",
+      "CEMAS",
+      "KECEWA",
+      "KAGET",
+      "SAYANG",
+      "BENCI",
+      "RINDU"
+     ]
+    },
+    {
+     "id": "penyakit-umum",
+     "nama": "Penyakit Umum",
+     "pertanyaan": "Sebutkan penyakit umum",
+     "anggota": [
+      "FLU",
+      "BATUK",
+      "DEMAM",
+      "DIARE",
+      "ASMA",
+      "DIABETES",
+      "HIPERTENSI",
+      "MAAG",
+      "TIFUS",
+      "CAMPAK",
+      "CACAR",
+      "GONDOK"
+     ]
+    },
+    {
+     "id": "alat-kesehatan",
+     "nama": "Alat Kesehatan",
+     "pertanyaan": "Sebutkan alat kesehatan",
+     "anggota": [
+      "TERMOMETER",
+      "STETOSKOP",
+      "SUNTIK",
+      "PERBAN",
+      "KAPAS",
+      "MASKER",
+      "TANDU",
+      "INFUS",
+      "OKSIGEN",
+      "PLESTER",
+      "TENSI",
+      "KRUK"
+     ]
+    },
+    {
+     "id": "olahraga",
+     "nama": "Olahraga",
+     "pertanyaan": "Sebutkan olahraga",
+     "anggota": [
+      "SEPAKBOLA",
+      "BASKET",
+      "VOLI",
+      "BADMINTON",
+      "TENIS",
+      "RENANG",
+      "TINJU",
+      "SILAT",
+      "KARATE",
+      "LARI",
+      "PANAHAN",
+      "CATUR"
+     ]
+    },
+    {
+     "id": "aktivitas-harian",
+     "nama": "Aktivitas Harian",
+     "pertanyaan": "Sebutkan aktivitas harian",
+     "anggota": [
+      "MAKAN",
+      "MINUM",
+      "TIDUR",
+      "MANDI",
+      "BELAJAR",
+      "BEKERJA",
+      "BERMAIN",
+      "MEMASAK",
+      "MEMBACA",
+      "MENULIS",
+      "BERLARI",
+      "BERENANG"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sekolah-dan-kerja",
+   "nama": "Sekolah dan Kerja",
+   "turunan": [
+    {
+     "id": "alat-sekolah",
+     "nama": "Alat Sekolah",
+     "pertanyaan": "Sebutkan alat sekolah",
+     "anggota": [
+      "PENSIL",
+      "PENGGARIS",
+      "PENGHAPUS",
+      "BUKU",
+      "TAS",
+      "SEPATU",
+      "SERAGAM",
+      "KAPUR",
+      "SPIDOL",
+      "GUNTING",
+      "LEM",
+      "KRAYON"
+     ]
+    },
+    {
+     "id": "profesi",
+     "nama": "Profesi",
+     "pertanyaan": "Sebutkan profesi",
+     "anggota": [
+      "GURU",
+      "DOKTER",
+      "POLISI",
+      "TENTARA",
+      "PETANI",
+      "NELAYAN",
+      "KOKI",
+      "SOPIR",
+      "PEDAGANG",
+      "PENYANYI",
+      "PELUKIS",
+      "PENULIS"
+     ]
+    },
+    {
+     "id": "benda-di-kelas",
+     "nama": "Benda di Kelas",
+     "pertanyaan": "Sebutkan benda di kelas",
+     "anggota": [
+      "MEJA",
+      "KURSI",
+      "JAM",
+      "PETA",
+      "GLOBE",
+      "BUKU",
+      "KAPUR",
+      "SPIDOL",
+      "PENGHAPUS",
+      "BENDERA",
+      "LEMARI",
+      "JENDELA"
+     ]
+    },
+    {
+     "id": "benda-di-kantor",
+     "nama": "Benda di Kantor",
+     "pertanyaan": "Sebutkan benda di kantor",
+     "anggota": [
+      "KOMPUTER",
+      "PRINTER",
+      "MEJA",
+      "KURSI",
+      "TELEPON",
+      "KERTAS",
+      "PULPEN",
+      "MAP",
+      "STAPLER",
+      "LEMARI",
+      "JAM",
+      "KALENDER"
+     ]
+    },
+    {
+     "id": "alat-pertanian",
+     "nama": "Alat Pertanian",
+     "pertanyaan": "Sebutkan alat pertanian",
+     "anggota": [
+      "CANGKUL",
+      "SABIT",
+      "PARANG",
+      "TRAKTOR",
+      "BAJAK",
+      "PENYEMPROT",
+      "SEKOP",
+      "EMBER",
+      "KERANJANG",
+      "LESUNG",
+      "GARU",
+      "CAPING"
+     ]
+    },
+    {
+     "id": "alat-pertukangan",
+     "nama": "Alat Pertukangan",
+     "pertanyaan": "Sebutkan alat pertukangan",
+     "anggota": [
+      "PALU",
+      "GERGAJI",
+      "BOR",
+      "OBENG",
+      "TANG",
+      "PAKU",
+      "SEKRUP",
+      "METERAN",
+      "PAHAT",
+      "KIKIR",
+      "AMPELAS",
+      "KUNCI"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hiburan",
+   "nama": "Hiburan",
+   "turunan": [
+    {
+     "id": "alat-musik",
+     "nama": "Alat Musik",
+     "pertanyaan": "Sebutkan alat musik",
+     "anggota": [
+      "GITAR",
+      "PIANO",
+      "BIOLA",
+      "SULING",
+      "KECAPI",
+      "GENDANG",
+      "ANGKLUNG",
+      "KOLINTANG",
+      "SASANDO",
+      "TIFA",
+      "REBAB",
+      "DRUM"
+     ]
+    },
+    {
+     "id": "genre-film",
+     "nama": "Genre Film",
+     "pertanyaan": "Sebutkan genre film",
+     "anggota": [
+      "HOROR",
+      "KOMEDI",
+      "DRAMA",
+      "AKSI",
+      "ROMANTIS",
+      "ANIMASI",
+      "DOKUMENTER",
+      "MISTERI",
+      "FANTASI",
+      "MUSIKAL",
+      "WESTERN",
+      "THRILLER"
+     ]
+    },
+    {
+     "id": "permainan-tradisional",
+     "nama": "Permainan Tradisional",
+     "pertanyaan": "Sebutkan permainan tradisional",
+     "anggota": [
+      "CONGKLAK",
+      "ENGKLEK",
+      "BEKEL",
+      "KELERENG",
+      "LAYANGAN",
+      "GANGSING",
+      "EGRANG",
+      "BENTENGAN",
+      "GALASIN",
+      "BOY-BOYAN",
+      "KASTI"
+     ]
+    },
+    {
+     "id": "mainan-anak",
+     "nama": "Mainan Anak",
+     "pertanyaan": "Sebutkan mainan anak",
+     "anggota": [
+      "BONEKA",
+      "BOLA",
+      "YOYO",
+      "PUZZLE",
+      "ROBOT",
+      "BALON",
+      "LAYANGAN",
+      "KELERENG",
+      "GANGSING",
+      "MOBILAN",
+      "KARET",
+      "TAMAGOTCHI"
+     ]
+    },
+    {
+     "id": "genre-musik",
+     "nama": "Genre Musik",
+     "pertanyaan": "Sebutkan genre musik",
+     "anggota": [
+      "POP",
+      "ROCK",
+      "JAZZ",
+      "DANGDUT",
+      "KERONCONG",
+      "REGGAE",
+      "RAP",
+      "KLASIK",
+      "BLUES",
+      "FOLK",
+      "METAL",
+      "DISKO"
+     ]
+    },
+    {
+     "id": "alat-olahraga",
+     "nama": "Alat Olahraga",
+     "pertanyaan": "Sebutkan alat olahraga",
+     "anggota": [
+      "BOLA",
+      "RAKET",
+      "NET",
+      "PELUIT",
+      "HELM",
+      "SKATEBOARD",
+      "SEPEDA",
+      "PANAH",
+      "DAYUNG",
+      "SANSAK",
+      "SEPATU",
+      "JERSEY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pakaian-dan-aksesoris",
+   "nama": "Pakaian dan Aksesoris",
+   "turunan": [
+    {
+     "id": "pakaian",
+     "nama": "Pakaian",
+     "pertanyaan": "Sebutkan pakaian",
+     "anggota": [
+      "BAJU",
+      "CELANA",
+      "ROK",
+      "GAUN",
+      "JAKET",
+      "KAOS",
+      "KEMEJA",
+      "SARUNG",
+      "KEBAYA",
+      "BATIK",
+      "TOPI",
+      "SEPATU"
+     ]
+    },
+    {
+     "id": "pakaian-adat",
+     "nama": "Pakaian Adat",
+     "pertanyaan": "Sebutkan pakaian adat",
+     "anggota": [
+      "KEBAYA",
+      "SARUNG",
+      "SONGKET",
+      "ULOS",
+      "BATIK",
+      "BLANGKON",
+      "BESKAP",
+      "TANJAK",
+      "KERUDUNG",
+      "SIGER",
+      "TAPIS",
+      "PECI"
+     ]
+    },
+    {
+     "id": "aksesoris",
+     "nama": "Aksesoris",
+     "pertanyaan": "Sebutkan aksesoris",
+     "anggota": [
+      "TOPI",
+      "KACAMATA",
+      "JAM",
+      "GELANG",
+      "KALUNG",
+      "CINCIN",
+      "ANTING",
+      "BROS",
+      "DOMPET",
+      "TAS",
+      "SYAL",
+      "SABUK"
+     ]
+    },
+    {
+     "id": "alas-kaki",
+     "nama": "Alas Kaki",
+     "pertanyaan": "Sebutkan alas kaki",
+     "anggota": [
+      "SEPATU",
+      "SANDAL",
+      "BOOTS",
+      "SNEAKERS",
+      "PANTOFEL",
+      "SELOP",
+      "WEDGES",
+      "BAKIAK",
+      "KETS",
+      "FLATSHOES"
+     ]
+    },
+    {
+     "id": "jenis-kain",
+     "nama": "Jenis Kain",
+     "pertanyaan": "Sebutkan jenis kain",
+     "anggota": [
+      "KATUN",
+      "SUTRA",
+      "BATIK",
+      "DENIM",
+      "LINEN",
+      "SATIN",
+      "WOL",
+      "RAYON",
+      "SONGKET",
+      "TENUN",
+      "LURIK",
+      "BROKAT"
+     ]
+    },
+    {
+     "id": "benda-di-tas",
+     "nama": "Benda di Tas",
+     "pertanyaan": "Sebutkan benda di tas",
+     "anggota": [
+      "DOMPET",
+      "PONSEL",
+      "KUNCI",
+      "TISU",
+      "PULPEN",
+      "BUKU",
+      "BOTOL",
+      "PAYUNG",
+      "SIKAT",
+      "CERMIN",
+      "UANG",
+      "KARTU"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teknologi-dan-tempat",
+   "nama": "Teknologi dan Tempat",
+   "status": "DRAFT - belum disetujui Mamang",
+   "turunan": [
+    {
+     "id": "peralatan-elektronik",
+     "nama": "Peralatan Elektronik",
+     "pertanyaan": "Sebutkan peralatan elektronik",
+     "anggota": [
+      "PONSEL",
+      "LAPTOP",
+      "KOMPUTER",
+      "TABLET",
+      "KAMERA",
+      "TELEVISI",
+      "RADIO",
+      "PRINTER",
+      "DRONE",
+      "KONSOL",
+      "HEADPHONE",
+      "SPEAKER"
+     ]
+    },
+    {
+     "id": "aplikasi-populer",
+     "nama": "Aplikasi Populer",
+     "pertanyaan": "Sebutkan aplikasi populer",
+     "anggota": [
+      "WHATSAPP",
+      "INSTAGRAM",
+      "TIKTOK",
+      "YOUTUBE",
+      "FACEBOOK",
+      "TELEGRAM",
+      "SPOTIFY",
+      "NETFLIX",
+      "GOJEK",
+      "GRAB",
+      "TOKOPEDIA",
+      "SHOPEE"
+     ]
+    },
+    {
+     "id": "tempat-umum",
+     "nama": "Tempat Umum",
+     "pertanyaan": "Sebutkan tempat umum",
+     "anggota": [
+      "PASAR",
+      "SEKOLAH",
+      "MASJID",
+      "GEREJA",
+      "VIHARA",
+      "PURA",
+      "BANDARA",
+      "STASIUN",
+      "PELABUHAN",
+      "TERMINAL",
+      "MUSEUM",
+      "PERPUSTAKAAN"
+     ]
+    },
+    {
+     "id": "negara-di-asia",
+     "nama": "Negara di Asia",
+     "pertanyaan": "Sebutkan negara di asia",
+     "anggota": [
+      "INDONESIA",
+      "JEPANG",
+      "KOREA",
+      "CHINA",
+      "INDIA",
+      "THAILAND",
+      "VIETNAM",
+      "MALAYSIA",
+      "FILIPINA",
+      "SINGAPURA",
+      "KAMBOJA",
+      "NEPAL"
+     ]
+    },
+    {
+     "id": "negara-di-eropa",
+     "nama": "Negara di Eropa",
+     "pertanyaan": "Sebutkan negara di eropa",
+     "anggota": [
+      "PRANCIS",
+      "JERMAN",
+      "ITALIA",
+      "SPANYOL",
+      "PORTUGAL",
+      "BELANDA",
+      "BELGIA",
+      "SWISS",
+      "AUSTRIA",
+      "POLANDIA",
+      "YUNANI",
+      "SWEDIA"
+     ]
+    },
+    {
+     "id": "kota-di-dunia",
+     "nama": "Kota di Dunia",
+     "pertanyaan": "Sebutkan kota di dunia",
+     "anggota": [
+      "TOKYO",
+      "LONDON",
+      "PARIS",
+      "DUBAI",
+      "SINGAPURA",
+      "BANGKOK",
+      "SEOUL",
+      "BEIJING",
+      "SYDNEY",
+      "ROMA",
+      "MADRID",
+      "BERLIN"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sifat-dan-bentuk",
+   "nama": "Sifat dan Bentuk",
+   "status": "DRAFT - belum disetujui Mamang",
+   "turunan": [
+    {
+     "id": "bentuk-geometri",
+     "nama": "Bentuk Geometri",
+     "pertanyaan": "Sebutkan bentuk geometri",
+     "anggota": [
+      "LINGKARAN",
+      "SEGITIGA",
+      "PERSEGI",
+      "OVAL",
+      "TRAPESIUM",
+      "TABUNG",
+      "BOLA",
+      "KUBUS",
+      "BALOK",
+      "KERUCUT",
+      "ELIPS",
+      "PRISMA"
+     ]
+    },
+    {
+     "id": "warna",
+     "nama": "Warna",
+     "pertanyaan": "Sebutkan warna",
+     "anggota": [
+      "MERAH",
+      "KUNING",
+      "BIRU",
+      "HIJAU",
+      "JINGGA",
+      "UNGU",
+      "HITAM",
+      "PUTIH",
+      "COKLAT",
+      "PINK",
+      "ABU-ABU",
+      "EMAS"
+     ]
+    },
+    {
+     "id": "rasa-dan-tekstur-makanan",
+     "nama": "Rasa dan Tekstur Makanan",
+     "pertanyaan": "Sebutkan rasa dan tekstur makanan",
+     "anggota": [
+      "MANIS",
+      "ASIN",
+      "ASAM",
+      "PAHIT",
+      "PEDAS",
+      "GURIH",
+      "RENYAH",
+      "LEMBUT",
+      "KENYAL",
+      "SEPAT",
+      "HAMBAR",
+      "SEGAR"
+     ]
+    },
+    {
+     "id": "sifat-manusia",
+     "nama": "Sifat Manusia",
+     "pertanyaan": "Sebutkan sifat manusia",
+     "anggota": [
+      "JUJUR",
+      "RAJIN",
+      "SABAR",
+      "RAMAH",
+      "PEMBERANI",
+      "PEMALU",
+      "SOMBONG",
+      "PELIT",
+      "DERMAWAN",
+      "CERDAS",
+      "LUCU",
+      "GALAK"
+     ]
+    },
+    {
+     "id": "sifat-benda",
+     "nama": "Sifat Benda",
+     "pertanyaan": "Sebutkan sifat benda",
+     "anggota": [
+      "BESAR",
+      "KECIL",
+      "PANJANG",
+      "PENDEK",
+      "TINGGI",
+      "RENDAH",
+      "BERAT",
+      "RINGAN",
+      "KERAS",
+      "LUNAK",
+      "KASAR",
+      "HALUS"
+     ]
+    },
+    {
+     "id": "kondisi-benda",
+     "nama": "Kondisi Benda",
+     "pertanyaan": "Sebutkan kondisi benda",
+     "anggota": [
+      "BASAH",
+      "KERING",
+      "PANAS",
+      "DINGIN",
+      "BARU",
+      "LAMA",
+      "RUSAK",
+      "UTUH",
+      "BERSIH",
+      "KOTOR",
+      "WANGI",
+      "BUSUK"
+     ]
+    }
+   ]
+  }
+ ],
+ "versi": "2026-12-16-1"
+}

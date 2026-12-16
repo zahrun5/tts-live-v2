@@ -11,7 +11,7 @@
  * sendiri lewat cooldown/setTimeout lagi. Begitu ke-6nya solved, onComplete()
  * dipanggil server.js buat generate 6 kata baru sekaligus.
  *
- * Sumber kata tetap wordbank statis + bank AI (word-bank.js) yang instan
+ * Sumber kata bank lokal kurasi manual (word-bank.js) yang instan
  * diambil (bukan panggil AI real-time kayak Cari Kata), makanya nggak perlu
  * preGenerate() -- onComplete() langsung generate tanpa nunggu cache.
  */
@@ -19,7 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { pickNextWord, scrambleWord } = require('./word-bank');
-const { getTotalCount: getAIBankCount } = require('./fallback-manager');
+const { getTotalCount: getBankCount } = require('./fallback-manager');
 
 const USED_WORDS_FILE = path.join(__dirname, 'used-words.json');
 
@@ -40,6 +40,7 @@ function sleep(ms) {
 
 function fillSlot(id, excludeWords = []) {
   const word = pickNextWord(excludeWords);
+  if (!word) return null; // bank kata kosong: slot tidak dibuat
   return {
     id,
     answer: word,
@@ -57,6 +58,7 @@ function fillAllSlots() {
   const usedInBatch = [];
   for (let i = 1; i <= TOTAL_SLOTS; i++) {
     const slot = fillSlot(i, usedInBatch);
+    if (!slot) break;
     usedInBatch.push(slot.answer);
     fresh.push(slot);
   }
@@ -120,6 +122,9 @@ function handleAnswer({ answer, player }) {
 async function onComplete() {
   await sleep(ROUND_COMPLETE_DELAY_MS);
   slots = fillAllSlots();
+  if (slots.length === 0) {
+    return { success: false, error: 'Bank kata masih kosong, Susun Kata Acak istirahat dulu' };
+  }
   return { success: true, source: 'wordbank' };
 }
 
@@ -157,12 +162,7 @@ async function parseComment(text) {
   return { answer: cleaned };
 }
 
-// Sama kayak getBankStats() punya Sambung Kata: "total" itu ukuran bank
-// kata hasil AI (yang terus ditambah ai-worker.js di background), "used"
-// itu berapa banyak yang udah kepakai baru-baru ini (riwayat cycle).
-// Wordbank statis (fallback-wordbank.json) sengaja nggak dihitung di sini
-// karena dia selalu ada & nggak pernah abis -- cuma "bonus" dari bank AI
-// yang perlu dipantau.
+// "total" = ukuran bank kata lokal (kurasi manual), "used" = riwayat cycle.
 function getBankStats() {
   let used = [];
   try {
@@ -172,7 +172,7 @@ function getBankStats() {
   } catch (e) {}
 
   return {
-    total: getAIBankCount(),
+    total: getBankCount(),
     used: used.length
   };
 }
