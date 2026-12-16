@@ -1,6 +1,7 @@
 // services/subscriptionHelper.js
 // Helper terpusat untuk: bikin subscription free, get active, expire check.
 const Subscription = require('../models/Subscription');
+const User = require('../models/User');
 const { PLAN_PRICES, PLAN_ORDER, isPlanAtLeast } = require('../config/plans');
 
 const ACTIVE_STATUSES = ['active', 'trialing'];
@@ -31,8 +32,23 @@ async function ensureFreeSubscription(userId) {
  * Yang sudah lewat expiresAt otomatis ditandai 'expired'. Subscription 'pending'
  * (belum dibayar) tidak dihitung dan tidak menutupi trial/paket aktif yang ada.
  */
+// Pemilik produk tidak boleh terkunci langganan sendiri: email di
+// OWNER_EMAILS (pisah koma) selalu dianggap paket Pro aktif.
+// Bawaan: email pemilik. Ganti lewat env kalau pemilik berganti.
+const OWNER_EMAILS = (process.env.OWNER_EMAILS || 'zahrunalfirdaus7@gmail.com')
+  .split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
+
 async function getActiveSubscription(userId) {
   const now = new Date();
+  try {
+    const user = await User.findById(userId).select('email').lean();
+    if (user && user.email && OWNER_EMAILS.includes(user.email.toLowerCase())) {
+      return {
+        userId, plan: 'pro', status: 'active', owner: true,
+        startedAt: now, expiresAt: new Date(now.getTime() + 3650 * 24 * 60 * 60 * 1000)
+      };
+    }
+  } catch (e) { /* cek pemilik gagal, lanjut cek langganan biasa */ }
   await Subscription.updateMany(
     { userId, status: { $in: ACTIVE_STATUSES }, expiresAt: { $lt: now } },
     { $set: { status: 'expired', updatedAt: now } }
