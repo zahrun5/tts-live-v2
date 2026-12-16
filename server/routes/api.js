@@ -9,6 +9,7 @@ const youtubeManager = require('../services/youtubeManager');
 const roomManager = require('../services/roomManager');
 const { TIKTOK_RE, VALID_GAMES } = require('../config');
 const { getActiveSubscription } = require('../services/subscriptionHelper');
+const { normalizeBotSettings, validateBotSettings } = require('../services/botSettings');
 
 // Health check di-mount langsung di index.js pada /api/health (publik).
 // Endpoint di sini (di bawah /api/sys) butuh auth.
@@ -134,6 +135,26 @@ router.post('/youtube/toggle', auth, requireActiveSubscription('free'), async (r
     res.status(400).json({ error: err.message || 'Gagal tersambung ke YouTube' });
   }
 });
+
+// Pengaturan Ghost Bot: baca dan simpan per pengguna.
+// Simpan langsung berlaku ke room yang sedang live, tanpa restart.
+router.get('/bot-settings', auth, wrap(async (req, res) => {
+  const user = await currentUser(req);
+  if (!user) return res.status(401).json({ error: 'User tidak ditemukan' });
+  res.json({ botSettings: normalizeBotSettings(user.botSettings) });
+}));
+
+router.post('/bot-settings', auth, wrap(async (req, res) => {
+  const user = await currentUser(req);
+  if (!user) return res.status(401).json({ error: 'User tidak ditemukan' });
+  const checked = validateBotSettings(req.body || {}, user.botSettings);
+  if (!checked.ok) return res.status(400).json({ error: checked.error });
+  user.botSettings = checked.value;
+  await user.save();
+  const room = await roomManager.getRoom(user.username);
+  if (room && room.applyBotSettings) room.applyBotSettings(checked.value);
+  res.json({ message: 'Pengaturan bot disimpan', botSettings: checked.value });
+}));
 
 router.post('/overlay/reload', auth, wrap(async (req, res) => {
   const room = await roomManager.getRoom(req.user.username);
