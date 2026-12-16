@@ -139,7 +139,7 @@ function Dashboard() {
   const tanpaBankIds = ['hitung-cepat', 'tebak-bendera', 'spam-tap', 'memory-card', 'labirin', 'ular-tangga'];
   const satuanStok = {
     'family100': 'kategori', 'cari-kata': 'kategori', 'tts': 'papan', 'tts-tema': 'kategori',
-    'susun-kata-acak': 'kata', 'huruf-hilang': 'kata',
+    'susun-kata-acak': 'kata', 'huruf-hilang': 'kata', 'sambung-kata': 'roda huruf',
   };
   const statusGame = (game) => {
     if (tanpaBankIds.includes(game.id)) return { teks: 'Siap', kosong: false };
