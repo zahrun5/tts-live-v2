@@ -170,7 +170,8 @@ function handleAnswer({ answer, player }) {
 // ---------- Game lifecycle ----------
 
 function isComplete() {
-  if (!state) return false;
+  // Belum ada ronde = butuh ronde segar dari bank.
+  if (!state) return true;
   return boardFilledCount() >= state.boardSlots;
 }
 

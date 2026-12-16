@@ -64,7 +64,8 @@ function buildClueList() {
 }
 
 function isComplete() {
-  if (!puzzle) return false;
+  // Belum ada ronde = butuh ronde segar dari bank.
+  if (!puzzle) return true;
   return puzzle.words.every(w => w.found);
 }
 

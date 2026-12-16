@@ -98,12 +98,12 @@ const BANK_STATIC_FILES = [
 
 function refreshBanksIfNeeded(srcDir, destDir) {
   let want = '';
-  try { want = fs.readFileSync(path.join(srcDir, 'BANK_VERSION'), 'utf8').trim(); } catch (e) { return; }
-  if (!want) return;
+  try { want = fs.readFileSync(path.join(srcDir, 'BANK_VERSION'), 'utf8').trim(); } catch (e) { return false; }
+  if (!want) return false;
   const markerFile = path.join(destDir, '.bank-version');
   let have = '';
   try { have = fs.readFileSync(markerFile, 'utf8').trim(); } catch (e) {}
-  if (have === want) return;
+  if (have === want) return false;
 
   // Daftar folder game: gabungan template dan room (game yang sudah
   // tidak ada di template pun sisa banknya tetap dibersihkan).
@@ -147,6 +147,7 @@ function refreshBanksIfNeeded(srcDir, destDir) {
 
   fs.writeFileSync(markerFile, want);
   console.log(`[Room] Bank soal diperbarui ke versi ${want} (sisa bank lama dibersihkan)`);
+  return true;
 }
 
 // Game yang menerima event LIKE (tap layar) dari TikTok.
@@ -199,7 +200,7 @@ class Room {
   async start() {
     fs.mkdirSync(this.roomDir, { recursive: true });
     syncTemplate(this.templateDir, path.join(this.roomDir, 'games'));
-    refreshBanksIfNeeded(this.templateDir, path.join(this.roomDir, 'games'));
+    const bankRefreshed = refreshBanksIfNeeded(this.templateDir, path.join(this.roomDir, 'games'));
     // ai-client.js dan penjaga kualitas bank hanya disalin kalau file
     // sumbernya masih ada (AI generator soal sudah dicabut permanen,
     // jadi ketiadaan file ini tidak boleh bikin room gagal start).
@@ -224,6 +225,9 @@ class Room {
     this.liveTarget = saved.liveTarget || saved.liveUsername || null;
     this.leaderboard = saved.leaderboard || {};
     this.initialized = new Set(saved.initialized || []);
+    // Bank baru dibersihkan: state ronde lama ikut terhapus, jadi tanda
+    // initialized lama tidak berlaku -- semua game harus ambil ronde segar.
+    if (bankRefreshed) this.initialized.clear();
 
     const s = this.initialSettings;
     this.pool = this.cleanPool(s.randomGames) || saved.pool || allIds;

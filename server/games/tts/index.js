@@ -56,7 +56,8 @@ function buildClueList() {
 }
 
 function isComplete() {
-  if (!puzzle) return false;
+  // Belum ada ronde = butuh ronde segar dari bank.
+  if (!puzzle) return true;
   return Object.values(state).every(solved => solved === true);
 }
 
