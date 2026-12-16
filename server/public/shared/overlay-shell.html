@@ -27,7 +27,7 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
 </head>
 <body>
 
-<div id=fs-hint><span>🎮</span>Ketuk 2x untuk layar penuh<div style="font-size:.9rem;font-weight:400;opacity:.8">Ketuk 2x lagi untuk keluar</div></div>
+<div id=fs-hint><span>🎮</span>Ketuk untuk masuk overlay<div style="font-size:.9rem;font-weight:400;opacity:.8">Ketuk 2x di overlay untuk keluar</div></div>
 <div id=switching-banner>🔀 Ganti game...</div>
 <iframe id=game-frame src= allowfullscreen></iframe>
 
@@ -61,19 +61,17 @@ document.addEventListener('touchend', function(e) {
 });
 document.addEventListener('dblclick', toggleFullscreen);
 function toggleFullscreen() {
+  // Ketuk ganda hanya untuk KELUAR. Masuk lagi lewat tombol hint,
+  // supaya tidak perlu refresh halaman.
   if (document.fullscreenElement) {
     fsLocked = false;
     document.exitFullscreen().catch(function(){});
     hint.style.display = 'flex';
-  } else {
-    fsLocked = true;
-    hint.style.display = 'none';
-    enterFullscreen();
   }
 }
 
 document.addEventListener('fullscreenchange', function() {
-  if (!document.fullscreenElement && fsLocked) setTimeout(enterFullscreen, 300);
+  if (!document.fullscreenElement) hint.style.display = 'flex';
 });
 
 function loadGame(gameId, force) {
