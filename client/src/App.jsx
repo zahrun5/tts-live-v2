@@ -120,6 +120,10 @@ function Dashboard() {
     antiStuckMode: 'off', antiStuckSec: 60, names: ''
   });
   const [botSaving, setBotSaving] = useState(false);
+  const [giftMappings, setGiftMappings] = useState([]);
+  const [giftLoading, setGiftLoading] = useState(true);
+  const [giftSaving, setGiftSaving] = useState(false);
+  const [giftForm, setGiftForm] = useState({ giftName: '', action: 'bonus_score', value: 10 });
 
   const allGames = [
     { id: 'game-random', label: 'Game Random' },
@@ -147,6 +151,18 @@ function Dashboard() {
     'susun-kata-acak': 'kata', 'huruf-hilang': 'kata', 'sambung-kata': 'roda huruf',
     'susun-kalimat': 'kalimat', 'lengkapi-kalimat': 'soal', 'sinonim-dan-bahasa-daerah': 'soal',
   };
+  const giftActions = [
+    { value: 'bonus_score', label: 'Bonus poin' },
+    { value: 'reveal_answer', label: 'Buka satu jawaban' },
+    { value: 'next_question', label: 'Soal berikutnya' },
+    { value: 'skip_round', label: 'Skip ronde' },
+  ];
+  const giftActionLabel = (action, value) => {
+    const found = giftActions.find(a => a.value === action);
+    const label = found ? found.label : action;
+    return action === 'bonus_score' ? `${label} +${Number(value) || 0}` : label;
+  };
+  const giftSuggestions = ['Rose', 'TikTok', 'Finger Heart', 'GG', 'Ice Cream Cone', 'Doughnut', 'Cap', 'Perfume', 'Galaxy', 'Lion', 'Universe', 'Money Gun', 'Sports Car', 'Yacht'];
   const statusGame = (game) => {
     if (tanpaBankIds.includes(game.id)) return { teks: 'Siap', kosong: false };
     const stats = gameStats[game.id];
@@ -199,6 +215,7 @@ function Dashboard() {
         setIsConnected(res.data.isConnected);
         setIsYoutubeConnected(!!res.data.isYoutubeConnected);
         refreshActiveSoal(res.data.user.username);
+        fetchGiftMappings();
       } catch (err) {
         navigate('/login');
       } finally {
@@ -237,6 +254,65 @@ function Dashboard() {
       setStatusMsg({ text: err.response?.data?.error || 'Gagal menyimpan pengaturan bot', type: 'error' });
     } finally {
       setBotSaving(false);
+    }
+  };
+
+  const fetchGiftMappings = async () => {
+    try {
+      const res = await axios.get('/api/gift-mappings');
+      setGiftMappings(res.data.mappings || []);
+    } catch (err) {
+      setGiftMappings([]);
+    } finally {
+      setGiftLoading(false);
+    }
+  };
+
+  const addGiftMapping = async () => {
+    const giftName = giftForm.giftName.trim();
+    if (!giftName) {
+      setStatusMsg({ text: 'Isi nama gift dulu, atau pilih dari saran.', type: 'error' });
+      return;
+    }
+    setGiftSaving(true);
+    try {
+      await axios.post('/api/gift-mappings', {
+        giftName,
+        action: giftForm.action,
+        value: giftForm.action === 'bonus_score' ? Math.max(1, Number(giftForm.value) || 1) : 0,
+        enabled: true
+      });
+      setGiftForm(prev => ({ ...prev, giftName: '' }));
+      await fetchGiftMappings();
+      setStatusMsg({ text: `Gift "${giftName}" sekarang memicu: ${giftActionLabel(giftForm.action, giftForm.value)}.`, type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
+    } catch (err) {
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal menyimpan gift trigger', type: 'error' });
+    } finally {
+      setGiftSaving(false);
+    }
+  };
+
+  const toggleGiftMapping = async (mapping) => {
+    try {
+      const res = await axios.patch(`/api/gift-mappings/${mapping._id}`, { enabled: !mapping.enabled });
+      setGiftMappings(prev => prev.map(m => (m._id === mapping._id ? res.data.mapping : m)));
+      setStatusMsg({ text: `Gift "${mapping.giftName}" ${res.data.mapping.enabled ? 'diaktifkan' : 'dimatikan'}.`, type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
+    } catch (err) {
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal mengubah gift trigger', type: 'error' });
+    }
+  };
+
+  const deleteGiftMapping = async (mapping) => {
+    if (!window.confirm(`Hapus aturan gift "${mapping.giftName}"?`)) return;
+    try {
+      await axios.delete(`/api/gift-mappings/${mapping._id}`);
+      setGiftMappings(prev => prev.filter(m => m._id !== mapping._id));
+      setStatusMsg({ text: `Aturan gift "${mapping.giftName}" dihapus.`, type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
+    } catch (err) {
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal menghapus gift trigger', type: 'error' });
     }
   };
 
@@ -566,6 +642,76 @@ function Dashboard() {
                 className="min-h-[48px] w-full rounded-xl bg-amber-500 py-2.5 font-bold text-gray-900 transition hover:bg-amber-400 disabled:opacity-50">
                 {botSaving ? 'Menyimpan...' : 'Simpan Pengaturan Bot'}
               </button>
+            </section>
+
+            <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
+              <h2 className="text-base font-bold">Gift Trigger</h2>
+              <p className="mb-4 mt-1 text-xs text-gray-400">Atur gift TikTok apa yang memicu aksi di game. Nama gift tidak peka huruf besar-kecil.</p>
+
+              <div className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                Aturan bawaan tanpa pengaturan: gift senilai <strong>1.000 koin atau lebih</strong> langsung memuat soal berikutnya.
+              </div>
+
+              {giftLoading ? (
+                <p className="mb-4 text-sm text-gray-400">Memuat aturan gift...</p>
+              ) : giftMappings.length === 0 ? (
+                <p className="mb-4 text-sm text-gray-400">Belum ada aturan gift. Tambahkan di bawah ini.</p>
+              ) : (
+                <ul className="mb-4 space-y-2">
+                  {giftMappings.map(mapping => (
+                    <li key={mapping._id} className={`flex items-center gap-3 rounded-xl border border-gray-700 bg-[#111827] p-3 ${mapping.enabled ? '' : 'opacity-50'}`}>
+                      <div className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-bold capitalize">{mapping.giftName}</span>
+                        <span className="block text-xs text-gray-400">{giftActionLabel(mapping.action, mapping.value)}</span>
+                      </div>
+                      <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-xs text-gray-300">
+                        <span>{mapping.enabled ? 'Aktif' : 'Mati'}</span>
+                        <input type="checkbox" checked={!!mapping.enabled} onChange={() => toggleGiftMapping(mapping)} className="h-5 w-5 accent-amber-500" />
+                      </label>
+                      <button onClick={() => deleteGiftMapping(mapping)}
+                        className="min-h-[44px] shrink-0 rounded-xl border border-gray-600 px-3 py-2 text-xs font-medium text-gray-100 transition hover:border-red-400 hover:text-red-300">
+                        Hapus
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <label className="mb-2 block text-sm font-medium text-gray-300">Tambah aturan gift</label>
+              <div className="mb-3 flex flex-wrap gap-1.5">
+                {giftSuggestions.map(name => (
+                  <button key={name} onClick={() => setGiftForm(prev => ({ ...prev, giftName: name }))}
+                    className={`min-h-[36px] rounded-full border px-3 py-1.5 text-xs font-medium transition ${giftForm.giftName === name ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
+                    {name}
+                  </button>
+                ))}
+              </div>
+              <input type="text" value={giftForm.giftName} maxLength={60}
+                onChange={e => setGiftForm(prev => ({ ...prev, giftName: e.target.value }))}
+                className="mb-3 min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
+                placeholder="Nama gift, mis. Rose" />
+              <div className="mb-3 grid grid-cols-2 gap-2">
+                {giftActions.map(({ value, label }) => (
+                  <label key={value} className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border px-2 py-2.5 text-center text-sm font-medium transition ${giftForm.action === value ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
+                    <input type="radio" name="giftAction" value={value} checked={giftForm.action === value}
+                      onChange={() => setGiftForm(prev => ({ ...prev, action: value }))} className="hidden" />
+                    {label}
+                  </label>
+                ))}
+              </div>
+              {giftForm.action === 'bonus_score' && (
+                <div className="mb-3">
+                  <label className="mb-2 block text-sm font-medium text-gray-300">Bonus poin</label>
+                  <input type="number" min="1" max="10000" value={giftForm.value}
+                    onChange={e => setGiftForm(prev => ({ ...prev, value: e.target.value }))}
+                    className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 focus:border-amber-500 focus:outline-none" />
+                </div>
+              )}
+              <button onClick={addGiftMapping} disabled={giftSaving}
+                className="min-h-[48px] w-full rounded-xl bg-amber-500 py-2.5 font-bold text-gray-900 transition hover:bg-amber-400 disabled:opacity-50">
+                {giftSaving ? 'Menyimpan...' : 'Tambah Gift Trigger'}
+              </button>
+              <p className="mt-2 text-xs text-gray-500">Menambah gift yang sudah ada akan memperbarui aksinya. Jumlah aturan mengikuti batas paket.</p>
             </section>
 
             <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
