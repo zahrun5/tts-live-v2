@@ -13,8 +13,8 @@
  * - Siapa pertama benar per kalimat, dapat POINTS_PER_SOAL poin
  * - Vote SKIP: ganti seluruh ronde (kalimat baru semua)
  * - Vote NYERAH: reveal 1 kalimat acak yang belum terjawab
- * - Soal selalu diambil dari bank (fallback/seed-*.json); nggak ada panggilan
- *   AI saat live. Mau nambah soal: cukup bikin file seed-002.json dst.
+ * - Soal selalu diambil dari bank kurasi (bank-pohon/lengkapi.json);
+ *   nggak ada panggilan AI saat live.
  *
  * Format bank:  { "sentence": "Ibu membeli sayur di ____ dekat rumah.",
  *                 "answers": ["pasar", "warung", "toko"] }

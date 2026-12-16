@@ -140,6 +140,7 @@ function Dashboard() {
   const satuanStok = {
     'family100': 'kategori', 'cari-kata': 'kategori', 'tts': 'papan', 'tts-tema': 'kategori',
     'susun-kata-acak': 'kata', 'huruf-hilang': 'kata', 'sambung-kata': 'roda huruf',
+    'susun-kalimat': 'kalimat', 'lengkapi-kalimat': 'soal', 'sinonim-dan-bahasa-daerah': 'soal',
   };
   const statusGame = (game) => {
     if (tanpaBankIds.includes(game.id)) return { teks: 'Siap', kosong: false };

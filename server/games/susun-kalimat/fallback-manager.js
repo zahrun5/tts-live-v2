@@ -1,39 +1,30 @@
 /**
- * Fallback Manager - Susun Kalimat
+ * Fallback Manager - Susun Kalimat (adaptor bank kurasi)
  *
- * Bank lama game ini sudah dihapus dan AI worker/generator dicabut
- * permanen. Manager ini hanya membaca bank lokal (folder fallback/)
- * kalau nanti diisi kurasi manual; selama folder/file tidak ada,
- * semua fungsi aman: pick mengembalikan null, daftar kosong, total 0.
- * Simpan otomatis dari runtime dimatikan (bank hanya diisi manual).
+ * Sumber soal: bank-pohon/kalimat.json (kurasi manual, satu bank
+ * bersama yang ikut tersalin ke room saat BANK_VERSION naik).
+ * Bentuk entri: { sentence, words }.
+ *
+ * Bank lama dan AI worker/generator sudah dicabut permanen. Simpan
+ * otomatis dari runtime dimatikan: bank hanya diisi manual.
+ * Ekspor dipertahankan sama seperti sebelumnya.
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const FALLBACK_DIR = path.join(__dirname, 'fallback');
-
-function readBankFiles() {
-  let files = [];
-  try {
-    files = fs.readdirSync(FALLBACK_DIR).filter(f => f.endsWith('.json')).sort();
-  } catch (e) {
-    return []; // folder bank belum ada = stok kosong, bukan error
-  }
-  let all = [];
-  for (const file of files) {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(FALLBACK_DIR, file), 'utf8'));
-      if (Array.isArray(data)) all = all.concat(data);
-    } catch (e) {
-      console.error(`Gagal baca fallback file ${file}:`, e.message);
-    }
-  }
-  return all;
-}
+const BANK_FILE = path.join(__dirname, '..', 'bank-pohon', 'kalimat.json');
 
 function getAllFallbackSentences() {
-  return readBankFiles();
+  try {
+    const data = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8'));
+    if (!Array.isArray(data)) return [];
+    return data.filter(s =>
+      s && typeof s.sentence === 'string' &&
+      Array.isArray(s.words) && s.words.length >= 3);
+  } catch (e) {
+    return []; // bank belum ada = stok kosong, bukan error
+  }
 }
 
 function saveFallbackSentence() {

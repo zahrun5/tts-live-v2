@@ -1,0 +1,1370 @@
+[
+  {
+    "sentence": "ibu sedang menyapu lantai rumah",
+    "words": [
+      "ibu",
+      "sedang",
+      "menyapu",
+      "lantai",
+      "rumah"
+    ]
+  },
+  {
+    "sentence": "ayah akan memperbaiki pintu rusak",
+    "words": [
+      "ayah",
+      "akan",
+      "memperbaiki",
+      "pintu",
+      "rusak"
+    ]
+  },
+  {
+    "sentence": "adik sudah merapikan kamar tidurnya",
+    "words": [
+      "adik",
+      "sudah",
+      "merapikan",
+      "kamar",
+      "tidurnya"
+    ]
+  },
+  {
+    "sentence": "kakak belum mencuci piring kotor",
+    "words": [
+      "kakak",
+      "belum",
+      "mencuci",
+      "piring",
+      "kotor"
+    ]
+  },
+  {
+    "sentence": "lampu ruang tamu kami terang",
+    "words": [
+      "lampu",
+      "ruang",
+      "tamu",
+      "kami",
+      "terang"
+    ]
+  },
+  {
+    "sentence": "kasur baru saya empuk",
+    "words": [
+      "kasur",
+      "baru",
+      "saya",
+      "empuk"
+    ]
+  },
+  {
+    "sentence": "jendela kamar terbuka lebar",
+    "words": [
+      "jendela",
+      "kamar",
+      "terbuka",
+      "lebar"
+    ]
+  },
+  {
+    "sentence": "atap rumah kami bocor parah",
+    "words": [
+      "atap",
+      "rumah",
+      "kami",
+      "bocor",
+      "parah"
+    ]
+  },
+  {
+    "sentence": "tangga kayu itu licin",
+    "words": [
+      "tangga",
+      "kayu",
+      "itu",
+      "licin"
+    ]
+  },
+  {
+    "sentence": "sofa cokelat baru ini nyaman",
+    "words": [
+      "sofa",
+      "cokelat",
+      "baru",
+      "ini",
+      "nyaman"
+    ]
+  },
+  {
+    "sentence": "pintu depan terkunci rapat",
+    "words": [
+      "pintu",
+      "depan",
+      "terkunci",
+      "rapat"
+    ]
+  },
+  {
+    "sentence": "halaman rumah penuh bunga mawar",
+    "words": [
+      "halaman",
+      "rumah",
+      "penuh",
+      "bunga",
+      "mawar"
+    ]
+  },
+  {
+    "sentence": "jam dinding berdetak pelan",
+    "words": [
+      "jam",
+      "dinding",
+      "berdetak",
+      "pelan"
+    ]
+  },
+  {
+    "sentence": "karpet merah ruang tamu lembut",
+    "words": [
+      "karpet",
+      "merah",
+      "ruang",
+      "tamu",
+      "lembut"
+    ]
+  },
+  {
+    "sentence": "rumah tetangga kami lebih besar",
+    "words": [
+      "rumah",
+      "tetangga",
+      "kami",
+      "lebih",
+      "besar"
+    ]
+  },
+  {
+    "sentence": "guru sedang menulis pelajaran penting",
+    "words": [
+      "guru",
+      "sedang",
+      "menulis",
+      "pelajaran",
+      "penting"
+    ]
+  },
+  {
+    "sentence": "siswa kelas lima membaca buku cerita",
+    "words": [
+      "siswa",
+      "kelas",
+      "lima",
+      "membaca",
+      "buku",
+      "cerita"
+    ]
+  },
+  {
+    "sentence": "murid harus mengerjakan soal matematika",
+    "words": [
+      "murid",
+      "harus",
+      "mengerjakan",
+      "soal",
+      "matematika"
+    ]
+  },
+  {
+    "sentence": "pensil baru saya tajam",
+    "words": [
+      "pensil",
+      "baru",
+      "saya",
+      "tajam"
+    ]
+  },
+  {
+    "sentence": "tas sekolahku berisi banyak buku",
+    "words": [
+      "tas",
+      "sekolahku",
+      "berisi",
+      "banyak",
+      "buku"
+    ]
+  },
+  {
+    "sentence": "ruang kelas kami bersih",
+    "words": [
+      "ruang",
+      "kelas",
+      "kami",
+      "bersih"
+    ]
+  },
+  {
+    "sentence": "papan tulis berwarna hijau tua",
+    "words": [
+      "papan",
+      "tulis",
+      "berwarna",
+      "hijau",
+      "tua"
+    ]
+  },
+  {
+    "sentence": "bel sekolah berbunyi nyaring",
+    "words": [
+      "bel",
+      "sekolah",
+      "berbunyi",
+      "nyaring"
+    ]
+  },
+  {
+    "sentence": "perpustakaan sekolah kami tenang",
+    "words": [
+      "perpustakaan",
+      "sekolah",
+      "kami",
+      "tenang"
+    ]
+  },
+  {
+    "sentence": "teman sebangkuku rajin belajar",
+    "words": [
+      "teman",
+      "sebangkuku",
+      "rajin",
+      "belajar"
+    ]
+  },
+  {
+    "sentence": "soal ujian matematika itu sulit",
+    "words": [
+      "soal",
+      "ujian",
+      "matematika",
+      "itu",
+      "sulit"
+    ]
+  },
+  {
+    "sentence": "guru menjelaskan rumus baru",
+    "words": [
+      "guru",
+      "menjelaskan",
+      "rumus",
+      "baru"
+    ]
+  },
+  {
+    "sentence": "siswa memakai seragam putih bersih",
+    "words": [
+      "siswa",
+      "memakai",
+      "seragam",
+      "putih",
+      "bersih"
+    ]
+  },
+  {
+    "sentence": "upacara bendera berlangsung khidmat",
+    "words": [
+      "upacara",
+      "bendera",
+      "berlangsung",
+      "khidmat"
+    ]
+  },
+  {
+    "sentence": "siswa tidak boleh mencontek ujian",
+    "words": [
+      "siswa",
+      "tidak",
+      "boleh",
+      "mencontek",
+      "ujian"
+    ]
+  },
+  {
+    "sentence": "buku yang kubaca sangat menarik",
+    "words": [
+      "buku",
+      "yang",
+      "kubaca",
+      "sangat",
+      "menarik"
+    ]
+  },
+  {
+    "sentence": "pedagang pasar menjual sayur segar",
+    "words": [
+      "pedagang",
+      "pasar",
+      "menjual",
+      "sayur",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "ibu ingin membeli ikan segar",
+    "words": [
+      "ibu",
+      "ingin",
+      "membeli",
+      "ikan",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "harga cabai naik tajam",
+    "words": [
+      "harga",
+      "cabai",
+      "naik",
+      "tajam"
+    ]
+  },
+  {
+    "sentence": "pasar pagi ini ramai",
+    "words": [
+      "pasar",
+      "pagi",
+      "ini",
+      "ramai"
+    ]
+  },
+  {
+    "sentence": "pembeli menawar harga bawang merah",
+    "words": [
+      "pembeli",
+      "menawar",
+      "harga",
+      "bawang",
+      "merah"
+    ]
+  },
+  {
+    "sentence": "tukang daging memotong ayam segar",
+    "words": [
+      "tukang",
+      "daging",
+      "memotong",
+      "ayam",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "keranjang belanja penuh sayuran hijau",
+    "words": [
+      "keranjang",
+      "belanja",
+      "penuh",
+      "sayuran",
+      "hijau"
+    ]
+  },
+  {
+    "sentence": "penjual menimbang beras merah",
+    "words": [
+      "penjual",
+      "menimbang",
+      "beras",
+      "merah"
+    ]
+  },
+  {
+    "sentence": "warung kopi itu penuh pengunjung",
+    "words": [
+      "warung",
+      "kopi",
+      "itu",
+      "penuh",
+      "pengunjung"
+    ]
+  },
+  {
+    "sentence": "buah mangga matang terasa manis",
+    "words": [
+      "buah",
+      "mangga",
+      "matang",
+      "terasa",
+      "manis"
+    ]
+  },
+  {
+    "sentence": "pedagang menawarkan diskon besar",
+    "words": [
+      "pedagang",
+      "menawarkan",
+      "diskon",
+      "besar"
+    ]
+  },
+  {
+    "sentence": "antrean kasir toko itu panjang",
+    "words": [
+      "antrean",
+      "kasir",
+      "toko",
+      "itu",
+      "panjang"
+    ]
+  },
+  {
+    "sentence": "toko kelontong menjual kebutuhan harian",
+    "words": [
+      "toko",
+      "kelontong",
+      "menjual",
+      "kebutuhan",
+      "harian"
+    ]
+  },
+  {
+    "sentence": "koki sedang menggoreng telur dadar",
+    "words": [
+      "koki",
+      "sedang",
+      "menggoreng",
+      "telur",
+      "dadar"
+    ]
+  },
+  {
+    "sentence": "air panci mendidih cepat",
+    "words": [
+      "air",
+      "panci",
+      "mendidih",
+      "cepat"
+    ]
+  },
+  {
+    "sentence": "pisau dapur ini tajam",
+    "words": [
+      "pisau",
+      "dapur",
+      "ini",
+      "tajam"
+    ]
+  },
+  {
+    "sentence": "nasi hangat mengepul harum",
+    "words": [
+      "nasi",
+      "hangat",
+      "mengepul",
+      "harum"
+    ]
+  },
+  {
+    "sentence": "sup ayam kampung terasa gurih",
+    "words": [
+      "sup",
+      "ayam",
+      "kampung",
+      "terasa",
+      "gurih"
+    ]
+  },
+  {
+    "sentence": "wajan besar berisi minyak panas",
+    "words": [
+      "wajan",
+      "besar",
+      "berisi",
+      "minyak",
+      "panas"
+    ]
+  },
+  {
+    "sentence": "ibu menuang teh manis hangat",
+    "words": [
+      "ibu",
+      "menuang",
+      "teh",
+      "manis",
+      "hangat"
+    ]
+  },
+  {
+    "sentence": "kompor gas harus dimatikan",
+    "words": [
+      "kompor",
+      "gas",
+      "harus",
+      "dimatikan"
+    ]
+  },
+  {
+    "sentence": "kulkas dapur menyimpan susu segar",
+    "words": [
+      "kulkas",
+      "dapur",
+      "menyimpan",
+      "susu",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "roti panggang terasa renyah",
+    "words": [
+      "roti",
+      "panggang",
+      "terasa",
+      "renyah"
+    ]
+  },
+  {
+    "sentence": "bawang putih berbau menyengat",
+    "words": [
+      "bawang",
+      "putih",
+      "berbau",
+      "menyengat"
+    ]
+  },
+  {
+    "sentence": "garam dapur terasa asin",
+    "words": [
+      "garam",
+      "dapur",
+      "terasa",
+      "asin"
+    ]
+  },
+  {
+    "sentence": "panci sup ayam itu panas",
+    "words": [
+      "panci",
+      "sup",
+      "ayam",
+      "itu",
+      "panas"
+    ]
+  },
+  {
+    "sentence": "adik tidak suka sayur bayam",
+    "words": [
+      "adik",
+      "tidak",
+      "suka",
+      "sayur",
+      "bayam"
+    ]
+  },
+  {
+    "sentence": "kucing oren kecil tidur nyenyak",
+    "words": [
+      "kucing",
+      "oren",
+      "kecil",
+      "tidur",
+      "nyenyak"
+    ]
+  },
+  {
+    "sentence": "anjing penjaga menggonggong keras",
+    "words": [
+      "anjing",
+      "penjaga",
+      "menggonggong",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "burung kecil berkicau merdu",
+    "words": [
+      "burung",
+      "kecil",
+      "berkicau",
+      "merdu"
+    ]
+  },
+  {
+    "sentence": "ikan mas berenang lincah",
+    "words": [
+      "ikan",
+      "mas",
+      "berenang",
+      "lincah"
+    ]
+  },
+  {
+    "sentence": "kuda cokelat berlari kencang",
+    "words": [
+      "kuda",
+      "cokelat",
+      "berlari",
+      "kencang"
+    ]
+  },
+  {
+    "sentence": "ayam betina sedang mengerami telurnya",
+    "words": [
+      "ayam",
+      "betina",
+      "sedang",
+      "mengerami",
+      "telurnya"
+    ]
+  },
+  {
+    "sentence": "sapi perah menghasilkan susu segar",
+    "words": [
+      "sapi",
+      "perah",
+      "menghasilkan",
+      "susu",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "kambing kecil memakan rumput hijau",
+    "words": [
+      "kambing",
+      "kecil",
+      "memakan",
+      "rumput",
+      "hijau"
+    ]
+  },
+  {
+    "sentence": "bebek kuning berenang perlahan",
+    "words": [
+      "bebek",
+      "kuning",
+      "berenang",
+      "perlahan"
+    ]
+  },
+  {
+    "sentence": "monyet kecil memanjat pohon tinggi",
+    "words": [
+      "monyet",
+      "kecil",
+      "memanjat",
+      "pohon",
+      "tinggi"
+    ]
+  },
+  {
+    "sentence": "gajah besar mempunyai belalai panjang",
+    "words": [
+      "gajah",
+      "besar",
+      "mempunyai",
+      "belalai",
+      "panjang"
+    ]
+  },
+  {
+    "sentence": "kelinci putih melompat cepat",
+    "words": [
+      "kelinci",
+      "putih",
+      "melompat",
+      "cepat"
+    ]
+  },
+  {
+    "sentence": "lebah madu mengumpulkan nektar bunga",
+    "words": [
+      "lebah",
+      "madu",
+      "mengumpulkan",
+      "nektar",
+      "bunga"
+    ]
+  },
+  {
+    "sentence": "ular sawah melata perlahan",
+    "words": [
+      "ular",
+      "sawah",
+      "melata",
+      "perlahan"
+    ]
+  },
+  {
+    "sentence": "harimau besar mengaum keras",
+    "words": [
+      "harimau",
+      "besar",
+      "mengaum",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "matahari pagi bersinar cerah",
+    "words": [
+      "matahari",
+      "pagi",
+      "bersinar",
+      "cerah"
+    ]
+  },
+  {
+    "sentence": "hujan deras membasahi tanah kering",
+    "words": [
+      "hujan",
+      "deras",
+      "membasahi",
+      "tanah",
+      "kering"
+    ]
+  },
+  {
+    "sentence": "angin lembut bertiup sejuk",
+    "words": [
+      "angin",
+      "lembut",
+      "bertiup",
+      "sejuk"
+    ]
+  },
+  {
+    "sentence": "sungai jernih mengalir tenang",
+    "words": [
+      "sungai",
+      "jernih",
+      "mengalir",
+      "tenang"
+    ]
+  },
+  {
+    "sentence": "gunung tinggi tertutup kabut tebal",
+    "words": [
+      "gunung",
+      "tinggi",
+      "tertutup",
+      "kabut",
+      "tebal"
+    ]
+  },
+  {
+    "sentence": "pantai pasirnya putih bersih",
+    "words": [
+      "pantai",
+      "pasirnya",
+      "putih",
+      "bersih"
+    ]
+  },
+  {
+    "sentence": "pohon rindang memberi keteduhan sejuk",
+    "words": [
+      "pohon",
+      "rindang",
+      "memberi",
+      "keteduhan",
+      "sejuk"
+    ]
+  },
+  {
+    "sentence": "bunga mawar merah mekar indah",
+    "words": [
+      "bunga",
+      "mawar",
+      "merah",
+      "mekar",
+      "indah"
+    ]
+  },
+  {
+    "sentence": "langit malam penuh bintang terang",
+    "words": [
+      "langit",
+      "malam",
+      "penuh",
+      "bintang",
+      "terang"
+    ]
+  },
+  {
+    "sentence": "awan hitam menutupi cahaya matahari",
+    "words": [
+      "awan",
+      "hitam",
+      "menutupi",
+      "cahaya",
+      "matahari"
+    ]
+  },
+  {
+    "sentence": "ombak besar menghantam karang pantai",
+    "words": [
+      "ombak",
+      "besar",
+      "menghantam",
+      "karang",
+      "pantai"
+    ]
+  },
+  {
+    "sentence": "daun kering berguguran perlahan",
+    "words": [
+      "daun",
+      "kering",
+      "berguguran",
+      "perlahan"
+    ]
+  },
+  {
+    "sentence": "tanah subur menumbuhkan padi hijau",
+    "words": [
+      "tanah",
+      "subur",
+      "menumbuhkan",
+      "padi",
+      "hijau"
+    ]
+  },
+  {
+    "sentence": "embun pagi terasa dingin",
+    "words": [
+      "embun",
+      "pagi",
+      "terasa",
+      "dingin"
+    ]
+  },
+  {
+    "sentence": "pelangi indah muncul jelas",
+    "words": [
+      "pelangi",
+      "indah",
+      "muncul",
+      "jelas"
+    ]
+  },
+  {
+    "sentence": "petani desa menanam bibit padi",
+    "words": [
+      "petani",
+      "desa",
+      "menanam",
+      "bibit",
+      "padi"
+    ]
+  },
+  {
+    "sentence": "nelayan tua menangkap ikan segar",
+    "words": [
+      "nelayan",
+      "tua",
+      "menangkap",
+      "ikan",
+      "segar"
+    ]
+  },
+  {
+    "sentence": "dokter memeriksa tekanan darah pasien",
+    "words": [
+      "dokter",
+      "memeriksa",
+      "tekanan",
+      "darah",
+      "pasien"
+    ]
+  },
+  {
+    "sentence": "perawat merawat luka ringan pasien",
+    "words": [
+      "perawat",
+      "merawat",
+      "luka",
+      "ringan",
+      "pasien"
+    ]
+  },
+  {
+    "sentence": "sopir memeriksa mesin mobil",
+    "words": [
+      "sopir",
+      "memeriksa",
+      "mesin",
+      "mobil"
+    ]
+  },
+  {
+    "sentence": "tukang kayu ahli membuat meja makan",
+    "words": [
+      "tukang",
+      "kayu",
+      "ahli",
+      "membuat",
+      "meja",
+      "makan"
+    ]
+  },
+  {
+    "sentence": "buruh bangunan membangun gedung tinggi",
+    "words": [
+      "buruh",
+      "bangunan",
+      "membangun",
+      "gedung",
+      "tinggi"
+    ]
+  },
+  {
+    "sentence": "admin toko membalas pesan pembeli",
+    "words": [
+      "admin",
+      "toko",
+      "membalas",
+      "pesan",
+      "pembeli"
+    ]
+  },
+  {
+    "sentence": "satpam menjaga gerbang utama",
+    "words": [
+      "satpam",
+      "menjaga",
+      "gerbang",
+      "utama"
+    ]
+  },
+  {
+    "sentence": "koki restoran kami memasak rendang sapi",
+    "words": [
+      "koki",
+      "restoran",
+      "kami",
+      "memasak",
+      "rendang",
+      "sapi"
+    ]
+  },
+  {
+    "sentence": "penjahit menjahit baju baru pelanggan",
+    "words": [
+      "penjahit",
+      "menjahit",
+      "baju",
+      "baru",
+      "pelanggan"
+    ]
+  },
+  {
+    "sentence": "mekanik bengkel memperbaiki motor rusak parah",
+    "words": [
+      "mekanik",
+      "bengkel",
+      "memperbaiki",
+      "motor",
+      "rusak",
+      "parah"
+    ]
+  },
+  {
+    "sentence": "pekebun memanen jagung manis matang",
+    "words": [
+      "pekebun",
+      "memanen",
+      "jagung",
+      "manis",
+      "matang"
+    ]
+  },
+  {
+    "sentence": "kereta cepat melaju kencang",
+    "words": [
+      "kereta",
+      "cepat",
+      "melaju",
+      "kencang"
+    ]
+  },
+  {
+    "sentence": "bus kota berhenti mendadak",
+    "words": [
+      "bus",
+      "kota",
+      "berhenti",
+      "mendadak"
+    ]
+  },
+  {
+    "sentence": "pesawat penumpang besar terbang tinggi",
+    "words": [
+      "pesawat",
+      "penumpang",
+      "besar",
+      "terbang",
+      "tinggi"
+    ]
+  },
+  {
+    "sentence": "kapal feri menyeberangi selat sempit",
+    "words": [
+      "kapal",
+      "feri",
+      "menyeberangi",
+      "selat",
+      "sempit"
+    ]
+  },
+  {
+    "sentence": "sepeda motor melintas cepat",
+    "words": [
+      "sepeda",
+      "motor",
+      "melintas",
+      "cepat"
+    ]
+  },
+  {
+    "sentence": "jalan tol kota ini lancar",
+    "words": [
+      "jalan",
+      "tol",
+      "kota",
+      "ini",
+      "lancar"
+    ]
+  },
+  {
+    "sentence": "penumpang membawa koper besar berat",
+    "words": [
+      "penumpang",
+      "membawa",
+      "koper",
+      "besar",
+      "berat"
+    ]
+  },
+  {
+    "sentence": "saya membeli tiket perjalanan pulang",
+    "words": [
+      "saya",
+      "membeli",
+      "tiket",
+      "perjalanan",
+      "pulang"
+    ]
+  },
+  {
+    "sentence": "ransel perjalanan terasa berat",
+    "words": [
+      "ransel",
+      "perjalanan",
+      "terasa",
+      "berat"
+    ]
+  },
+  {
+    "sentence": "peta kota sangat membantu perjalanan",
+    "words": [
+      "peta",
+      "kota",
+      "sangat",
+      "membantu",
+      "perjalanan"
+    ]
+  },
+  {
+    "sentence": "lampu merah menyala terang",
+    "words": [
+      "lampu",
+      "merah",
+      "menyala",
+      "terang"
+    ]
+  },
+  {
+    "sentence": "jembatan panjang menghubungkan dua pulau",
+    "words": [
+      "jembatan",
+      "panjang",
+      "menghubungkan",
+      "dua",
+      "pulau"
+    ]
+  },
+  {
+    "sentence": "bandara kota ini sibuk",
+    "words": [
+      "bandara",
+      "kota",
+      "ini",
+      "sibuk"
+    ]
+  },
+  {
+    "sentence": "penumpang harus menunjukkan tiket perjalanan",
+    "words": [
+      "penumpang",
+      "harus",
+      "menunjukkan",
+      "tiket",
+      "perjalanan"
+    ]
+  },
+  {
+    "sentence": "pemain muda menendang penalti keras",
+    "words": [
+      "pemain",
+      "muda",
+      "menendang",
+      "penalti",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "pelari cepat memenangkan lomba maraton",
+    "words": [
+      "pelari",
+      "cepat",
+      "memenangkan",
+      "lomba",
+      "maraton"
+    ]
+  },
+  {
+    "sentence": "perenang muda berlatih keras",
+    "words": [
+      "perenang",
+      "muda",
+      "berlatih",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "tim voli memenangkan pertandingan final",
+    "words": [
+      "tim",
+      "voli",
+      "memenangkan",
+      "pertandingan",
+      "final"
+    ]
+  },
+  {
+    "sentence": "wasit meniup peluit keras",
+    "words": [
+      "wasit",
+      "meniup",
+      "peluit",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "penonton stadion bersorak ramai",
+    "words": [
+      "penonton",
+      "stadion",
+      "bersorak",
+      "ramai"
+    ]
+  },
+  {
+    "sentence": "atlet angkat besi itu kuat",
+    "words": [
+      "atlet",
+      "angkat",
+      "besi",
+      "itu",
+      "kuat"
+    ]
+  },
+  {
+    "sentence": "pesepeda mendaki tanjakan curam",
+    "words": [
+      "pesepeda",
+      "mendaki",
+      "tanjakan",
+      "curam"
+    ]
+  },
+  {
+    "sentence": "kiper muda menangkap bola keras",
+    "words": [
+      "kiper",
+      "muda",
+      "menangkap",
+      "bola",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "petinju berlatih memukul samsak besar",
+    "words": [
+      "petinju",
+      "berlatih",
+      "memukul",
+      "samsak",
+      "besar"
+    ]
+  },
+  {
+    "sentence": "lapangan bola desa kami luas",
+    "words": [
+      "lapangan",
+      "bola",
+      "desa",
+      "kami",
+      "luas"
+    ]
+  },
+  {
+    "sentence": "medali emas itu berkilau terang",
+    "words": [
+      "medali",
+      "emas",
+      "itu",
+      "berkilau",
+      "terang"
+    ]
+  },
+  {
+    "sentence": "senam pagi menyehatkan badan kita",
+    "words": [
+      "senam",
+      "pagi",
+      "menyehatkan",
+      "badan",
+      "kita"
+    ]
+  },
+  {
+    "sentence": "ponsel baruku berdering keras",
+    "words": [
+      "ponsel",
+      "baruku",
+      "berdering",
+      "keras"
+    ]
+  },
+  {
+    "sentence": "komputer kantor bekerja cepat",
+    "words": [
+      "komputer",
+      "kantor",
+      "bekerja",
+      "cepat"
+    ]
+  },
+  {
+    "sentence": "internet rumah kami amat lambat",
+    "words": [
+      "internet",
+      "rumah",
+      "kami",
+      "amat",
+      "lambat"
+    ]
+  },
+  {
+    "sentence": "baterai ponselku hampir habis",
+    "words": [
+      "baterai",
+      "ponselku",
+      "hampir",
+      "habis"
+    ]
+  },
+  {
+    "sentence": "kamera digital menghasilkan foto jernih",
+    "words": [
+      "kamera",
+      "digital",
+      "menghasilkan",
+      "foto",
+      "jernih"
+    ]
+  },
+  {
+    "sentence": "televisi ruang keluarga kami besar",
+    "words": [
+      "televisi",
+      "ruang",
+      "keluarga",
+      "kami",
+      "besar"
+    ]
+  },
+  {
+    "sentence": "kipas angin berputar kencang",
+    "words": [
+      "kipas",
+      "angin",
+      "berputar",
+      "kencang"
+    ]
+  },
+  {
+    "sentence": "mesin cuci berputar pelan",
+    "words": [
+      "mesin",
+      "cuci",
+      "berputar",
+      "pelan"
+    ]
+  },
+  {
+    "sentence": "lampu led sangat hemat listrik",
+    "words": [
+      "lampu",
+      "led",
+      "sangat",
+      "hemat",
+      "listrik"
+    ]
+  },
+  {
+    "sentence": "radio tua memutar lagu lama",
+    "words": [
+      "radio",
+      "tua",
+      "memutar",
+      "lagu",
+      "lama"
+    ]
+  },
+  {
+    "sentence": "jam digital berbunyi nyaring",
+    "words": [
+      "jam",
+      "digital",
+      "berbunyi",
+      "nyaring"
+    ]
+  },
+  {
+    "sentence": "printer kantor mencetak dokumen penting",
+    "words": [
+      "printer",
+      "kantor",
+      "mencetak",
+      "dokumen",
+      "penting"
+    ]
+  },
+  {
+    "sentence": "layar ponselku terlihat jernih",
+    "words": [
+      "layar",
+      "ponselku",
+      "terlihat",
+      "jernih"
+    ]
+  },
+  {
+    "sentence": "kamera ponselku bisa merekam video jernih",
+    "words": [
+      "kamera",
+      "ponselku",
+      "bisa",
+      "merekam",
+      "video",
+      "jernih"
+    ]
+  }
+]

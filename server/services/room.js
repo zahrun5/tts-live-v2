@@ -137,13 +137,18 @@ function refreshBanksIfNeeded(srcDir, destDir) {
     }
   }
 
-  // Bank pohon bersama: salin versi template menimpa salinan room.
-  const kategoriSrc = path.join(srcDir, 'bank-pohon', 'kategori.json');
-  if (fs.existsSync(kategoriSrc)) {
-    const kategoriDestDir = path.join(destDir, 'bank-pohon');
-    fs.mkdirSync(kategoriDestDir, { recursive: true });
-    fs.copyFileSync(kategoriSrc, path.join(kategoriDestDir, 'kategori.json'));
-  }
+  // Bank bersama: salin semua file bank kurasi template (kategori,
+  // kalimat, lengkapi, sinonim) menimpa salinan room.
+  const bankSrcDir = path.join(srcDir, 'bank-pohon');
+  try {
+    const bankDestDir = path.join(destDir, 'bank-pohon');
+    fs.mkdirSync(bankDestDir, { recursive: true });
+    for (const file of fs.readdirSync(bankSrcDir)) {
+      if (file.endsWith('.json')) {
+        fs.copyFileSync(path.join(bankSrcDir, file), path.join(bankDestDir, file));
+      }
+    }
+  } catch (e) {}
 
   fs.writeFileSync(markerFile, want);
   console.log(`[Room] Bank soal diperbarui ke versi ${want} (sisa bank lama dibersihkan)`);

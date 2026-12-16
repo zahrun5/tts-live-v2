@@ -1,0 +1,860 @@
+[
+  {
+    "word": "BESAR",
+    "answers": [
+      "AGUNG",
+      "MEGAH"
+    ]
+  },
+  {
+    "word": "KECIL",
+    "answers": [
+      "MUNGIL",
+      "MINI"
+    ]
+  },
+  {
+    "word": "CEPAT",
+    "answers": [
+      "LEKAS",
+      "KILAT"
+    ]
+  },
+  {
+    "word": "LAMBAT",
+    "answers": [
+      "PELAN",
+      "PERLAHAN"
+    ]
+  },
+  {
+    "word": "SENANG",
+    "answers": [
+      "GEMBIRA",
+      "BAHAGIA",
+      "SUKA"
+    ]
+  },
+  {
+    "word": "SEDIH",
+    "answers": [
+      "DUKA",
+      "PILU",
+      "MURUNG"
+    ]
+  },
+  {
+    "word": "MARAH",
+    "answers": [
+      "MURKA",
+      "GUSAR"
+    ]
+  },
+  {
+    "word": "TAKUT",
+    "answers": [
+      "GENTAR",
+      "NGERI"
+    ]
+  },
+  {
+    "word": "BERANI",
+    "answers": [
+      "NEKAD",
+      "GAGAH"
+    ]
+  },
+  {
+    "word": "PINTAR",
+    "answers": [
+      "PANDAI",
+      "CERDAS"
+    ]
+  },
+  {
+    "word": "BODOH",
+    "answers": [
+      "DUNGU",
+      "TOLOL"
+    ]
+  },
+  {
+    "word": "KAYA",
+    "answers": [
+      "MAKMUR",
+      "BERADA"
+    ]
+  },
+  {
+    "word": "MISKIN",
+    "answers": [
+      "PAPA",
+      "MELARAT"
+    ]
+  },
+  {
+    "word": "KUAT",
+    "answers": [
+      "PERKASA",
+      "TANGGUH",
+      "KOKOH"
+    ]
+  },
+  {
+    "word": "LEMAH",
+    "answers": [
+      "RAPUH",
+      "LEMBEK"
+    ]
+  },
+  {
+    "word": "PANAS",
+    "answers": [
+      "TERIK",
+      "HANGAT"
+    ]
+  },
+  {
+    "word": "DINGIN",
+    "answers": [
+      "SEJUK",
+      "BEKU"
+    ]
+  },
+  {
+    "word": "TERANG",
+    "answers": [
+      "BENDERANG",
+      "CERAH"
+    ]
+  },
+  {
+    "word": "GELAP",
+    "answers": [
+      "KELAM",
+      "PEKAT"
+    ]
+  },
+  {
+    "word": "TINGGI",
+    "answers": [
+      "JANGKUNG",
+      "MENJULANG"
+    ]
+  },
+  {
+    "word": "RENDAH",
+    "answers": [
+      "PENDEK",
+      "CEBOL"
+    ]
+  },
+  {
+    "word": "DEKAT",
+    "answers": [
+      "RAPAT",
+      "AKRAB"
+    ]
+  },
+  {
+    "word": "LAMA",
+    "answers": [
+      "USANG",
+      "KUNO"
+    ]
+  },
+  {
+    "word": "MUDAH",
+    "answers": [
+      "GAMPANG",
+      "ENTENG"
+    ]
+  },
+  {
+    "word": "SULIT",
+    "answers": [
+      "SUSAH",
+      "RUMIT"
+    ]
+  },
+  {
+    "word": "BENAR",
+    "answers": [
+      "BETUL",
+      "TEPAT"
+    ]
+  },
+  {
+    "word": "SALAH",
+    "answers": [
+      "KELIRU",
+      "KHILAF"
+    ]
+  },
+  {
+    "word": "INDAH",
+    "answers": [
+      "CANTIK",
+      "ELOK",
+      "PERMAI"
+    ]
+  },
+  {
+    "word": "JELEK",
+    "answers": [
+      "BURUK",
+      "KUMUH"
+    ]
+  },
+  {
+    "word": "BERSIH",
+    "answers": [
+      "SUCI",
+      "BENING"
+    ]
+  },
+  {
+    "word": "KOTOR",
+    "answers": [
+      "JOROK",
+      "DEKIL"
+    ]
+  },
+  {
+    "word": "BAIK",
+    "answers": [
+      "BAGUS",
+      "APIK"
+    ]
+  },
+  {
+    "word": "JAHAT",
+    "answers": [
+      "KEJI",
+      "DURJANA"
+    ]
+  },
+  {
+    "word": "RAJIN",
+    "answers": [
+      "GIAT",
+      "TEKUN"
+    ]
+  },
+  {
+    "word": "MALAS",
+    "answers": [
+      "ENGGAN",
+      "SEGAN"
+    ]
+  },
+  {
+    "word": "LELAH",
+    "answers": [
+      "CAPEK",
+      "LETIH",
+      "PENAT"
+    ]
+  },
+  {
+    "word": "SAKIT",
+    "answers": [
+      "NYERI",
+      "PERIH"
+    ]
+  },
+  {
+    "word": "SEHAT",
+    "answers": [
+      "BUGAR",
+      "WALAFIAT"
+    ]
+  },
+  {
+    "word": "TIDUR",
+    "answers": [
+      "TERLELAP",
+      "ISTIRAHAT"
+    ]
+  },
+  {
+    "word": "BANGUN",
+    "answers": [
+      "TERJAGA",
+      "BANGKIT"
+    ]
+  },
+  {
+    "word": "PERGI",
+    "answers": [
+      "BERANGKAT",
+      "BERTOLAK"
+    ]
+  },
+  {
+    "word": "DATANG",
+    "answers": [
+      "TIBA",
+      "HADIR"
+    ]
+  },
+  {
+    "word": "PULANG",
+    "answers": [
+      "KEMBALI",
+      "BALIK"
+    ]
+  },
+  {
+    "word": "LIHAT",
+    "answers": [
+      "PANDANG",
+      "TATAP"
+    ]
+  },
+  {
+    "word": "BICARA",
+    "answers": [
+      "OMONG",
+      "UJAR",
+      "BERKATA"
+    ]
+  },
+  {
+    "word": "DIAM",
+    "answers": [
+      "BISU",
+      "BUNGKAM",
+      "HENING"
+    ]
+  },
+  {
+    "word": "TERTAWA",
+    "answers": [
+      "GELAK",
+      "KEKEH"
+    ]
+  },
+  {
+    "word": "MENANGIS",
+    "answers": [
+      "TERSEDU",
+      "MERATAP"
+    ]
+  },
+  {
+    "word": "LOMPAT",
+    "answers": [
+      "LONCAT"
+    ]
+  },
+  {
+    "word": "JATUH",
+    "answers": [
+      "RUNTUH",
+      "AMBRUK",
+      "TUMBANG"
+    ]
+  },
+  {
+    "word": "NAIK",
+    "answers": [
+      "DAKI",
+      "PANJAT"
+    ]
+  },
+  {
+    "word": "TURUN",
+    "answers": [
+      "MEROSOT",
+      "ANJLOK"
+    ]
+  },
+  {
+    "word": "AMBIL",
+    "answers": [
+      "RAIH",
+      "PUNGUT"
+    ]
+  },
+  {
+    "word": "MULAI",
+    "answers": [
+      "AWAL",
+      "PERMULAAN"
+    ]
+  },
+  {
+    "word": "SELESAI",
+    "answers": [
+      "TAMAT",
+      "RAMPUNG",
+      "USAI"
+    ]
+  },
+  {
+    "word": "INGAT",
+    "answers": [
+      "KENANG",
+      "HAFAL"
+    ]
+  },
+  {
+    "word": "LUPA",
+    "answers": [
+      "LALAI",
+      "ALPA"
+    ]
+  },
+  {
+    "word": "CINTA",
+    "answers": [
+      "SAYANG",
+      "ASMARA"
+    ]
+  },
+  {
+    "word": "BENCI",
+    "answers": [
+      "MUAK",
+      "DENDAM"
+    ]
+  },
+  {
+    "word": "YAKIN",
+    "answers": [
+      "PERCAYA",
+      "PASTI"
+    ]
+  },
+  {
+    "word": "RAGU",
+    "answers": [
+      "BIMBANG",
+      "SANGSI"
+    ]
+  },
+  {
+    "word": "PENTING",
+    "answers": [
+      "UTAMA",
+      "POKOK"
+    ]
+  },
+  {
+    "word": "BIASA",
+    "answers": [
+      "UMUM",
+      "LAZIM"
+    ]
+  },
+  {
+    "word": "KHUSUS",
+    "answers": [
+      "ISTIMEWA",
+      "SPESIAL"
+    ]
+  },
+  {
+    "word": "AMAN",
+    "answers": [
+      "SELAMAT",
+      "TENTERAM"
+    ]
+  },
+  {
+    "word": "BAHAYA",
+    "answers": [
+      "RAWAN",
+      "ANCAMAN"
+    ]
+  },
+  {
+    "word": "MAU",
+    "answers": [
+      "INGIN",
+      "HENDAK"
+    ]
+  },
+  {
+    "word": "BISA",
+    "answers": [
+      "MAMPU",
+      "SANGGUP"
+    ]
+  },
+  {
+    "word": "GEMUK",
+    "answers": [
+      "GENDUT",
+      "TAMBUN"
+    ]
+  },
+  {
+    "word": "KURUS",
+    "answers": [
+      "KEREMPENG",
+      "CUNGKRING"
+    ]
+  },
+  {
+    "word": "MANGAN",
+    "answers": [
+      "MAKAN"
+    ]
+  },
+  {
+    "word": "TURU",
+    "answers": [
+      "TIDUR"
+    ]
+  },
+  {
+    "word": "OMAH",
+    "answers": [
+      "RUMAH"
+    ]
+  },
+  {
+    "word": "BANYU",
+    "answers": [
+      "AIR"
+    ]
+  },
+  {
+    "word": "ABANG",
+    "answers": [
+      "MERAH"
+    ]
+  },
+  {
+    "word": "IRENG",
+    "answers": [
+      "HITAM"
+    ]
+  },
+  {
+    "word": "ADOH",
+    "answers": [
+      "JAUH"
+    ]
+  },
+  {
+    "word": "LUNGO",
+    "answers": [
+      "PERGI"
+    ]
+  },
+  {
+    "word": "SEGO",
+    "answers": [
+      "NASI"
+    ]
+  },
+  {
+    "word": "IWAK",
+    "answers": [
+      "IKAN"
+    ]
+  },
+  {
+    "word": "JARAN",
+    "answers": [
+      "KUDA"
+    ]
+  },
+  {
+    "word": "DUWIT",
+    "answers": [
+      "UANG"
+    ]
+  },
+  {
+    "word": "AGEUNG",
+    "answers": [
+      "BESAR"
+    ]
+  },
+  {
+    "word": "LEUTIK",
+    "answers": [
+      "KECIL"
+    ]
+  },
+  {
+    "word": "HEJO",
+    "answers": [
+      "HIJAU"
+    ]
+  },
+  {
+    "word": "KONENG",
+    "answers": [
+      "KUNING"
+    ]
+  },
+  {
+    "word": "BODAS",
+    "answers": [
+      "PUTIH"
+    ]
+  },
+  {
+    "word": "DEUKEUT",
+    "answers": [
+      "DEKAT"
+    ]
+  },
+  {
+    "word": "DIUK",
+    "answers": [
+      "DUDUK"
+    ]
+  },
+  {
+    "word": "HAYAM",
+    "answers": [
+      "AYAM"
+    ]
+  },
+  {
+    "word": "UCING",
+    "answers": [
+      "KUCING"
+    ]
+  },
+  {
+    "word": "PANONPOE",
+    "answers": [
+      "MATAHARI"
+    ]
+  },
+  {
+    "word": "AMBO",
+    "answers": [
+      "SAYA"
+    ]
+  },
+  {
+    "word": "PADUSI",
+    "answers": [
+      "WANITA"
+    ]
+  },
+  {
+    "word": "URANG",
+    "answers": [
+      "ORANG"
+    ]
+  },
+  {
+    "word": "TUO",
+    "answers": [
+      "TUA"
+    ]
+  },
+  {
+    "word": "MUDO",
+    "answers": [
+      "MUDA"
+    ]
+  },
+  {
+    "word": "LAMO",
+    "answers": [
+      "LAMA"
+    ]
+  },
+  {
+    "word": "SANANG",
+    "answers": [
+      "SENANG"
+    ]
+  },
+  {
+    "word": "SADIAH",
+    "answers": [
+      "SEDIH"
+    ]
+  },
+  {
+    "word": "PANEK",
+    "answers": [
+      "LELAH"
+    ]
+  },
+  {
+    "word": "HO",
+    "answers": [
+      "KAMU"
+    ]
+  },
+  {
+    "word": "HITA",
+    "answers": [
+      "KITA"
+    ]
+  },
+  {
+    "word": "BORNGIN",
+    "answers": [
+      "MALAM"
+    ]
+  },
+  {
+    "word": "TANO",
+    "answers": [
+      "TANAH"
+    ]
+  },
+  {
+    "word": "TAO",
+    "answers": [
+      "DANAU"
+    ]
+  },
+  {
+    "word": "DOLOK",
+    "answers": [
+      "GUNUNG"
+    ]
+  },
+  {
+    "word": "HORBO",
+    "answers": [
+      "KERBAU"
+    ]
+  },
+  {
+    "word": "BIANG",
+    "answers": [
+      "ANJING"
+    ]
+  },
+  {
+    "word": "ESSO",
+    "answers": [
+      "HARI"
+    ]
+  },
+  {
+    "word": "TASIK",
+    "answers": [
+      "LAUT"
+    ]
+  },
+  {
+    "word": "SALO",
+    "answers": [
+      "SUNGAI"
+    ]
+  },
+  {
+    "word": "KAMPONG",
+    "answers": [
+      "KAMPUNG"
+    ]
+  },
+  {
+    "word": "BAWI",
+    "answers": [
+      "BABI"
+    ]
+  },
+  {
+    "word": "ANA",
+    "answers": [
+      "ANAK"
+    ]
+  },
+  {
+    "word": "URANE",
+    "answers": [
+      "PRIA"
+    ]
+  },
+  {
+    "word": "GUMI",
+    "answers": [
+      "BUMI"
+    ]
+  },
+  {
+    "word": "TEKA",
+    "answers": [
+      "DATANG"
+    ]
+  },
+  {
+    "word": "NGINEM",
+    "answers": [
+      "MINUM"
+    ]
+  },
+  {
+    "word": "MALAIB",
+    "answers": [
+      "LARI"
+    ]
+  },
+  {
+    "word": "PANES",
+    "answers": [
+      "PANAS"
+    ]
+  },
+  {
+    "word": "UJAN",
+    "answers": [
+      "HUJAN"
+    ]
+  },
+  {
+    "word": "ANYAR",
+    "answers": [
+      "BARU"
+    ]
+  },
+  {
+    "word": "BULIK",
+    "answers": [
+      "PULANG"
+    ]
+  },
+  {
+    "word": "BADIRI",
+    "answers": [
+      "BERDIRI"
+    ]
+  },
+  {
+    "word": "BAJALAN",
+    "answers": [
+      "BERJALAN"
+    ]
+  },
+  {
+    "word": "KANYANG",
+    "answers": [
+      "KENYANG"
+    ]
+  },
+  {
+    "word": "LARANG",
+    "answers": [
+      "MAHAL"
+    ]
+  },
+  {
+    "word": "SUGIH",
+    "answers": [
+      "KAYA"
+    ]
+  },
+  {
+    "word": "GANCANG",
+    "answers": [
+      "CEPAT"
+    ]
+  }
+]
