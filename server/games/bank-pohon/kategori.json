@@ -1,0 +1,66 @@
+{
+  "catatan": "Bank soal bersama berbentuk pohon: induk -> turunan -> anggota. Isi turunan dan anggota hanya dari kurasi manual yang sudah dicek pemilik. Anggota boleh string (\"TRUK\") atau objek { \"kata\": \"TRUK\", \"clue\": \"...\" } kalau game butuh petunjuk. Turunan boleh punya field \"pertanyaan\" untuk Family 100; kalau kosong, pertanyaan dibuat dari nama turunan.",
+  "induk": [
+    {
+      "id": "hewan",
+      "nama": "Hewan",
+      "turunan": []
+    },
+    {
+      "id": "kendaraan",
+      "nama": "Kendaraan",
+      "turunan": []
+    },
+    {
+      "id": "makanan",
+      "nama": "Makanan",
+      "turunan": []
+    },
+    {
+      "id": "rumah",
+      "nama": "Rumah",
+      "turunan": []
+    },
+    {
+      "id": "alam",
+      "nama": "Alam",
+      "turunan": []
+    },
+    {
+      "id": "indonesia",
+      "nama": "Indonesia",
+      "turunan": []
+    },
+    {
+      "id": "tubuh-dan-kesehatan",
+      "nama": "Tubuh dan Kesehatan",
+      "turunan": []
+    },
+    {
+      "id": "sekolah-dan-kerja",
+      "nama": "Sekolah dan Kerja",
+      "turunan": []
+    },
+    {
+      "id": "hiburan",
+      "nama": "Hiburan",
+      "turunan": []
+    },
+    {
+      "id": "pakaian-dan-aksesoris",
+      "nama": "Pakaian dan Aksesoris",
+      "turunan": []
+    },
+    {
+      "id": "teknologi-dan-tempat",
+      "nama": "Teknologi dan Tempat",
+      "turunan": []
+    },
+    {
+      "id": "sifat-dan-bentuk",
+      "nama": "Sifat dan Bentuk",
+      "turunan": []
+    }
+  ],
+  "versi": "2026-12-16-1"
+}

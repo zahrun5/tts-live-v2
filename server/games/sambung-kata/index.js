@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { generateNewRound } = require('./ai-letter-generator');
+const { generateNewRound } = require('./round-from-bank');
 
 const PUZZLE_PATH = path.join(__dirname, 'puzzle.json');
 
@@ -13,13 +13,20 @@ function wordKey(w) {
 }
 
 function loadPuzzleFromDisk() {
-  puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  // puzzle.json bisa belum ada (bank masih kosong / baru dibersihkan).
+  try {
+    puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  } catch (e) {
+    puzzle = null;
+  }
   state = {};
   revealedCells = new Set();
-  puzzle.words.forEach(w => { state[wordKey(w)] = false; });
+  if (puzzle) puzzle.words.forEach(w => { state[wordKey(w)] = false; });
+  return !!puzzle;
 }
 
 function buildStatePayload() {
+  if (!puzzle) return { error: 'Belum ada soal' };
   return {
     rows: puzzle.rows,
     cols: puzzle.cols,
@@ -36,11 +43,13 @@ function buildStatePayload() {
 }
 
 function isComplete() {
+  if (!puzzle) return false;
   return Object.values(state).every(solved => solved === true);
 }
 
 function handleAnswer({ answer }) {
   if (!answer) return { ok: false, msg: 'Jawaban kosong' };
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
 
   const norm = s => s.toString().trim().toUpperCase().replace(/[^A-Z]/g, '');
   const normAnswer = norm(answer);
@@ -75,15 +84,15 @@ function handleAnswer({ answer }) {
 }
 
 async function preGenerate() {
-  const result = await generateNewRound(false); // false = coba AI dulu
+  const result = await generateNewRound(); // langsung dari bank lokal
   if (!result.success) return { success: false, error: result.error };
   // Jangan load — biar puzzle aktif gak ke-replace
   return { success: true, source: result.source };
 }
 
 async function onComplete() {
-  // Kalau dipanggil langsung (tanpa cache), skip AI biar cepat — langsung pakai fallback
-  const result = await generateNewRound(true); // true = skip AI, langsung fallback
+  // Langsung ambil ronde berikutnya dari bank lokal (instan, tanpa AI).
+  const result = await generateNewRound();
   if (!result.success) return { success: false, error: result.error };
   loadPuzzleFromDisk();
   return { success: true, source: result.source };
@@ -98,6 +107,7 @@ function reset() {
 // Dipanggil dari vote-controller.js (hasil vote "nyerah" penonton). Nggak
 // nambah skor ke siapa-siapa, cuma buka huruf-huruf 1 kata yang masih kosong.
 function revealRandomAnswer() {
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
   const unsolved = puzzle.words.filter(w => !state[wordKey(w)]);
   if (unsolved.length === 0) return { ok: false, msg: 'Semua kata sudah ketemu' };
 

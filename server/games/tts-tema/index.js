@@ -5,9 +5,8 @@
  * buah-buahan"), jawabannya banyak kata yang saling menyilang di grid TTS.
  * Tidak ada clue per kata; kata apa pun yang cocok dengan pertanyaan boleh dijawab.
  *
- * Pool kata: gabungan dari fallback-themes.json (bank statis yang sudah
- * disiapkan) + hasil AI worker (bank-*.json) + KBBI + pool Cari Kata /
- * Family 100 (di-extract kemudian).
+ * Pool kata: bank bersama berbentuk pohon kategori
+ * (games/bank-pohon/), isi kurasi manual saja.
  *
  * Aturan penting (Mamang):
  *  - CSS mirip dengan Sambung Kata (bukan TTS yang sekarang, supaya gak
@@ -18,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { generateNewRound } = require('./ai-theme-generator');
+const { generateNewRound } = require('./round-from-bank');
 
 const PUZZLE_PATH = path.join(__dirname, 'puzzle.json');
 
@@ -116,15 +115,15 @@ function handleAnswer({ answer }) {
 }
 
 async function preGenerate() {
-  // Boleh coba AI dulu karena ronde aktif belum selesai
-  const result = await generateNewRound(false);
+  // Langsung ambil tema berikutnya dari bank pohon
+  const result = await generateNewRound();
   if (!result.success) return { success: false, error: result.error };
   return { success: true, source: result.source };
 }
 
 async function onComplete() {
-  // HARUS instan -- skip AI, langsung fallback
-  const result = await generateNewRound(true);
+  // HARUS instan -- langsung bank pohon
+  const result = await generateNewRound();
   if (!result.success) return { success: false, error: result.error };
   loadPuzzleFromDisk();
   return { success: true, source: result.source };

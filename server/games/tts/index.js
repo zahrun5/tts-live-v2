@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { generateNewPuzzle } = require('./ai-question-generator');
+const { generateNewPuzzle } = require('./round-from-bank');
 const { parseAnswer } = require('./comment-parser');
 
 const PUZZLE_PATH = path.join(__dirname, 'puzzle.json');
@@ -16,13 +16,20 @@ function wordKey(w) {
 }
 
 function loadPuzzleFromDisk() {
-  puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  // puzzle.json bisa belum ada (bank masih kosong / baru dibersihkan).
+  try {
+    puzzle = JSON.parse(fs.readFileSync(PUZZLE_PATH, 'utf8'));
+  } catch (e) {
+    puzzle = null;
+  }
   state = {};
   revealedCells = new Set();
-  puzzle.words.forEach(w => { state[wordKey(w)] = false; });
+  if (puzzle) puzzle.words.forEach(w => { state[wordKey(w)] = false; });
+  return !!puzzle;
 }
 
 function buildStatePayload() {
+  if (!puzzle) return { error: 'Belum ada soal' };
   return {
     rows: puzzle.rows,
     cols: puzzle.cols,
@@ -39,6 +46,7 @@ function buildStatePayload() {
 }
 
 function buildClueList() {
+  if (!puzzle) return [];
   return puzzle.words.map(w => ({
     number: w.number,
     direction: w.direction,
@@ -48,11 +56,13 @@ function buildClueList() {
 }
 
 function isComplete() {
+  if (!puzzle) return false;
   return Object.values(state).every(solved => solved === true);
 }
 
 function handleAnswer({ number, answer, direction }) {
   if (!answer) return { ok: false, msg: 'Jawaban kosong' };
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
 
   const hasNumber = number !== null && number !== undefined && !Number.isNaN(Number(number));
 
@@ -106,9 +116,8 @@ function handleAnswer({ number, answer, direction }) {
 }
 
 async function preGenerate() {
-  // Dipanggil di background sebelum ronde aktif selesai -- boleh coba AI
-  // dulu (delay beberapa detik gak masalah, penonton belum lihat apa-apa).
-  const result = await generateNewPuzzle(false);
+  // Dipanggil di background sebelum ronde aktif selesai -- langsung bank.
+  const result = await generateNewPuzzle();
   if (!result.success) return { success: false, error: result.error };
   // JANGAN load puzzle dari disk, biar puzzle aktif gak ke-replace
   return { success: true, source: result.source };
@@ -116,8 +125,8 @@ async function preGenerate() {
 
 async function onComplete() {
   // Dipanggil pas ronde BENAR-BENAR selesai di live -- HARUS instan,
-  // skip AI, langsung pakai bank fallback (statis + hasil ai-worker.js).
-  const result = await generateNewPuzzle(true);
+  // langsung pakai bank lokal.
+  const result = await generateNewPuzzle();
   if (!result.success) return { success: false, error: result.error };
   loadPuzzleFromDisk();
   return { success: true, source: result.source };
@@ -132,6 +141,7 @@ function reset() {
 // Dipanggil dari vote-controller.js (hasil vote "nyerah" penonton). Nggak
 // nambah skor ke siapa-siapa, cuma reveal 1 kata ke grid.
 function revealRandomAnswer() {
+  if (!puzzle) return { ok: false, msg: 'Belum ada soal aktif' };
   const unsolved = puzzle.words.filter(w => !state[wordKey(w)]);
   if (unsolved.length === 0) return { ok: false, msg: 'Semua kata sudah terjawab' };
 
