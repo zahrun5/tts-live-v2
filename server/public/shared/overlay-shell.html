@@ -27,7 +27,7 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
 </head>
 <body>
 
-<div id=fs-hint><span>🎮</span>Klik untuk masuk Fullscreen</div>
+<div id=fs-hint><span>🎮</span>Ketuk 2x untuk layar penuh<div style="font-size:.9rem;font-weight:400;opacity:.8">Ketuk 2x lagi untuk keluar</div></div>
 <div id=switching-banner>🔀 Ganti game...</div>
 <iframe id=game-frame src= allowfullscreen></iframe>
 
@@ -50,6 +50,27 @@ hint.addEventListener('click', function() {
   hint.style.display = 'none';
   enterFullscreen();
 });
+
+// Ketuk 2x: masuk/keluar layar penuh, seperti PusLive. Keluar dengan
+// sengaja tidak dikunci masuk lagi; hint muncul lagi buat masuk kembali.
+var lastTap = 0;
+document.addEventListener('touchend', function(e) {
+  var now = Date.now();
+  if (now - lastTap < 350) toggleFullscreen();
+  lastTap = now;
+});
+document.addEventListener('dblclick', toggleFullscreen);
+function toggleFullscreen() {
+  if (document.fullscreenElement) {
+    fsLocked = false;
+    document.exitFullscreen().catch(function(){});
+    hint.style.display = 'flex';
+  } else {
+    fsLocked = true;
+    hint.style.display = 'none';
+    enterFullscreen();
+  }
+}
 
 document.addEventListener('fullscreenchange', function() {
   if (!document.fullscreenElement && fsLocked) setTimeout(enterFullscreen, 300);

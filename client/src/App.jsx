@@ -873,8 +873,14 @@ function Dashboard() {
         {/* Link overlay + pratinjau */}
         <section className="mt-6 rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
           <h2 className="text-base font-bold">Overlay</h2>
-          <p className="mb-4 text-xs text-gray-400">Pratinjau tampilan yang dilihat penonton, plus link untuk OBS dan layar penuh PC.</p>
-          <div className="mb-5 overflow-hidden rounded-xl border border-gray-700 bg-black">
+          <p className="mb-4 text-xs text-gray-400">Pratinjau tampilan yang dilihat penonton. Ketuk 2x pratinjaunya untuk layar penuh, ketuk 2x lagi untuk keluar.</p>
+          <div
+            className="mb-5 overflow-hidden rounded-xl border border-gray-700 bg-black"
+            onDoubleClick={(e) => {
+              if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+              else e.currentTarget.requestFullscreen?.().catch(() => {});
+            }}
+          >
             <iframe
               title="Pratinjau overlay"
               src={'https://live.albiontools.fun/overlay/' + user?.username}
