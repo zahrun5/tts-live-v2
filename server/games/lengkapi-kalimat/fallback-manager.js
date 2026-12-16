@@ -1,7 +1,20 @@
+/**
+ * Fallback Manager - Lengkapi Kalimat (adaptor bank kurasi)
+ *
+ * Sumber soal: bank-pohon/lengkapi.json (kurasi manual, satu bank
+ * bersama yang ikut tersalin ke room saat BANK_VERSION naik).
+ * Bentuk entri: { sentence: "... ____ ...", answers: [...] },
+ * answers[0] = bentuk yang ditampilkan saat terjawab.
+ *
+ * Bank lama sudah dihapus, tidak ada AI saat live. Ekspor dan
+ * bentuk entri hasil (key/sentence/answers/norms/pos/tokens)
+ * dipertahankan sama seperti sebelumnya.
+ */
+
 const fs = require('fs');
 const path = require('path');
 
-const FALLBACK_DIR = path.join(__dirname, 'fallback');
+const BANK_FILE = path.join(__dirname, '..', 'bank-pohon', 'lengkapi.json');
 const BLANK = '____';
 
 function normalizeWord(word) {
@@ -40,28 +53,20 @@ function buildEntry(raw) {
 }
 
 function getAllEntries() {
-  let files = [];
+  let data;
   try {
-    files = fs.readdirSync(FALLBACK_DIR).filter(f => /^seed-.*\.json$/.test(f)).sort();
+    data = JSON.parse(fs.readFileSync(BANK_FILE, 'utf8'));
   } catch (e) {
-    console.error('⚠️ [Lengkapi Kalimat] Folder fallback tidak terbaca:', e.message);
-    return [];
+    return []; // bank belum ada = stok kosong, bukan error
   }
+  if (!Array.isArray(data)) return [];
   const all = [];
   const seen = new Set();
-  for (const file of files) {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(FALLBACK_DIR, file), 'utf8'));
-      if (!Array.isArray(data)) continue;
-      for (const raw of data) {
-        const entry = buildEntry(raw);
-        if (!entry || seen.has(entry.key)) continue;
-        seen.add(entry.key);
-        all.push(entry);
-      }
-    } catch (e) {
-      console.error('⚠️ [Lengkapi Kalimat] Gagal load', file, e.message);
-    }
+  for (const raw of data) {
+    const entry = buildEntry(raw);
+    if (!entry || seen.has(entry.key)) continue;
+    seen.add(entry.key);
+    all.push(entry);
   }
   return all;
 }

@@ -1,0 +1,825 @@
+[
+  {
+    "sentence": "____ adalah ibu kota Indonesia.",
+    "answers": [
+      "Jakarta"
+    ]
+  },
+  {
+    "sentence": "____ adalah planet terdekat dari Matahari.",
+    "answers": [
+      "Merkurius"
+    ]
+  },
+  {
+    "sentence": "____ adalah hewan darat tercepat di dunia.",
+    "answers": [
+      "citah"
+    ]
+  },
+  {
+    "sentence": "____ adalah mamalia laut terbesar di dunia.",
+    "answers": [
+      "paus"
+    ]
+  },
+  {
+    "sentence": "____ adalah burung yang tidak bisa terbang dan hidup di Antartika.",
+    "answers": [
+      "penguin"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk mengukur suhu.",
+    "answers": [
+      "termometer"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk melihat benda yang sangat kecil.",
+    "answers": [
+      "mikroskop"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk melihat bintang dan planet dari jauh.",
+    "answers": [
+      "teleskop"
+    ]
+  },
+  {
+    "sentence": "____ adalah organ tubuh yang memompa darah ke seluruh tubuh.",
+    "answers": [
+      "jantung"
+    ]
+  },
+  {
+    "sentence": "____ adalah indra yang digunakan untuk mencium bau.",
+    "answers": [
+      "hidung"
+    ]
+  },
+  {
+    "sentence": "____ adalah indra yang digunakan untuk mendengar suara.",
+    "answers": [
+      "telinga"
+    ]
+  },
+  {
+    "sentence": "____ adalah indra yang digunakan untuk melihat.",
+    "answers": [
+      "mata"
+    ]
+  },
+  {
+    "sentence": "____ adalah bagian tumbuhan yang menyerap air dari tanah.",
+    "answers": [
+      "akar"
+    ]
+  },
+  {
+    "sentence": "____ adalah bagian tumbuhan tempat terjadinya fotosintesis.",
+    "answers": [
+      "daun"
+    ]
+  },
+  {
+    "sentence": "____ adalah proses tumbuhan membuat makanan dengan bantuan cahaya matahari.",
+    "answers": [
+      "fotosintesis"
+    ]
+  },
+  {
+    "sentence": "____ adalah gas yang dibutuhkan manusia untuk bernapas.",
+    "answers": [
+      "oksigen"
+    ]
+  },
+  {
+    "sentence": "____ adalah benda langit yang menjadi pusat tata surya.",
+    "answers": [
+      "matahari"
+    ]
+  },
+  {
+    "sentence": "____ adalah satelit alami Bumi.",
+    "answers": [
+      "bulan"
+    ]
+  },
+  {
+    "sentence": "____ adalah planet terbesar dalam tata surya.",
+    "answers": [
+      "Jupiter"
+    ]
+  },
+  {
+    "sentence": "____ adalah planet yang dijuluki Planet Merah.",
+    "answers": [
+      "Mars"
+    ]
+  },
+  {
+    "sentence": "____ adalah benua terbesar di dunia.",
+    "answers": [
+      "Asia"
+    ]
+  },
+  {
+    "sentence": "____ adalah samudra terbesar di dunia.",
+    "answers": [
+      "Pasifik"
+    ]
+  },
+  {
+    "sentence": "____ adalah sungai yang mengalir melalui Mesir dan bermuara di Laut Tengah.",
+    "answers": [
+      "Nil"
+    ]
+  },
+  {
+    "sentence": "____ adalah gunung tertinggi di dunia.",
+    "answers": [
+      "Everest"
+    ]
+  },
+  {
+    "sentence": "____ adalah mata uang resmi Indonesia.",
+    "answers": [
+      "rupiah"
+    ]
+  },
+  {
+    "sentence": "____ adalah mata uang resmi Jepang.",
+    "answers": [
+      "yen"
+    ]
+  },
+  {
+    "sentence": "____ adalah hari setelah Minggu.",
+    "answers": [
+      "Senin"
+    ]
+  },
+  {
+    "sentence": "____ adalah bulan pertama dalam satu tahun.",
+    "answers": [
+      "Januari"
+    ]
+  },
+  {
+    "sentence": "____ adalah bulan terakhir dalam satu tahun.",
+    "answers": [
+      "Desember"
+    ]
+  },
+  {
+    "sentence": "____ adalah warna yang dihasilkan dari campuran biru dan kuning.",
+    "answers": [
+      "hijau"
+    ]
+  },
+  {
+    "sentence": "____ adalah warna bendera Indonesia selain putih.",
+    "answers": [
+      "merah"
+    ]
+  },
+  {
+    "sentence": "____ adalah bentuk yang memiliki tiga sisi.",
+    "answers": [
+      "segitiga"
+    ]
+  },
+  {
+    "sentence": "____ adalah bentuk yang memiliki empat sisi sama panjang dan empat sudut siku-siku.",
+    "answers": [
+      "persegi"
+    ]
+  },
+  {
+    "sentence": "____ adalah hasil dari dua ditambah tiga.",
+    "answers": [
+      "lima"
+    ]
+  },
+  {
+    "sentence": "____ adalah hasil dari sepuluh dikurangi empat.",
+    "answers": [
+      "enam"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat yang digunakan untuk menulis di papan tulis dengan tinta.",
+    "answers": [
+      "spidol"
+    ]
+  },
+  {
+    "sentence": "____ adalah kendaraan yang berjalan di atas rel.",
+    "answers": [
+      "kereta",
+      "lokomotif"
+    ]
+  },
+  {
+    "sentence": "____ adalah kendaraan roda dua yang dikayuh dengan kaki.",
+    "answers": [
+      "sepeda"
+    ]
+  },
+  {
+    "sentence": "____ adalah tempat pesawat lepas landas dan mendarat.",
+    "answers": [
+      "bandara"
+    ]
+  },
+  {
+    "sentence": "____ adalah tempat kapal berlabuh.",
+    "answers": [
+      "pelabuhan",
+      "dermaga"
+    ]
+  },
+  {
+    "sentence": "____ adalah bangunan tempat siswa belajar bersama guru.",
+    "answers": [
+      "sekolah"
+    ]
+  },
+  {
+    "sentence": "____ adalah orang yang mengobati pasien.",
+    "answers": [
+      "dokter"
+    ]
+  },
+  {
+    "sentence": "____ adalah orang yang mengajar siswa di kelas.",
+    "answers": [
+      "guru"
+    ]
+  },
+  {
+    "sentence": "____ adalah profesi yang menangkap penjahat dan menjaga keamanan.",
+    "answers": [
+      "polisi"
+    ]
+  },
+  {
+    "sentence": "____ adalah hewan berkantung dari Australia yang melompat dengan kaki belakangnya.",
+    "answers": [
+      "kanguru"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “sedikit-sedikit, lama-lama menjadi ____” mengajarkan ketekunan menabung dan belajar.",
+    "answers": [
+      "bukit"
+    ]
+  },
+  {
+    "sentence": "Pepatah “rajin pangkal pandai, hemat pangkal ____” mengajarkan giat belajar dan tidak boros.",
+    "answers": [
+      "kaya"
+    ]
+  },
+  {
+    "sentence": "Semboyan “bersatu kita teguh, bercerai kita ____” menekankan pentingnya persatuan.",
+    "answers": [
+      "runtuh"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “air beriak tanda tak ____” menggambarkan orang yang banyak bicara tetapi sedikit ilmunya.",
+    "answers": [
+      "dalam"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “tong kosong nyaring ____” menggambarkan orang yang banyak bicara tetapi tidak berisi.",
+    "answers": [
+      "bunyinya"
+    ]
+  },
+  {
+    "sentence": "Ungkapan “seperti katak dalam ____” berarti berpandangan sempit karena kurang pengalaman.",
+    "answers": [
+      "tempurung"
+    ]
+  },
+  {
+    "sentence": "Ungkapan “bagai pinang dibelah ____” berarti sangat mirip satu sama lain.",
+    "answers": [
+      "dua"
+    ]
+  },
+  {
+    "sentence": "Ungkapan “ada udang di balik ____” berarti ada maksud tersembunyi di balik suatu perbuatan.",
+    "answers": [
+      "batu"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “besar pasak daripada ____” berarti pengeluaran lebih besar daripada penghasilan.",
+    "answers": [
+      "tiang"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “sekali mendayung, dua tiga pulau ____” berarti satu pekerjaan menghasilkan beberapa manfaat sekaligus.",
+    "answers": [
+      "terlampaui"
+    ]
+  },
+  {
+    "sentence": "Peribahasa “berakit-rakit ke hulu, berenang-renang ke ____” mengajarkan bersusah-susah dahulu sebelum bersenang-senang.",
+    "answers": [
+      "tepian"
+    ]
+  },
+  {
+    "sentence": "Ungkapan “nasi sudah menjadi ____” berarti sesuatu sudah terlanjur terjadi dan tidak dapat diubah.",
+    "answers": [
+      "bubur"
+    ]
+  },
+  {
+    "sentence": "Ungkapan “sudah jatuh tertimpa ____” berarti mendapat musibah berturut-turut.",
+    "answers": [
+      "tangga"
+    ]
+  },
+  {
+    "sentence": "Pepatah “malu bertanya sesat di ____” mengajarkan agar berani bertanya supaya tidak keliru.",
+    "answers": [
+      "jalan"
+    ]
+  },
+  {
+    "sentence": "Air membeku menjadi ____ pada suhu nol derajat Celsius.",
+    "answers": [
+      "es"
+    ]
+  },
+  {
+    "sentence": "Air mendidih dan berubah menjadi ____ saat dipanaskan.",
+    "answers": [
+      "uap"
+    ]
+  },
+  {
+    "sentence": "Matahari terbit di sebelah ____ pada pagi hari.",
+    "answers": [
+      "timur"
+    ]
+  },
+  {
+    "sentence": "Matahari terbenam di sebelah ____ pada sore hari.",
+    "answers": [
+      "barat"
+    ]
+  },
+  {
+    "sentence": "Jarum kompas selalu menunjuk ke arah ____ sebagai patokan mata angin.",
+    "answers": [
+      "utara"
+    ]
+  },
+  {
+    "sentence": "Benua Asia dan benua ____ mengapit Indonesia dari utara dan selatan.",
+    "answers": [
+      "Australia"
+    ]
+  },
+  {
+    "sentence": "Burung menggunakan ____ untuk terbang.",
+    "answers": [
+      "sayap"
+    ]
+  },
+  {
+    "sentence": "Ikan bernapas menggunakan ____ di dalam air.",
+    "answers": [
+      "insang"
+    ]
+  },
+  {
+    "sentence": "Kucing mengejar ____ yang berlari masuk ke lubang.",
+    "answers": [
+      "tikus"
+    ]
+  },
+  {
+    "sentence": "Siswa menulis catatan di ____ dengan pensil.",
+    "answers": [
+      "buku",
+      "kertas"
+    ]
+  },
+  {
+    "sentence": "Guru menulis soal di ____ agar semua siswa dapat membacanya.",
+    "answers": [
+      "papan"
+    ]
+  },
+  {
+    "sentence": "Kita memakai ____ di kaki sebelum berangkat sekolah.",
+    "answers": [
+      "sepatu"
+    ]
+  },
+  {
+    "sentence": "Saat hujan deras, kita membuka ____ agar tidak basah.",
+    "answers": [
+      "payung"
+    ]
+  },
+  {
+    "sentence": "Di malam hari, kita menyalakan ____ agar ruangan terang.",
+    "answers": [
+      "lampu"
+    ]
+  },
+  {
+    "sentence": "Ibu menggoreng telur di atas ____ dengan sedikit minyak.",
+    "answers": [
+      "wajan",
+      "penggorengan"
+    ]
+  },
+  {
+    "sentence": "Ayah memotong kayu menggunakan ____ dengan gerakan maju mundur.",
+    "answers": [
+      "gergaji"
+    ]
+  },
+  {
+    "sentence": "Petani menanam ____ di sawah yang berair.",
+    "answers": [
+      "padi",
+      "bibit"
+    ]
+  },
+  {
+    "sentence": "Nelayan menebar ____ yang luas untuk menangkap ikan di laut.",
+    "answers": [
+      "jaring"
+    ]
+  },
+  {
+    "sentence": "Dokter memeriksa detak jantung pasien menggunakan ____ yang ditempelkan di dada.",
+    "answers": [
+      "stetoskop"
+    ]
+  },
+  {
+    "sentence": "Kita minum ____ ketika merasa haus.",
+    "answers": [
+      "air"
+    ]
+  },
+  {
+    "sentence": "Tanaman membutuhkan cahaya ____ untuk berfotosintesis.",
+    "answers": [
+      "matahari"
+    ]
+  },
+  {
+    "sentence": "Bulan mengelilingi ____ dalam waktu sekitar satu bulan.",
+    "answers": [
+      "bumi"
+    ]
+  },
+  {
+    "sentence": "Roda sepeda berbentuk ____ sehingga dapat berputar dengan lancar.",
+    "answers": [
+      "lingkaran",
+      "bulat"
+    ]
+  },
+  {
+    "sentence": "Api membutuhkan ____ agar terus menyala selain bahan bakar.",
+    "answers": [
+      "oksigen"
+    ]
+  },
+  {
+    "sentence": "Kita harus mencuci ____ dengan sabun sebelum makan.",
+    "answers": [
+      "tangan"
+    ]
+  },
+  {
+    "sentence": "Gigi harus dibersihkan menggunakan ____ dan pasta gigi.",
+    "answers": [
+      "sikat"
+    ]
+  },
+  {
+    "sentence": "Rambut yang basah dikeringkan dengan ____ setelah mandi.",
+    "answers": [
+      "handuk"
+    ]
+  },
+  {
+    "sentence": "Kita melihat bayangan wajah di ____ yang terpasang di dinding kamar mandi.",
+    "answers": [
+      "cermin"
+    ]
+  },
+  {
+    "sentence": "Kalender menunjukkan tanggal, hari, dan ____ dalam satu tahun.",
+    "answers": [
+      "bulan"
+    ]
+  },
+  {
+    "sentence": "Satu minggu terdiri dari tujuh ____ yang berurutan.",
+    "answers": [
+      "hari"
+    ]
+  },
+  {
+    "sentence": "Satu jam terdiri dari enam puluh ____ yang sama lamanya.",
+    "answers": [
+      "menit"
+    ]
+  },
+  {
+    "sentence": "Hewan yang paling umum diternakkan untuk menghasilkan susu adalah ____.",
+    "answers": [
+      "sapi"
+    ]
+  },
+  {
+    "sentence": "Hewan peliharaan yang mengeong adalah ____.",
+    "answers": [
+      "kucing"
+    ]
+  },
+  {
+    "sentence": "Hewan peliharaan yang menggonggong adalah ____.",
+    "answers": [
+      "anjing"
+    ]
+  },
+  {
+    "sentence": "Burung yang pandai menirukan suara manusia adalah ____.",
+    "answers": [
+      "beo",
+      "kakatua"
+    ]
+  },
+  {
+    "sentence": "Hewan berleher panjang pemakan daun pohon tinggi adalah ____.",
+    "answers": [
+      "jerapah"
+    ]
+  },
+  {
+    "sentence": "Hewan besar berbelalai panjang adalah ____.",
+    "answers": [
+      "gajah"
+    ]
+  },
+  {
+    "sentence": "Hewan bergaris hitam putih yang mirip kuda adalah ____.",
+    "answers": [
+      "zebra"
+    ]
+  },
+  {
+    "sentence": "Serangga penghasil madu adalah ____.",
+    "answers": [
+      "lebah"
+    ]
+  },
+  {
+    "sentence": "Hewan kecil bersayap indah yang berasal dari ulat adalah ____.",
+    "answers": [
+      "kupu-kupu"
+    ]
+  },
+  {
+    "sentence": "Ikan besar bergigi tajam pemangsa di laut adalah ____.",
+    "answers": [
+      "hiu"
+    ]
+  },
+  {
+    "sentence": "Burung yang berenang dan berbunyi kwek-kwek adalah ____.",
+    "answers": [
+      "bebek",
+      "itik"
+    ]
+  },
+  {
+    "sentence": "Hewan yang berhibernasi di musim dingin dan suka madu adalah ____.",
+    "answers": [
+      "beruang"
+    ]
+  },
+  {
+    "sentence": "Reptil besar bermulut panjang yang hidup di sungai dan rawa adalah ____.",
+    "answers": [
+      "buaya"
+    ]
+  },
+  {
+    "sentence": "Hewan tidak berkaki yang sebagian jenisnya berbisa dan melata di tanah adalah ____.",
+    "answers": [
+      "ular"
+    ]
+  },
+  {
+    "sentence": "Amfibi yang melompat dan berbunyi di sawah saat hujan adalah ____.",
+    "answers": [
+      "katak",
+      "kodok"
+    ]
+  },
+  {
+    "sentence": "Buah berduri tajam berbau menyengat yang dijuluki raja buah adalah ____.",
+    "answers": [
+      "durian"
+    ]
+  },
+  {
+    "sentence": "Buah merah berbiji kecil di permukaan dan berdaun hijau di atasnya adalah ____.",
+    "answers": [
+      "stroberi"
+    ]
+  },
+  {
+    "sentence": "Buah hijau lonjong berbiji besar yang sering dibuat jus adalah ____.",
+    "answers": [
+      "alpukat"
+    ]
+  },
+  {
+    "sentence": "Buah tropis kuning-oranye manis yang menjadi ikon Indramayu adalah ____.",
+    "answers": [
+      "mangga"
+    ]
+  },
+  {
+    "sentence": "Sayuran hijau berbentuk seperti pohon kecil adalah ____.",
+    "answers": [
+      "brokoli"
+    ]
+  },
+  {
+    "sentence": "Umbi berwarna oranye yang manis dan sering direbus adalah ____.",
+    "answers": [
+      "ubi"
+    ]
+  },
+  {
+    "sentence": "Bumbu dapur merah kecil yang membuat masakan pedas adalah ____.",
+    "answers": [
+      "cabai",
+      "lombok"
+    ]
+  },
+  {
+    "sentence": "Bumbu yang membuat mata berair saat diiris adalah ____.",
+    "answers": [
+      "bawang"
+    ]
+  },
+  {
+    "sentence": "Rempah kuning yang memberi warna pada nasi kuning adalah ____.",
+    "answers": [
+      "kunyit"
+    ]
+  },
+  {
+    "sentence": "Minuman hangat dari daun yang diseduh dan sering ditambah gula adalah ____.",
+    "answers": [
+      "teh"
+    ]
+  },
+  {
+    "sentence": "Minuman putih bergizi yang dihasilkan sapi adalah ____.",
+    "answers": [
+      "susu"
+    ]
+  },
+  {
+    "sentence": "Makanan dari kedelai bertekstur lembut berwarna putih yang digoreng menjadi lauk adalah ____.",
+    "answers": [
+      "tahu"
+    ]
+  },
+  {
+    "sentence": "Makanan fermentasi kedelai berbentuk balok adalah ____.",
+    "answers": [
+      "tempe"
+    ]
+  },
+  {
+    "sentence": "Alat musik petik berdawai enam adalah ____.",
+    "answers": [
+      "gitar"
+    ]
+  },
+  {
+    "sentence": "Alat musik tiup yang dimainkan dengan meniup dan menutup lubang jari adalah ____.",
+    "answers": [
+      "seruling",
+      "suling"
+    ]
+  },
+  {
+    "sentence": "Seperangkat alat musik tradisional Jawa dari perunggu adalah ____.",
+    "answers": [
+      "gamelan"
+    ]
+  },
+  {
+    "sentence": "Olahraga bela diri asli Indonesia adalah ____.",
+    "answers": [
+      "silat"
+    ]
+  },
+  {
+    "sentence": "Permainan papan hitam putih dengan raja, ratu, dan kuda adalah ____.",
+    "answers": [
+      "catur"
+    ]
+  },
+  {
+    "sentence": "Kendaraan umum besar yang mengangkut banyak penumpang di jalan raya adalah ____.",
+    "answers": [
+      "bus"
+    ]
+  },
+  {
+    "sentence": "Kendaraan roda tiga yang dikayuh pengemudinya untuk mengangkut penumpang adalah ____.",
+    "answers": [
+      "becak"
+    ]
+  },
+  {
+    "sentence": "Bangunan tinggi tempat orang tinggal bertingkat-tingkat di kota adalah ____.",
+    "answers": [
+      "apartemen",
+      "rusun"
+    ]
+  },
+  {
+    "sentence": "Tempat menyimpan dan meminjam buku adalah ____.",
+    "answers": [
+      "perpustakaan"
+    ]
+  },
+  {
+    "sentence": "Tempat membeli obat dengan resep dokter adalah ____.",
+    "answers": [
+      "apotek"
+    ]
+  },
+  {
+    "sentence": "Tempat menjual sayur, daging, dan kebutuhan harian secara tradisional adalah ____.",
+    "answers": [
+      "pasar"
+    ]
+  },
+  {
+    "sentence": "Orang yang memasak makanan di restoran adalah ____.",
+    "answers": [
+      "koki"
+    ]
+  },
+  {
+    "sentence": "Orang yang menerbangkan pesawat adalah ____.",
+    "answers": [
+      "pilot"
+    ]
+  },
+  {
+    "sentence": "Orang yang mengemudikan kereta api adalah ____.",
+    "answers": [
+      "masinis"
+    ]
+  },
+  {
+    "sentence": "Orang yang menjahit pakaian adalah ____.",
+    "answers": [
+      "penjahit"
+    ]
+  },
+  {
+    "sentence": "Orang yang melukis gambar dengan cat di kanvas adalah ____.",
+    "answers": [
+      "pelukis"
+    ]
+  },
+  {
+    "sentence": "Orang yang menulis berita untuk koran adalah ____.",
+    "answers": [
+      "wartawan",
+      "jurnalis"
+    ]
+  }
+]
