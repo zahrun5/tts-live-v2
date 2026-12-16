@@ -452,7 +452,16 @@ function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#111827] text-gray-50">
+    <div
+      className="min-h-screen overflow-x-hidden bg-[#111827] text-gray-50"
+      onDoubleClick={(e) => {
+        // Ketuk 2x di area kosong dashboard: layar penuh / keluar,
+        // tanpa buka tab overlay. Abaikan ketuk di tombol/input/link.
+        if (e.target.closest('button, input, select, textarea, a, label, iframe')) return;
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else document.documentElement.requestFullscreen?.().catch(() => {});
+      }}
+    >
       <nav className="border-b border-gray-700 bg-[#111827]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div>
