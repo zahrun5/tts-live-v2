@@ -2,38 +2,52 @@
  * Fallback Manager - TTS
  *
  * Bank lama game ini sudah dihapus dan AI worker/generator dicabut
- * permanen. Manager ini hanya membaca bank lokal (folder fallback/)
- * kalau nanti diisi kurasi manual; selama folder/file tidak ada,
- * semua fungsi aman: pick mengembalikan null, daftar kosong, total 0.
- * Simpan otomatis dari runtime dimatikan (bank hanya diisi manual).
+ * permanen. Manager ini sekarang adaptor bank pohon bersama
+ * (games/bank-pohon/): satu turunan kategori menjadi satu grup TTS,
+ * petunjuknya petunjuk khusus per kata hasil kurasi manual di
+ * kategori.json. Simpan otomatis dari runtime dimatikan (bank hanya
+ * diisi manual).
  */
 
-const fs = require('fs');
-const path = require('path');
+const { getAllTurunan } = require('../bank-pohon/loader');
 
-const FALLBACK_DIR = path.join(__dirname, 'fallback');
+// Papan TTS generator maksimal 50x50; kata jawaban dibatasi jauh di
+// bawah itu supaya papan tetap terbaca di layar HP. Kata terpanjang
+// di bank saat ini 12 huruf (PERPUSTAKAAN), jadi batas 15 tidak
+// membuang kata apa pun, hanya menjaga kalau bank bertambah nanti.
+const MIN_ANSWER_LENGTH = 3;
+const MAX_ANSWER_LENGTH = 15;
 
-function readBankFiles() {
-  let files = [];
-  try {
-    files = fs.readdirSync(FALLBACK_DIR).filter(f => f.endsWith('.json')).sort();
-  } catch (e) {
-    return []; // folder bank belum ada = stok kosong, bukan error
+// Jawaban untuk grid: huruf saja, tanda hubung/spasi dibuang
+// (LUMBA-LUMBA -> LUMBALUMBA), sama seperti Cari Kata/TTS Tema.
+function kataGrid(kata) {
+  return String(kata).toUpperCase().replace(/[^A-Z]/g, '');
+}
+
+function turunanToGroup(turunan) {
+  const seen = new Set();
+  const words = [];
+  for (const anggota of turunan.anggota) {
+    const answer = kataGrid(anggota.kata);
+    if (answer.length < MIN_ANSWER_LENGTH || answer.length > MAX_ANSWER_LENGTH) continue;
+    if (!anggota.clue) continue;
+    if (seen.has(answer)) continue;
+    seen.add(answer);
+    words.push({
+      answer,
+      // Generator TTS mewajibkan arah per kata; bergantian mendatar/
+      // menurun supaya kata bisa saling bersilangan.
+      direction: words.length % 2 === 0 ? 'across' : 'down',
+      clue: anggota.clue
+    });
   }
-  let all = [];
-  for (const file of files) {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(FALLBACK_DIR, file), 'utf8'));
-      if (Array.isArray(data)) all = all.concat(data);
-    } catch (e) {
-      console.error(`Gagal baca fallback file ${file}:`, e.message);
-    }
-  }
-  return all;
+  return { name: turunan.nama, words };
 }
 
 function getAllFallbackGroups() {
-  return readBankFiles();
+  return getAllTurunan()
+    .map(turunanToGroup)
+    .filter(group => group.words.length >= 2);
 }
 
 function saveFallbackGroup() {
@@ -46,8 +60,7 @@ function pickFallbackGroup(usedWords = []) {
   if (all.length === 0) return null;
 
   const scored = all.map(group => {
-    const words = Array.isArray(group.words) ? group.words : [];
-    const overlap = words.filter(w => usedWords.includes(w.answer)).length;
+    const overlap = group.words.filter(w => usedWords.includes(w.answer)).length;
     return { group, overlap };
   });
 

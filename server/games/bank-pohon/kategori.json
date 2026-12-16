@@ -6,18 +6,54 @@
    "turunan": [
     {
      "anggota": [
-      "SAPI",
-      "KAMBING",
-      "KUDA",
-      "GAJAH",
-      "JERAPAH",
-      "SINGA",
-      "HARIMAU",
-      "RUSA",
-      "ZEBRA",
-      "BADAK",
-      "KERBAU",
-      "MONYET"
+      {
+       "kata": "SAPI",
+       "clue": "Hewan ternak penghasil susu"
+      },
+      {
+       "kata": "KAMBING",
+       "clue": "Ternak berjenggot, suka mengembik"
+      },
+      {
+       "kata": "KUDA",
+       "clue": "Hewan tunggangan berlari kencang"
+      },
+      {
+       "kata": "GAJAH",
+       "clue": "Hewan darat terbesar, berbelalai"
+      },
+      {
+       "kata": "JERAPAH",
+       "clue": "Lehernya paling panjang di darat"
+      },
+      {
+       "kata": "SINGA",
+       "clue": "Raja hutan, jantannya bersurai"
+      },
+      {
+       "kata": "HARIMAU",
+       "clue": "Kucing besar loreng oranye hitam"
+      },
+      {
+       "kata": "RUSA",
+       "clue": "Bertanduk cabang, lari lincah"
+      },
+      {
+       "kata": "ZEBRA",
+       "clue": "Berbelang hitam putih seperti kuda"
+      },
+      {
+       "kata": "BADAK",
+       "clue": "Kulit tebal, bercula di hidung"
+      },
+      {
+       "kata": "KERBAU",
+       "clue": "Ternak sawah, suka berkubang lumpur"
+      },
+      {
+       "kata": "MONYET",
+       "clue": "Suka bergelantungan, makan pisang"
+      }
      ],
      "id": "hewan-darat",
      "nama": "Hewan Darat",
@@ -25,18 +61,54 @@
     },
     {
      "anggota": [
-      "IKAN",
-      "HIU",
-      "PAUS",
-      "LUMBA-LUMBA",
-      "GURITA",
-      "CUMI",
-      "UDANG",
-      "KEPITING",
-      "KERANG",
-      "UBUR-UBUR",
-      "PENYU",
-      "LELE"
+      {
+       "kata": "IKAN",
+       "clue": "Hidup di air, bernapas insang"
+      },
+      {
+       "kata": "HIU",
+       "clue": "Predator laut bergigi tajam berbaris"
+      },
+      {
+       "kata": "PAUS",
+       "clue": "Mamalia laut terbesar, menyemburkan air"
+      },
+      {
+       "kata": "LUMBA-LUMBA",
+       "clue": "Mamalia laut cerdas, suka melompat"
+      },
+      {
+       "kata": "GURITA",
+       "clue": "Berkaki delapan, menyemprotkan tinta"
+      },
+      {
+       "kata": "CUMI",
+       "clue": "Bertentakel, bertinta hitam, enak digoreng"
+      },
+      {
+       "kata": "UDANG",
+       "clue": "Berkumis panjang, tubuh melengkung"
+      },
+      {
+       "kata": "KEPITING",
+       "clue": "Bercapit besar, berjalan menyamping"
+      },
+      {
+       "kata": "KERANG",
+       "clue": "Bercangkang dua, hidup di pantai"
+      },
+      {
+       "kata": "UBUR-UBUR",
+       "clue": "Tubuh lunak transparan, menyengat"
+      },
+      {
+       "kata": "PENYU",
+       "clue": "Bercangkang, bertelur di pantai pasir"
+      },
+      {
+       "kata": "LELE",
+       "clue": "Berkumis, hidup di lumpur kolam"
+      }
      ],
      "id": "hewan-air",
      "nama": "Hewan Air",
@@ -44,18 +116,54 @@
     },
     {
      "anggota": [
-      "AYAM",
-      "BEBEK",
-      "ANGSA",
-      "MERPATI",
-      "ELANG",
-      "GAGAK",
-      "KENARI",
-      "NURI",
-      "CENDRAWASIH",
-      "FLAMINGO",
-      "PENGUIN",
-      "KASUARI"
+      {
+       "kata": "AYAM",
+       "clue": "Berkokok pagi, bertelur untuk lauk"
+      },
+      {
+       "kata": "BEBEK",
+       "clue": "Berparuh lebar, suka berenang"
+      },
+      {
+       "kata": "ANGSA",
+       "clue": "Leher panjang melengkung, bulu putih"
+      },
+      {
+       "kata": "MERPATI",
+       "clue": "Simbol perdamaian, pandai pulang kandang"
+      },
+      {
+       "kata": "ELANG",
+       "clue": "Pemangsa langit, cakar tajam melengkung"
+      },
+      {
+       "kata": "GAGAK",
+       "clue": "Bulu hitam legam, suara serak"
+      },
+      {
+       "kata": "KENARI",
+       "clue": "Burung mungil berkicau merdu, kuning"
+      },
+      {
+       "kata": "NURI",
+       "clue": "Berparuh bengkok, warna cerah mencolok"
+      },
+      {
+       "kata": "CENDRAWASIH",
+       "clue": "Burung surga Papua, bulu indah"
+      },
+      {
+       "kata": "FLAMINGO",
+       "clue": "Berdiri satu kaki, bulu merah muda"
+      },
+      {
+       "kata": "PENGUIN",
+       "clue": "Tak bisa terbang, hidup di kutub"
+      },
+      {
+       "kata": "KASUARI",
+       "clue": "Burung besar Papua, helm tulang kepala"
+      }
      ],
      "id": "burung",
      "nama": "Burung",
@@ -63,18 +171,54 @@
     },
     {
      "anggota": [
-      "SEMUT",
-      "LEBAH",
-      "KUPU-KUPU",
-      "CAPUNG",
-      "BELALANG",
-      "JANGKRIK",
-      "KUMBANG",
-      "NYAMUK",
-      "LALAT",
-      "KECOA",
-      "RAYAP",
-      "ULAT"
+      {
+       "kata": "SEMUT",
+       "clue": "Kecil pekerja keras, hidup berkoloni"
+      },
+      {
+       "kata": "LEBAH",
+       "clue": "Menghasilkan madu, sengatnya menyakitkan"
+      },
+      {
+       "kata": "KUPU-KUPU",
+       "clue": "Sayap warna warni, dari ulat"
+      },
+      {
+       "kata": "CAPUNG",
+       "clue": "Sayap bening, terbang di atas kolam"
+      },
+      {
+       "kata": "BELALANG",
+       "clue": "Kaki belakang panjang, suka melompat"
+      },
+      {
+       "kata": "JANGKRIK",
+       "clue": "Bersuara kerik malam hari"
+      },
+      {
+       "kata": "KUMBANG",
+       "clue": "Sayap keras mengkilap, tubuh bulat"
+      },
+      {
+       "kata": "NYAMUK",
+       "clue": "Menghisap darah, sebabkan gatal bentol"
+      },
+      {
+       "kata": "LALAT",
+       "clue": "Suka hinggap di makanan kotor"
+      },
+      {
+       "kata": "KECOA",
+       "clue": "Cokelat pipih, suka tempat lembap"
+      },
+      {
+       "kata": "RAYAP",
+       "clue": "Makan kayu, merusak perabot rumah"
+      },
+      {
+       "kata": "ULAT",
+       "clue": "Larva pemakan daun, berubah jadi kupu"
+      }
      ],
      "id": "serangga",
      "nama": "Serangga",
@@ -82,18 +226,54 @@
     },
     {
      "anggota": [
-      "KUCING",
-      "ANJING",
-      "KELINCI",
-      "HAMSTER",
-      "KURA-KURA",
-      "LANDAK",
-      "MUSANG",
-      "MARMUT",
-      "KENARI",
-      "AYAM",
-      "BEBEK",
-      "IKAN"
+      {
+       "kata": "KUCING",
+       "clue": "Suka mengeong, memburu tikus rumah"
+      },
+      {
+       "kata": "ANJING",
+       "clue": "Setia menjaga rumah, suka menggonggong"
+      },
+      {
+       "kata": "KELINCI",
+       "clue": "Telinga panjang, gigi depan menonjol"
+      },
+      {
+       "kata": "HAMSTER",
+       "clue": "Mungil berpipi kantong, lari roda"
+      },
+      {
+       "kata": "KURA-KURA",
+       "clue": "Bercangkang keras, jalannya lambat sekali"
+      },
+      {
+       "kata": "LANDAK",
+       "clue": "Tubuh berduri tajam untuk bertahan"
+      },
+      {
+       "kata": "MUSANG",
+       "clue": "Nokturnal, suka makan buah kopi"
+      },
+      {
+       "kata": "MARMUT",
+       "clue": "Mungil berbulu lembut, suka sayuran"
+      },
+      {
+       "kata": "KENARI",
+       "clue": "Burung mungil berkicau merdu, kuning"
+      },
+      {
+       "kata": "AYAM",
+       "clue": "Berkokok pagi, bertelur untuk lauk"
+      },
+      {
+       "kata": "BEBEK",
+       "clue": "Berparuh lebar, suka berenang"
+      },
+      {
+       "kata": "IKAN",
+       "clue": "Dipelihara di akuarium kaca"
+      }
      ],
      "id": "hewan-peliharaan",
      "nama": "Hewan Peliharaan",
@@ -101,18 +281,54 @@
     },
     {
      "anggota": [
-      "SINGA",
-      "HARIMAU",
-      "MACAN",
-      "SERIGALA",
-      "BUAYA",
-      "ULAR",
-      "ELANG",
-      "HIU",
-      "JAGUAR",
-      "CITAH",
-      "BERUANG",
-      "KOMODO"
+      {
+       "kata": "SINGA",
+       "clue": "Raja hutan, jantannya bersurai"
+      },
+      {
+       "kata": "HARIMAU",
+       "clue": "Kucing besar loreng oranye hitam"
+      },
+      {
+       "kata": "MACAN",
+       "clue": "Kucing besar loreng, pemangsa hutan"
+      },
+      {
+       "kata": "SERIGALA",
+       "clue": "Berburu berkelompok, melolong bulan purnama"
+      },
+      {
+       "kata": "BUAYA",
+       "clue": "Rahang kuat, mengintai di sungai"
+      },
+      {
+       "kata": "ULAR",
+       "clue": "Melata tanpa kaki, menelan mangsa utuh"
+      },
+      {
+       "kata": "ELANG",
+       "clue": "Pemangsa langit, cakar tajam melengkung"
+      },
+      {
+       "kata": "HIU",
+       "clue": "Predator laut bergigi tajam berbaris"
+      },
+      {
+       "kata": "JAGUAR",
+       "clue": "Kucing besar Amerika, bercorak roset"
+      },
+      {
+       "kata": "CITAH",
+       "clue": "Pelari darat tercepat, bertotol hitam"
+      },
+      {
+       "kata": "BERUANG",
+       "clue": "Besar berbulu tebal, suka madu"
+      },
+      {
+       "kata": "KOMODO",
+       "clue": "Kadal raksasa endemik Nusa Tenggara"
+      }
      ],
      "id": "hewan-pemakan-daging",
      "nama": "Hewan Pemakan Daging",
@@ -129,18 +345,54 @@
      "nama": "Kendaraan Darat",
      "pertanyaan": "Sebutkan kendaraan darat",
      "anggota": [
-      "MOBIL",
-      "MOTOR",
-      "SEPEDA",
-      "BUS",
-      "TRUK",
-      "KERETA",
-      "BECAK",
-      "BAJAJ",
-      "DELMAN",
-      "SKUTER",
-      "ANGKOT",
-      "TRAKTOR"
+      {
+       "kata": "MOBIL",
+       "clue": "Beroda empat, dikemudikan sopir"
+      },
+      {
+       "kata": "MOTOR",
+       "clue": "Beroda dua, wajib pakai helm"
+      },
+      {
+       "kata": "SEPEDA",
+       "clue": "Dikayuh pedal, tanpa mesin"
+      },
+      {
+       "kata": "BUS",
+       "clue": "Angkutan umum besar, banyak penumpang"
+      },
+      {
+       "kata": "TRUK",
+       "clue": "Mengangkut barang berat bak terbuka"
+      },
+      {
+       "kata": "KERETA",
+       "clue": "Berjalan di rel, rangkaian gerbong"
+      },
+      {
+       "kata": "BECAK",
+       "clue": "Beroda tiga, dikayuh pengemudi belakang"
+      },
+      {
+       "kata": "BAJAJ",
+       "clue": "Roda tiga bermesin, khas Jakarta"
+      },
+      {
+       "kata": "DELMAN",
+       "clue": "Ditarik kuda, beroda dua besar"
+      },
+      {
+       "kata": "SKUTER",
+       "clue": "Motor matik lantai rata pijakan"
+      },
+      {
+       "kata": "ANGKOT",
+       "clue": "Mobil penumpang rute trayek kota"
+      },
+      {
+       "kata": "TRAKTOR",
+       "clue": "Menarik bajak, membajak sawah luas"
+      }
      ]
     },
     {
@@ -148,18 +400,54 @@
      "nama": "Kendaraan Air",
      "pertanyaan": "Sebutkan kendaraan air",
      "anggota": [
-      "KAPAL",
-      "PERAHU",
-      "SAMPAN",
-      "RAKIT",
-      "FERI",
-      "KANO",
-      "TONGKANG",
-      "SEKOCI",
-      "JUKUNG",
-      "PINISI",
-      "KELOTOK",
-      "GETEK"
+      {
+       "kata": "KAPAL",
+       "clue": "Besar berlayar mengarungi samudra luas"
+      },
+      {
+       "kata": "PERAHU",
+       "clue": "Kecil, didayung di sungai tenang"
+      },
+      {
+       "kata": "SAMPAN",
+       "clue": "Kecil sempit didayung satu orang"
+      },
+      {
+       "kata": "RAKIT",
+       "clue": "Rangkaian bambu terapung di sungai"
+      },
+      {
+       "kata": "FERI",
+       "clue": "Menyeberangkan penumpang antar pulau pelabuhan"
+      },
+      {
+       "kata": "KANO",
+       "clue": "Sempit panjang, dayung dua sisi"
+      },
+      {
+       "kata": "TONGKANG",
+       "clue": "Bak besar pengangkut batu bara"
+      },
+      {
+       "kata": "SEKOCI",
+       "clue": "Perahu penyelamat di kapal besar"
+      },
+      {
+       "kata": "JUKUNG",
+       "clue": "Perahu nelayan Bali bercadik dua"
+      },
+      {
+       "kata": "PINISI",
+       "clue": "Kapal layar kayu khas Bugis"
+      },
+      {
+       "kata": "KELOTOK",
+       "clue": "Perahu mesin khas sungai Kalimantan"
+      },
+      {
+       "kata": "GETEK",
+       "clue": "Rakit bambu penyeberangan sungai desa"
+      }
      ]
     },
     {
@@ -167,16 +455,46 @@
      "nama": "Kendaraan Udara",
      "pertanyaan": "Sebutkan kendaraan udara",
      "anggota": [
-      "PESAWAT",
-      "HELIKOPTER",
-      "ROKET",
-      "BALON",
-      "DRONE",
-      "PARALAYANG",
-      "GANTOLLE",
-      "ZEPPELIN",
-      "JET",
-      "LAYANGAN"
+      {
+       "kata": "PESAWAT",
+       "clue": "Bersayap, terbang membawa penumpang jauh"
+      },
+      {
+       "kata": "HELIKOPTER",
+       "clue": "Baling baling di atas, bisa melayang"
+      },
+      {
+       "kata": "ROKET",
+       "clue": "Meluncur ke luar angkasa bumi"
+      },
+      {
+       "kata": "BALON",
+       "clue": "Udara panas mengangkat keranjang penumpang"
+      },
+      {
+       "kata": "DRONE",
+       "clue": "Kecil tanpa awak, dikendalikan remote"
+      },
+      {
+       "kata": "PARALAYANG",
+       "clue": "Sayap kain, meluncur dari bukit"
+      },
+      {
+       "kata": "GANTOLLE",
+       "clue": "Rangka sayap, pilot bergantung di bawah"
+      },
+      {
+       "kata": "ZEPPELIN",
+       "clue": "Kapal udara raksasa berbentuk cerutu"
+      },
+      {
+       "kata": "JET",
+       "clue": "Pesawat sangat cepat bermesin sembur"
+      },
+      {
+       "kata": "LAYANGAN",
+       "clue": "Kertas rangka bambu, diterbangkan benang"
+      }
      ]
     },
     {
@@ -184,18 +502,54 @@
      "nama": "Kendaraan Berat",
      "pertanyaan": "Sebutkan kendaraan berat",
      "anggota": [
-      "TRUK",
-      "TRAKTOR",
-      "EKSKAVATOR",
-      "BULDOZER",
-      "FORKLIFT",
-      "LOADER",
-      "GRADER",
-      "ROLLER",
-      "TANGKI",
-      "GERBONG",
-      "LOKOMOTIF",
-      "DEREK"
+      {
+       "kata": "TRUK",
+       "clue": "Bak besar pengangkut material proyek"
+      },
+      {
+       "kata": "TRAKTOR",
+       "clue": "Mesin penarik bajak di sawah"
+      },
+      {
+       "kata": "EKSKAVATOR",
+       "clue": "Lengan keruk besar menggali tanah proyek"
+      },
+      {
+       "kata": "BULDOZER",
+       "clue": "Pisau lebar mendorong tanah rata"
+      },
+      {
+       "kata": "FORKLIFT",
+       "clue": "Garpu depan mengangkat palet gudang"
+      },
+      {
+       "kata": "LOADER",
+       "clue": "Bucket depan memuat material ke truk"
+      },
+      {
+       "kata": "GRADER",
+       "clue": "Meratakan permukaan jalan tanah panjang"
+      },
+      {
+       "kata": "ROLLER",
+       "clue": "Silinder baja memadatkan aspal jalan"
+      },
+      {
+       "kata": "TANGKI",
+       "clue": "Tabung besar pengangkut cairan bahan bakar"
+      },
+      {
+       "kata": "GERBONG",
+       "clue": "Rangkaian kereta pengangkut penumpang barang"
+      },
+      {
+       "kata": "LOKOMOTIF",
+       "clue": "Kepala penarik rangkaian kereta rel"
+      },
+      {
+       "kata": "DEREK",
+       "clue": "Lengan pengangkat beban berat proyek"
+      }
      ]
     },
     {
@@ -203,16 +557,46 @@
      "nama": "Kendaraan Laju Cepat",
      "pertanyaan": "Sebutkan kendaraan laju cepat",
      "anggota": [
-      "PESAWAT",
-      "ROKET",
-      "JET",
-      "HELIKOPTER",
-      "MOTOR",
-      "MOBIL",
-      "KERETA",
-      "JETSKI",
-      "SPEEDBOAT",
-      "AMBULANS"
+      {
+       "kata": "PESAWAT",
+       "clue": "Bersayap, terbang membawa penumpang jauh"
+      },
+      {
+       "kata": "ROKET",
+       "clue": "Meluncur ke luar angkasa bumi"
+      },
+      {
+       "kata": "JET",
+       "clue": "Pesawat sangat cepat bermesin sembur"
+      },
+      {
+       "kata": "HELIKOPTER",
+       "clue": "Baling baling di atas, bisa melayang"
+      },
+      {
+       "kata": "MOTOR",
+       "clue": "Beroda dua, wajib pakai helm"
+      },
+      {
+       "kata": "MOBIL",
+       "clue": "Beroda empat, dikemudikan sopir"
+      },
+      {
+       "kata": "KERETA",
+       "clue": "Berjalan di rel, rangkaian gerbong"
+      },
+      {
+       "kata": "JETSKI",
+       "clue": "Meluncur cepat di permukaan air"
+      },
+      {
+       "kata": "SPEEDBOAT",
+       "clue": "Perahu mesin kencang di laut"
+      },
+      {
+       "kata": "AMBULANS",
+       "clue": "Sirene meraung membawa pasien gawat"
+      }
      ]
     },
     {
@@ -220,16 +604,46 @@
      "nama": "Kendaraan Tradisional",
      "pertanyaan": "Sebutkan kendaraan tradisional",
      "anggota": [
-      "BECAK",
-      "DELMAN",
-      "ANDONG",
-      "DOKAR",
-      "BENDI",
-      "GEROBAK",
-      "SAMPAN",
-      "RAKIT",
-      "JUKUNG",
-      "KANO"
+      {
+       "kata": "BECAK",
+       "clue": "Beroda tiga, dikayuh pengemudi belakang"
+      },
+      {
+       "kata": "DELMAN",
+       "clue": "Ditarik kuda, beroda dua besar"
+      },
+      {
+       "kata": "ANDONG",
+       "clue": "Kereta kuda khas Yogyakarta beroda empat"
+      },
+      {
+       "kata": "DOKAR",
+       "clue": "Kereta kuda roda dua penumpang"
+      },
+      {
+       "kata": "BENDI",
+       "clue": "Kereta kuda kecil khas Sumatra Barat"
+      },
+      {
+       "kata": "GEROBAK",
+       "clue": "Bak kayu didorong atau ditarik sapi"
+      },
+      {
+       "kata": "SAMPAN",
+       "clue": "Kecil sempit didayung satu orang"
+      },
+      {
+       "kata": "RAKIT",
+       "clue": "Rangkaian bambu terapung di sungai"
+      },
+      {
+       "kata": "JUKUNG",
+       "clue": "Perahu nelayan Bali bercadik dua"
+      },
+      {
+       "kata": "KANO",
+       "clue": "Sempit panjang, dayung dua sisi"
+      }
      ]
     }
    ]
@@ -243,18 +657,54 @@
      "nama": "Buah",
      "pertanyaan": "Sebutkan buah",
      "anggota": [
-      "APEL",
-      "JERUK",
-      "PISANG",
-      "MANGGA",
-      "ANGGUR",
-      "SEMANGKA",
-      "MELON",
-      "NANAS",
-      "PEPAYA",
-      "DURIAN",
-      "RAMBUTAN",
-      "SALAK"
+      {
+       "kata": "APEL",
+       "clue": "Kulit merah hijau, daging renyah manis"
+      },
+      {
+       "kata": "JERUK",
+       "clue": "Asam manis segar, kaya vitamin C"
+      },
+      {
+       "kata": "PISANG",
+       "clue": "Kulit kuning, daging lembut melengkung"
+      },
+      {
+       "kata": "MANGGA",
+       "clue": "Manis harum, biji besar pipih"
+      },
+      {
+       "kata": "ANGGUR",
+       "clue": "Bergerombol kecil, dibuat kismis juga"
+      },
+      {
+       "kata": "SEMANGKA",
+       "clue": "Besar hijau, daging merah berair"
+      },
+      {
+       "kata": "MELON",
+       "clue": "Kulit berjaring, daging hijau manis"
+      },
+      {
+       "kata": "NANAS",
+       "clue": "Kulit berduri mata, mahkota daun"
+      },
+      {
+       "kata": "PEPAYA",
+       "clue": "Daging oranye, biji hitam banyak"
+      },
+      {
+       "kata": "DURIAN",
+       "clue": "Raja buah, bau menyengat kulit tajam"
+      },
+      {
+       "kata": "RAMBUTAN",
+       "clue": "Kulit berserabut merah, daging bening manis"
+      },
+      {
+       "kata": "SALAK",
+       "clue": "Kulit bersisik cokelat, daging renyah"
+      }
      ]
     },
     {
@@ -262,18 +712,54 @@
      "nama": "Sayuran",
      "pertanyaan": "Sebutkan sayuran",
      "anggota": [
-      "BAYAM",
-      "KANGKUNG",
-      "WORTEL",
-      "KENTANG",
-      "BAWANG",
-      "CABAI",
-      "TOMAT",
-      "TERONG",
-      "BUNCIS",
-      "BROKOLI",
-      "KOL",
-      "LABU"
+      {
+       "kata": "BAYAM",
+       "clue": "Daun hijau, kaya zat besi"
+      },
+      {
+       "kata": "KANGKUNG",
+       "clue": "Tumbuh di air, ditumis bawang putih"
+      },
+      {
+       "kata": "WORTEL",
+       "clue": "Oranye memanjang, baik untuk mata"
+      },
+      {
+       "kata": "KENTANG",
+       "clue": "Umbi cokelat, dibuat perkedel goreng"
+      },
+      {
+       "kata": "BAWANG",
+       "clue": "Umbi berlapis, bikin mata perih"
+      },
+      {
+       "kata": "CABAI",
+       "clue": "Kecil pedas, bikin mulut terbakar"
+      },
+      {
+       "kata": "TOMAT",
+       "clue": "Merah bulat, kaya likopen segar"
+      },
+      {
+       "kata": "TERONG",
+       "clue": "Ungu memanjang, enak dibalado pedas"
+      },
+      {
+       "kata": "BUNCIS",
+       "clue": "Polong hijau panjang, ditumis wortel"
+      },
+      {
+       "kata": "BROKOLI",
+       "clue": "Kuncup hijau seperti pohon mini"
+      },
+      {
+       "kata": "KOL",
+       "clue": "Daun berlapis rapat membulat padat"
+      },
+      {
+       "kata": "LABU",
+       "clue": "Besar berkulit keras, daging oranye"
+      }
      ]
     },
     {
@@ -281,18 +767,54 @@
      "nama": "Jajanan Pasar",
      "pertanyaan": "Sebutkan jajanan pasar",
      "anggota": [
-      "LEMPER",
-      "KLEPON",
-      "ONDE-ONDE",
-      "SERABI",
-      "DODOL",
-      "WAJIK",
-      "LAPIS",
-      "NAGASARI",
-      "PUTU",
-      "CENIL",
-      "GETUK",
-      "APEM"
+      {
+       "kata": "LEMPER",
+       "clue": "Ketan isi ayam, dibungkus daun"
+      },
+      {
+       "kata": "KLEPON",
+       "clue": "Bola ketan hijau isi gula cair"
+      },
+      {
+       "kata": "ONDE-ONDE",
+       "clue": "Bola wijen isi kacang hijau"
+      },
+      {
+       "kata": "SERABI",
+       "clue": "Kue beras bersantan, dimasak tungku tanah"
+      },
+      {
+       "kata": "DODOL",
+       "clue": "Kenyal manis cokelat, khas Garut"
+      },
+      {
+       "kata": "WAJIK",
+       "clue": "Ketan gula merah berbentuk belah ketupat"
+      },
+      {
+       "kata": "LAPIS",
+       "clue": "Berwarna warni, dikukus bertingkat tingkat"
+      },
+      {
+       "kata": "NAGASARI",
+       "clue": "Tepung beras isi pisang, bungkus daun"
+      },
+      {
+       "kata": "PUTU",
+       "clue": "Dikukus bambu, isi gula merah"
+      },
+      {
+       "kata": "CENIL",
+       "clue": "Kenyal warna warni, tabur kelapa parut"
+      },
+      {
+       "kata": "GETUK",
+       "clue": "Singkong tumbuk manis, tabur kelapa"
+      },
+      {
+       "kata": "APEM",
+       "clue": "Kue beras empuk, berserat pori"
+      }
      ]
     },
     {
@@ -300,18 +822,54 @@
      "nama": "Makanan Khas Indonesia",
      "pertanyaan": "Sebutkan makanan khas indonesia",
      "anggota": [
-      "RENDANG",
-      "SATE",
-      "BAKSO",
-      "SOTO",
-      "RAWON",
-      "GUDEG",
-      "PEMPEK",
-      "PAPEDA",
-      "COTO",
-      "KONRO",
-      "OPOR",
-      "LONTONG"
+      {
+       "kata": "RENDANG",
+       "clue": "Daging sapi bumbu Minang dimasak lama"
+      },
+      {
+       "kata": "SATE",
+       "clue": "Daging tusuk dibakar, saus kacang"
+      },
+      {
+       "kata": "BAKSO",
+       "clue": "Bola daging kuah, mi dan pangsit"
+      },
+      {
+       "kata": "SOTO",
+       "clue": "Kuah rempah kuning, suwiran ayam"
+      },
+      {
+       "kata": "RAWON",
+       "clue": "Kuah hitam kluwek khas Jawa Timur"
+      },
+      {
+       "kata": "GUDEG",
+       "clue": "Nangka muda manis khas Yogyakarta"
+      },
+      {
+       "kata": "PEMPEK",
+       "clue": "Ikan sagu Palembang, cuko asam pedas"
+      },
+      {
+       "kata": "PAPEDA",
+       "clue": "Sagu kental lengket khas Papua"
+      },
+      {
+       "kata": "COTO",
+       "clue": "Sup daging Makassar bumbu kacang tanah"
+      },
+      {
+       "kata": "KONRO",
+       "clue": "Sup iga Makassar bumbu rempah gelap"
+      },
+      {
+       "kata": "OPOR",
+       "clue": "Ayam santan kuning khas Lebaran"
+      },
+      {
+       "kata": "LONTONG",
+       "clue": "Beras padat bungkus daun pisang"
+      }
      ]
     },
     {
@@ -319,18 +877,54 @@
      "nama": "Minuman",
      "pertanyaan": "Sebutkan minuman",
      "anggota": [
-      "TEH",
-      "KOPI",
-      "SUSU",
-      "SIRUP",
-      "BANDREK",
-      "BAJIGUR",
-      "JAMU",
-      "SODA",
-      "YOGURT",
-      "COKLAT",
-      "MARKISA",
-      "KELAPA"
+      {
+       "kata": "TEH",
+       "clue": "Seduhan daun, diminum manis hangat"
+      },
+      {
+       "kata": "KOPI",
+       "clue": "Seduhan biji sangrai, pahit berkafein"
+      },
+      {
+       "kata": "SUSU",
+       "clue": "Putih dari sapi, kaya kalsium"
+      },
+      {
+       "kata": "SIRUP",
+       "clue": "Cairan manis kental dicampur air es"
+      },
+      {
+       "kata": "BANDREK",
+       "clue": "Jahe gula merah susu hangat Sunda"
+      },
+      {
+       "kata": "BAJIGUR",
+       "clue": "Santan gula aren jahe hangat Sunda"
+      },
+      {
+       "kata": "JAMU",
+       "clue": "Ramuan herbal tradisional menyehatkan badan"
+      },
+      {
+       "kata": "SODA",
+       "clue": "Berbuih gas, menyegarkan diminum dingin"
+      },
+      {
+       "kata": "YOGURT",
+       "clue": "Susu fermentasi asam, bakteri baik"
+      },
+      {
+       "kata": "COKLAT",
+       "clue": "Minuman kakao manis hangat creamy"
+      },
+      {
+       "kata": "MARKISA",
+       "clue": "Asam segar biji hitam khas Medan"
+      },
+      {
+       "kata": "KELAPA",
+       "clue": "Air buah tropis, daging putih lembut"
+      }
      ]
     },
     {
@@ -338,18 +932,54 @@
      "nama": "Bumbu Dapur",
      "pertanyaan": "Sebutkan bumbu dapur",
      "anggota": [
-      "GARAM",
-      "GULA",
-      "MERICA",
-      "KETUMBAR",
-      "KUNYIT",
-      "JAHE",
-      "LENGKUAS",
-      "SERAI",
-      "KEMIRI",
-      "PALA",
-      "CENGKEH",
-      "JINTAN"
+      {
+       "kata": "GARAM",
+       "clue": "Asin putih, penyedap utama masakan"
+      },
+      {
+       "kata": "GULA",
+       "clue": "Manis kristal dari tebu aren"
+      },
+      {
+       "kata": "MERICA",
+       "clue": "Biji kecil pedas hangat, lada"
+      },
+      {
+       "kata": "KETUMBAR",
+       "clue": "Biji kecil harum untuk marinasi"
+      },
+      {
+       "kata": "KUNYIT",
+       "clue": "Rimpang oranye, pewarna alami masakan"
+      },
+      {
+       "kata": "JAHE",
+       "clue": "Rimpang pedas hangat penghangat badan"
+      },
+      {
+       "kata": "LENGKUAS",
+       "clue": "Rimpang keras harum untuk rendang"
+      },
+      {
+       "kata": "SERAI",
+       "clue": "Batang harum digeprek untuk soto"
+      },
+      {
+       "kata": "KEMIRI",
+       "clue": "Biji berminyak pengental bumbu masakan"
+      },
+      {
+       "kata": "PALA",
+       "clue": "Biji harum khas Banda, rempah mahal"
+      },
+      {
+       "kata": "CENGKEH",
+       "clue": "Kuncup kering harum untuk rokok kretek"
+      },
+      {
+       "kata": "JINTAN",
+       "clue": "Biji kecil harum untuk kari gulai"
+      }
      ]
     }
    ]
@@ -363,18 +993,54 @@
      "nama": "Alat Dapur",
      "pertanyaan": "Sebutkan alat dapur",
      "anggota": [
-      "PISAU",
-      "GARPU",
-      "SENDOK",
-      "PIRING",
-      "GELAS",
-      "PANCI",
-      "WAJAN",
-      "KOMPOR",
-      "BLENDER",
-      "TALENAN",
-      "SPATULA",
-      "KULKAS"
+      {
+       "kata": "PISAU",
+       "clue": "Alat tajam memotong bahan makanan"
+      },
+      {
+       "kata": "GARPU",
+       "clue": "Alat makan bergigi menusuk makanan"
+      },
+      {
+       "kata": "SENDOK",
+       "clue": "Alat makan mencedok nasi sup"
+      },
+      {
+       "kata": "PIRING",
+       "clue": "Wadah datar tempat menyajikan makanan"
+      },
+      {
+       "kata": "GELAS",
+       "clue": "Wadah minum dari kaca"
+      },
+      {
+       "kata": "PANCI",
+       "clue": "Wadah memasak air dan sup"
+      },
+      {
+       "kata": "WAJAN",
+       "clue": "Alat menggoreng cekung dan lebar"
+      },
+      {
+       "kata": "KOMPOR",
+       "clue": "Alat memasak memakai api gas"
+      },
+      {
+       "kata": "BLENDER",
+       "clue": "Alat menghaluskan buah jadi jus"
+      },
+      {
+       "kata": "TALENAN",
+       "clue": "Papan alas memotong bahan masakan"
+      },
+      {
+       "kata": "SPATULA",
+       "clue": "Alat membalik gorengan di wajan"
+      },
+      {
+       "kata": "KULKAS",
+       "clue": "Lemari pendingin penyimpan makanan segar"
+      }
      ]
     },
     {
@@ -382,18 +1048,54 @@
      "nama": "Benda di Kamar Mandi",
      "pertanyaan": "Sebutkan benda di kamar mandi",
      "anggota": [
-      "SABUN",
-      "SAMPO",
-      "SIKAT",
-      "ODOL",
-      "HANDUK",
-      "GAYUNG",
-      "EMBER",
-      "CERMIN",
-      "SISIR",
-      "WASTAFEL",
-      "KLOSET",
-      "SHOWER"
+      {
+       "kata": "SABUN",
+       "clue": "Pembersih badan berbusa dan wangi"
+      },
+      {
+       "kata": "SAMPO",
+       "clue": "Pembersih rambut berbusa dan wangi"
+      },
+      {
+       "kata": "SIKAT",
+       "clue": "Alat berbulu untuk membersihkan gigi"
+      },
+      {
+       "kata": "ODOL",
+       "clue": "Pasta untuk membersihkan gigi"
+      },
+      {
+       "kata": "HANDUK",
+       "clue": "Kain pengering badan sesudah mandi"
+      },
+      {
+       "kata": "GAYUNG",
+       "clue": "Wadah bertangkai untuk mengambil air"
+      },
+      {
+       "kata": "EMBER",
+       "clue": "Wadah besar untuk menampung air"
+      },
+      {
+       "kata": "CERMIN",
+       "clue": "Benda memantulkan bayangan wajah kita"
+      },
+      {
+       "kata": "SISIR",
+       "clue": "Alat bergigi rapat merapikan rambut"
+      },
+      {
+       "kata": "WASTAFEL",
+       "clue": "Tempat cuci tangan dan wajah"
+      },
+      {
+       "kata": "KLOSET",
+       "clue": "Tempat buang air di toilet"
+      },
+      {
+       "kata": "SHOWER",
+       "clue": "Pancuran air untuk mandi berdiri"
+      }
      ]
     },
     {
@@ -401,18 +1103,54 @@
      "nama": "Benda di Kamar Tidur",
      "pertanyaan": "Sebutkan benda di kamar tidur",
      "anggota": [
-      "KASUR",
-      "BANTAL",
-      "GULING",
-      "SELIMUT",
-      "LEMARI",
-      "MEJA",
-      "LAMPU",
-      "KIPAS",
-      "GORDEN",
-      "JAM",
-      "BONEKA",
-      "KARPET"
+      {
+       "kata": "KASUR",
+       "clue": "Alas empuk untuk tidur nyenyak"
+      },
+      {
+       "kata": "BANTAL",
+       "clue": "Alas kepala saat tidur malam"
+      },
+      {
+       "kata": "GULING",
+       "clue": "Bantal panjang dipeluk saat tidur"
+      },
+      {
+       "kata": "SELIMUT",
+       "clue": "Kain penghangat badan saat tidur"
+      },
+      {
+       "kata": "LEMARI",
+       "clue": "Tempat menyimpan pakaian berpintu tertutup"
+      },
+      {
+       "kata": "MEJA",
+       "clue": "Perabot datar berkaki tempat barang"
+      },
+      {
+       "kata": "LAMPU",
+       "clue": "Alat penerang ruangan malam hari"
+      },
+      {
+       "kata": "KIPAS",
+       "clue": "Alat peniup udara penyejuk ruangan"
+      },
+      {
+       "kata": "GORDEN",
+       "clue": "Kain penutup jendela ruangan tidur"
+      },
+      {
+       "kata": "JAM",
+       "clue": "Alat penunjuk waktu di dinding"
+      },
+      {
+       "kata": "BONEKA",
+       "clue": "Mainan empuk berbentuk hewan lucu"
+      },
+      {
+       "kata": "KARPET",
+       "clue": "Alas lantai dari kain tebal"
+      }
      ]
     },
     {
@@ -420,18 +1158,54 @@
      "nama": "Perabot Rumah",
      "pertanyaan": "Sebutkan perabot rumah",
      "anggota": [
-      "MEJA",
-      "KURSI",
-      "LEMARI",
-      "SOFA",
-      "RAK",
-      "CERMIN",
-      "LAMPU",
-      "KARPET",
-      "GORDEN",
-      "DIPAN",
-      "BUFET",
-      "NAKAS"
+      {
+       "kata": "MEJA",
+       "clue": "Perabot datar berkaki untuk makan"
+      },
+      {
+       "kata": "KURSI",
+       "clue": "Tempat duduk berkaki dan bersandaran"
+      },
+      {
+       "kata": "LEMARI",
+       "clue": "Perabot penyimpan pakaian dan barang"
+      },
+      {
+       "kata": "SOFA",
+       "clue": "Kursi panjang empuk ruang tamu"
+      },
+      {
+       "kata": "RAK",
+       "clue": "Tempat bertingkat menyimpan buku barang"
+      },
+      {
+       "kata": "CERMIN",
+       "clue": "Benda kaca pemantul bayangan kita"
+      },
+      {
+       "kata": "LAMPU",
+       "clue": "Alat penerang sudut ruangan rumah"
+      },
+      {
+       "kata": "KARPET",
+       "clue": "Alas lantai bermotif dan tebal"
+      },
+      {
+       "kata": "GORDEN",
+       "clue": "Kain penutup jendela dari cahaya"
+      },
+      {
+       "kata": "DIPAN",
+       "clue": "Rangka tempat tidur dari kayu"
+      },
+      {
+       "kata": "BUFET",
+       "clue": "Lemari pajang di ruang makan"
+      },
+      {
+       "kata": "NAKAS",
+       "clue": "Meja kecil samping tempat tidur"
+      }
      ]
     },
     {
@@ -439,18 +1213,54 @@
      "nama": "Alat Kebersihan",
      "pertanyaan": "Sebutkan alat kebersihan",
      "anggota": [
-      "SAPU",
-      "PEL",
-      "KEMOCENG",
-      "SIKAT",
-      "SABUN",
-      "EMBER",
-      "GAYUNG",
-      "LAP",
-      "PENYEDOT",
-      "SEROK",
-      "KANEBO",
-      "SPONS"
+      {
+       "kata": "SAPU",
+       "clue": "Alat membersihkan lantai dari debu"
+      },
+      {
+       "kata": "PEL",
+       "clue": "Alat bergagang kain pembersih lantai basah"
+      },
+      {
+       "kata": "KEMOCENG",
+       "clue": "Alat berbulu membersihkan debu perabot"
+      },
+      {
+       "kata": "SIKAT",
+       "clue": "Alat berbulu menggosok lantai kotor"
+      },
+      {
+       "kata": "SABUN",
+       "clue": "Pembersih berbusa untuk mencuci bersih"
+      },
+      {
+       "kata": "EMBER",
+       "clue": "Wadah menampung air untuk cucian"
+      },
+      {
+       "kata": "GAYUNG",
+       "clue": "Wadah bertangkai untuk menyiram air"
+      },
+      {
+       "kata": "LAP",
+       "clue": "Kain kecil membersihkan permukaan meja"
+      },
+      {
+       "kata": "PENYEDOT",
+       "clue": "Alat listrik pengisap debu lantai"
+      },
+      {
+       "kata": "SEROK",
+       "clue": "Alat penampung sampah hasil sapuan"
+      },
+      {
+       "kata": "KANEBO",
+       "clue": "Kain sintetis penyerap air kendaraan"
+      },
+      {
+       "kata": "SPONS",
+       "clue": "Benda berpori menyerap air sabun"
+      }
      ]
     },
     {
@@ -458,18 +1268,54 @@
      "nama": "Bahan Bangunan",
      "pertanyaan": "Sebutkan bahan bangunan",
      "anggota": [
-      "SEMEN",
-      "PASIR",
-      "BATU",
-      "KAYU",
-      "BESI",
-      "BAJA",
-      "KACA",
-      "GENTENG",
-      "KERAMIK",
-      "CAT",
-      "PAKU",
-      "TRIPLEK"
+      {
+       "kata": "SEMEN",
+       "clue": "Bubuk pengikat pasir jadi beton"
+      },
+      {
+       "kata": "PASIR",
+       "clue": "Butiran halus campuran bahan beton"
+      },
+      {
+       "kata": "BATU",
+       "clue": "Material keras pembentuk fondasi bangunan"
+      },
+      {
+       "kata": "KAYU",
+       "clue": "Material bangunan dari batang pohon"
+      },
+      {
+       "kata": "BESI",
+       "clue": "Logam kuat tulangan beton bangunan"
+      },
+      {
+       "kata": "BAJA",
+       "clue": "Logam campuran sangat kuat kokoh"
+      },
+      {
+       "kata": "KACA",
+       "clue": "Material transparan untuk jendela rumah"
+      },
+      {
+       "kata": "GENTENG",
+       "clue": "Penutup atap dari tanah liat"
+      },
+      {
+       "kata": "KERAMIK",
+       "clue": "Ubin lantai dinding yang mengkilap"
+      },
+      {
+       "kata": "CAT",
+       "clue": "Cairan pewarna dinding bangunan rumah"
+      },
+      {
+       "kata": "PAKU",
+       "clue": "Logam runcing penyambung papan kayu"
+      },
+      {
+       "kata": "TRIPLEK",
+       "clue": "Papan kayu lapis yang tipis"
+      }
      ]
     }
    ]
@@ -483,18 +1329,54 @@
      "nama": "Bunga",
      "pertanyaan": "Sebutkan bunga",
      "anggota": [
-      "MAWAR",
-      "MELATI",
-      "ANGGREK",
-      "TULIP",
-      "MATAHARI",
-      "KAMBOJA",
-      "DAHLIA",
-      "KRISAN",
-      "LAVENDER",
-      "TERATAI",
-      "SAKURA",
-      "KENANGA"
+      {
+       "kata": "MAWAR",
+       "clue": "Bunga berduri lambang cinta romantis"
+      },
+      {
+       "kata": "MELATI",
+       "clue": "Bunga putih harum, puspa bangsa"
+      },
+      {
+       "kata": "ANGGREK",
+       "clue": "Bunga puspa pesona, menempel pohon"
+      },
+      {
+       "kata": "TULIP",
+       "clue": "Bunga khas Belanda bentuk cawan"
+      },
+      {
+       "kata": "MATAHARI",
+       "clue": "Bunga kuning besar penghasil kuaci"
+      },
+      {
+       "kata": "KAMBOJA",
+       "clue": "Bunga harum sering di makam"
+      },
+      {
+       "kata": "DAHLIA",
+       "clue": "Bunga berlapis warna warni cerah"
+      },
+      {
+       "kata": "KRISAN",
+       "clue": "Bunga seruni warna warni cerah"
+      },
+      {
+       "kata": "LAVENDER",
+       "clue": "Bunga ungu harum pengusir nyamuk"
+      },
+      {
+       "kata": "TERATAI",
+       "clue": "Bunga indah mengapung di kolam"
+      },
+      {
+       "kata": "SAKURA",
+       "clue": "Bunga pink khas negara Jepang"
+      },
+      {
+       "kata": "KENANGA",
+       "clue": "Bunga kuning harum untuk sesaji"
+      }
      ]
     },
     {
@@ -502,18 +1384,54 @@
      "nama": "Pohon",
      "pertanyaan": "Sebutkan pohon",
      "anggota": [
-      "JATI",
-      "MAHONI",
-      "BERINGIN",
-      "KELAPA",
-      "PINUS",
-      "CEMARA",
-      "AKASIA",
-      "TREMBESI",
-      "SENGON",
-      "RANDU",
-      "WARU",
-      "MANGGA"
+      {
+       "kata": "JATI",
+       "clue": "Pohon kayu kuat mebel mahal"
+      },
+      {
+       "kata": "MAHONI",
+       "clue": "Pohon kayu cokelat kemerahan kuat"
+      },
+      {
+       "kata": "BERINGIN",
+       "clue": "Pohon rindang akar menjuntai tanah"
+      },
+      {
+       "kata": "KELAPA",
+       "clue": "Pohon pantai buahnya bersantan gurih"
+      },
+      {
+       "kata": "PINUS",
+       "clue": "Pohon daun jarum penghasil getah"
+      },
+      {
+       "kata": "CEMARA",
+       "clue": "Pohon runcing penghias perayaan Natal"
+      },
+      {
+       "kata": "AKASIA",
+       "clue": "Pohon cepat tumbuh bahan kertas"
+      },
+      {
+       "kata": "TREMBESI",
+       "clue": "Pohon peneduh jalan tajuk lebar"
+      },
+      {
+       "kata": "SENGON",
+       "clue": "Pohon cepat tumbuh kayu ringan"
+      },
+      {
+       "kata": "RANDU",
+       "clue": "Pohon penghasil kapuk putih lembut"
+      },
+      {
+       "kata": "WARU",
+       "clue": "Pohon peneduh berdaun lebar hijau"
+      },
+      {
+       "kata": "MANGGA",
+       "clue": "Pohon buah manis berkulit kuning"
+      }
      ]
     },
     {
@@ -521,18 +1439,54 @@
      "nama": "Cuaca dan Alam",
      "pertanyaan": "Sebutkan cuaca dan alam",
      "anggota": [
-      "HUJAN",
-      "PANAS",
-      "MENDUNG",
-      "BERANGIN",
-      "PETIR",
-      "GUNTUR",
-      "PELANGI",
-      "KABUT",
-      "EMBUN",
-      "SALJU",
-      "BADAI",
-      "GERIMIS"
+      {
+       "kata": "HUJAN",
+       "clue": "Air turun deras dari awan"
+      },
+      {
+       "kata": "PANAS",
+       "clue": "Suhu tinggi terik sinar matahari"
+      },
+      {
+       "kata": "MENDUNG",
+       "clue": "Langit gelap tertutup awan tebal"
+      },
+      {
+       "kata": "BERANGIN",
+       "clue": "Udara bergerak kencang terasa sejuk"
+      },
+      {
+       "kata": "PETIR",
+       "clue": "Kilatan listrik saat hujan deras"
+      },
+      {
+       "kata": "GUNTUR",
+       "clue": "Suara menggelegar sesudah kilatan cahaya"
+      },
+      {
+       "kata": "PELANGI",
+       "clue": "Lengkung warna indah sesudah hujan"
+      },
+      {
+       "kata": "KABUT",
+       "clue": "Uap air tebal membatasi pandangan"
+      },
+      {
+       "kata": "EMBUN",
+       "clue": "Titik air pagi di daun"
+      },
+      {
+       "kata": "SALJU",
+       "clue": "Kristal es putih turun langit"
+      },
+      {
+       "kata": "BADAI",
+       "clue": "Angin kencang disertai hujan deras"
+      },
+      {
+       "kata": "GERIMIS",
+       "clue": "Hujan rintik rintik sangat halus"
+      }
      ]
     },
     {
@@ -540,18 +1494,54 @@
      "nama": "Tempat Wisata Alam",
      "pertanyaan": "Sebutkan tempat wisata alam",
      "anggota": [
-      "PANTAI",
-      "GUNUNG",
-      "DANAU",
-      "HUTAN",
-      "GUA",
-      "LEMBAH",
-      "NGARAI",
-      "TELUK",
-      "TANJUNG",
-      "PULAU",
-      "SUNGAI",
-      "KAWAH"
+      {
+       "kata": "PANTAI",
+       "clue": "Tepi laut tempat ombak pecah"
+      },
+      {
+       "kata": "GUNUNG",
+       "clue": "Daratan tinggi menjulang ke langit"
+      },
+      {
+       "kata": "DANAU",
+       "clue": "Genangan air luas dikelilingi daratan"
+      },
+      {
+       "kata": "HUTAN",
+       "clue": "Kumpulan pohon lebat tumbuh alami"
+      },
+      {
+       "kata": "GUA",
+       "clue": "Rongga alami di dalam batuan"
+      },
+      {
+       "kata": "LEMBAH",
+       "clue": "Daratan rendah di antara bukit"
+      },
+      {
+       "kata": "NGARAI",
+       "clue": "Lembah dalam berdinding sangat curam"
+      },
+      {
+       "kata": "TELUK",
+       "clue": "Laut menjorok masuk ke daratan"
+      },
+      {
+       "kata": "TANJUNG",
+       "clue": "Daratan menjorok masuk ke laut"
+      },
+      {
+       "kata": "PULAU",
+       "clue": "Daratan dikelilingi air seluruh sisinya"
+      },
+      {
+       "kata": "SUNGAI",
+       "clue": "Aliran air menuju ke laut"
+      },
+      {
+       "kata": "KAWAH",
+       "clue": "Lubang besar puncak gunung berapi"
+      }
      ]
     },
     {
@@ -559,16 +1549,46 @@
      "nama": "Benda Langit",
      "pertanyaan": "Sebutkan benda langit",
      "anggota": [
-      "MATAHARI",
-      "BULAN",
-      "BINTANG",
-      "PLANET",
-      "KOMET",
-      "METEOR",
-      "ASTEROID",
-      "GALAKSI",
-      "NEBULA",
-      "AURORA"
+      {
+       "kata": "MATAHARI",
+       "clue": "Bintang pusat tata surya kita"
+      },
+      {
+       "kata": "BULAN",
+       "clue": "Satelit alami Bumi bersinar malam"
+      },
+      {
+       "kata": "BINTANG",
+       "clue": "Benda langit berkelip malam hari"
+      },
+      {
+       "kata": "PLANET",
+       "clue": "Benda langit mengorbit bintang induknya"
+      },
+      {
+       "kata": "KOMET",
+       "clue": "Benda langit berekor es bercahaya"
+      },
+      {
+       "kata": "METEOR",
+       "clue": "Batuan antariksa terbakar di atmosfer"
+      },
+      {
+       "kata": "ASTEROID",
+       "clue": "Batuan kecil mengorbit sang surya"
+      },
+      {
+       "kata": "GALAKSI",
+       "clue": "Kumpulan miliaran bintang di antariksa"
+      },
+      {
+       "kata": "NEBULA",
+       "clue": "Awan gas tempat bintang lahir"
+      },
+      {
+       "kata": "AURORA",
+       "clue": "Cahaya warna warni langit kutub"
+      }
      ]
     },
     {
@@ -576,18 +1596,54 @@
      "nama": "Sungai di Indonesia",
      "pertanyaan": "Sebutkan sungai di indonesia",
      "anggota": [
-      "KAPUAS",
-      "MAHAKAM",
-      "BARITO",
-      "MUSI",
-      "BRANTAS",
-      "SOLO",
-      "CITARUM",
-      "CISADANE",
-      "KAHAYAN",
-      "MAMBERAMO",
-      "DIGUL",
-      "KAMPAR"
+      {
+       "kata": "KAPUAS",
+       "clue": "Sungai terpanjang Indonesia, Kalimantan Barat"
+      },
+      {
+       "kata": "MAHAKAM",
+       "clue": "Sungai Kalimantan Timur melewati Samarinda"
+      },
+      {
+       "kata": "BARITO",
+       "clue": "Sungai Kalimantan Selatan melewati Banjarmasin"
+      },
+      {
+       "kata": "MUSI",
+       "clue": "Sungai Palembang, Jembatan Ampera terkenal"
+      },
+      {
+       "kata": "BRANTAS",
+       "clue": "Sungai Jawa Timur melewati Kediri"
+      },
+      {
+       "kata": "SOLO",
+       "clue": "Sungai Bengawan terpanjang di Jawa"
+      },
+      {
+       "kata": "CITARUM",
+       "clue": "Sungai Jawa Barat, Waduk Jatiluhur"
+      },
+      {
+       "kata": "CISADANE",
+       "clue": "Sungai dari Bogor menuju Tangerang"
+      },
+      {
+       "kata": "KAHAYAN",
+       "clue": "Sungai Kalimantan Tengah, Palangka Raya"
+      },
+      {
+       "kata": "MAMBERAMO",
+       "clue": "Sungai besar di Papua utara"
+      },
+      {
+       "kata": "DIGUL",
+       "clue": "Sungai di Papua bagian selatan"
+      },
+      {
+       "kata": "KAMPAR",
+       "clue": "Sungai besar di Provinsi Riau"
+      }
      ]
     }
    ]
@@ -601,18 +1657,54 @@
      "nama": "Kota di Indonesia",
      "pertanyaan": "Sebutkan kota di indonesia",
      "anggota": [
-      "JAKARTA",
-      "BANDUNG",
-      "SURABAYA",
-      "MEDAN",
-      "SEMARANG",
-      "MAKASSAR",
-      "PALEMBANG",
-      "DENPASAR",
-      "YOGYAKARTA",
-      "MALANG",
-      "BOGOR",
-      "PADANG"
+      {
+       "kata": "JAKARTA",
+       "clue": "Ibukota negara, Monumen Nasional terkenal"
+      },
+      {
+       "kata": "BANDUNG",
+       "clue": "Kota Kembang di Jawa Barat"
+      },
+      {
+       "kata": "SURABAYA",
+       "clue": "Kota Pahlawan di Jawa Timur"
+      },
+      {
+       "kata": "MEDAN",
+       "clue": "Ibukota Sumatra Utara, kuliner durian"
+      },
+      {
+       "kata": "SEMARANG",
+       "clue": "Ibukota Jawa Tengah, Lawang Sewu"
+      },
+      {
+       "kata": "MAKASSAR",
+       "clue": "Ibukota Sulawesi Selatan, Pantai Losari"
+      },
+      {
+       "kata": "PALEMBANG",
+       "clue": "Ibukota Sumatra Selatan, Sungai Musi"
+      },
+      {
+       "kata": "DENPASAR",
+       "clue": "Ibukota Provinsi Bali yang ramai"
+      },
+      {
+       "kata": "YOGYAKARTA",
+       "clue": "Kota Pelajar, Malioboro dan Keraton"
+      },
+      {
+       "kata": "MALANG",
+       "clue": "Kota Apel sejuk Jawa Timur"
+      },
+      {
+       "kata": "BOGOR",
+       "clue": "Kota Hujan, Kebun Raya terkenal"
+      },
+      {
+       "kata": "PADANG",
+       "clue": "Ibukota Sumatra Barat, rendang terkenal"
+      }
      ]
     },
     {
@@ -620,18 +1712,54 @@
      "nama": "Pulau di Indonesia",
      "pertanyaan": "Sebutkan pulau di indonesia",
      "anggota": [
-      "JAWA",
-      "SUMATRA",
-      "KALIMANTAN",
-      "SULAWESI",
-      "PAPUA",
-      "BALI",
-      "LOMBOK",
-      "MADURA",
-      "BATAM",
-      "BINTAN",
-      "FLORES",
-      "TIMOR"
+      {
+       "kata": "JAWA",
+       "clue": "Pulau terpadat penduduk di Indonesia"
+      },
+      {
+       "kata": "SUMATRA",
+       "clue": "Pulau Danau Toba dan rendang"
+      },
+      {
+       "kata": "KALIMANTAN",
+       "clue": "Pulau terbesar Indonesia, hutan hujan"
+      },
+      {
+       "kata": "SULAWESI",
+       "clue": "Pulau berbentuk mirip huruf K"
+      },
+      {
+       "kata": "PAPUA",
+       "clue": "Pulau paling timur wilayah Indonesia"
+      },
+      {
+       "kata": "BALI",
+       "clue": "Pulau Dewata, pura dan pantai"
+      },
+      {
+       "kata": "LOMBOK",
+       "clue": "Pulau Rinjani, sebelah Pulau Dewata"
+      },
+      {
+       "kata": "MADURA",
+       "clue": "Pulau garam sebelah Kota Surabaya"
+      },
+      {
+       "kata": "BATAM",
+       "clue": "Pulau industri dekat negara Singapura"
+      },
+      {
+       "kata": "BINTAN",
+       "clue": "Pulau Kepulauan Riau, kawasan Lagoi"
+      },
+      {
+       "kata": "FLORES",
+       "clue": "Pulau Danau Kelimutu tiga warna"
+      },
+      {
+       "kata": "TIMOR",
+       "clue": "Pulau Kupang, berbatasan negara tetangga"
+      }
      ]
     },
     {
@@ -639,18 +1767,54 @@
      "nama": "Gunung di Indonesia",
      "pertanyaan": "Sebutkan gunung di indonesia",
      "anggota": [
-      "MERAPI",
-      "BROMO",
-      "SEMERU",
-      "RINJANI",
-      "KERINCI",
-      "AGUNG",
-      "GEDE",
-      "PANGRANGO",
-      "SLAMET",
-      "LAWU",
-      "SINDORO",
-      "SUMBING"
+      {
+       "kata": "MERAPI",
+       "clue": "Gunung api aktif dekat Yogyakarta"
+      },
+      {
+       "kata": "BROMO",
+       "clue": "Gunung lautan pasir Jawa Timur"
+      },
+      {
+       "kata": "SEMERU",
+       "clue": "Gunung tertinggi di Pulau Jawa"
+      },
+      {
+       "kata": "RINJANI",
+       "clue": "Gunung Lombok, Danau Segara Anak"
+      },
+      {
+       "kata": "KERINCI",
+       "clue": "Gunung tertinggi di Pulau Sumatra"
+      },
+      {
+       "kata": "AGUNG",
+       "clue": "Gunung tertinggi di Pulau Bali"
+      },
+      {
+       "kata": "GEDE",
+       "clue": "Gunung Jawa Barat dekat Pangrango"
+      },
+      {
+       "kata": "PANGRANGO",
+       "clue": "Gunung Jawa Barat dekat Gede"
+      },
+      {
+       "kata": "SLAMET",
+       "clue": "Gunung tertinggi di Jawa Tengah"
+      },
+      {
+       "kata": "LAWU",
+       "clue": "Gunung batas Jawa Tengah Timur"
+      },
+      {
+       "kata": "SINDORO",
+       "clue": "Gunung kembar Sumbing, Jawa Tengah"
+      },
+      {
+       "kata": "SUMBING",
+       "clue": "Gunung kembar Sindoro, Jawa Tengah"
+      }
      ]
     },
     {
@@ -658,18 +1822,54 @@
      "nama": "Suku di Indonesia",
      "pertanyaan": "Sebutkan suku di indonesia",
      "anggota": [
-      "JAWA",
-      "SUNDA",
-      "MADURA",
-      "MINANG",
-      "BATAK",
-      "BUGIS",
-      "MAKASSAR",
-      "BANJAR",
-      "ACEH",
-      "BALI",
-      "DAYAK",
-      "SASAK"
+      {
+       "kata": "JAWA",
+       "clue": "Suku terbesar penduduk di Indonesia"
+      },
+      {
+       "kata": "SUNDA",
+       "clue": "Suku Jawa Barat, bahasa daerah"
+      },
+      {
+       "kata": "MADURA",
+       "clue": "Suku pulau garam, bahasa sendiri"
+      },
+      {
+       "kata": "MINANG",
+       "clue": "Suku Sumatra Barat, rendang terkenal"
+      },
+      {
+       "kata": "BATAK",
+       "clue": "Suku Sumatra Utara, Danau Toba"
+      },
+      {
+       "kata": "BUGIS",
+       "clue": "Pelaut ulung dari Sulawesi Selatan"
+      },
+      {
+       "kata": "MAKASSAR",
+       "clue": "Suku Sulawesi Selatan, wilayah pesisir"
+      },
+      {
+       "kata": "BANJAR",
+       "clue": "Suku Kalimantan Selatan, Sungai Martapura"
+      },
+      {
+       "kata": "ACEH",
+       "clue": "Suku asli provinsi Serambi Mekkah"
+      },
+      {
+       "kata": "BALI",
+       "clue": "Penduduk asli Pulau Dewata tercinta"
+      },
+      {
+       "kata": "DAYAK",
+       "clue": "Suku asli pedalaman Pulau Kalimantan"
+      },
+      {
+       "kata": "SASAK",
+       "clue": "Suku asli Pulau Lombok tercinta"
+      }
      ]
     },
     {
@@ -677,18 +1877,54 @@
      "nama": "Tarian Daerah",
      "pertanyaan": "Sebutkan tarian daerah",
      "anggota": [
-      "SAMAN",
-      "PENDET",
-      "KECAK",
-      "PIRING",
-      "JAIPONG",
-      "REMO",
-      "GAMBYONG",
-      "SERIMPI",
-      "TOPENG",
-      "LILIN",
-      "PAYUNG",
-      "PAKARENA"
+      {
+       "kata": "SAMAN",
+       "clue": "Tari gerakan tangan cepat Aceh"
+      },
+      {
+       "kata": "PENDET",
+       "clue": "Tari penyambutan tamu dari Bali"
+      },
+      {
+       "kata": "KECAK",
+       "clue": "Tari api Bali, suara cak"
+      },
+      {
+       "kata": "PIRING",
+       "clue": "Tari Minang atraksi atas kaca"
+      },
+      {
+       "kata": "JAIPONG",
+       "clue": "Tari Sunda enerjik Jawa Barat"
+      },
+      {
+       "kata": "REMO",
+       "clue": "Tari pembuka ludruk Jawa Timur"
+      },
+      {
+       "kata": "GAMBYONG",
+       "clue": "Tari klasik Jawa Tengah lembut"
+      },
+      {
+       "kata": "SERIMPI",
+       "clue": "Tari keraton Jawa gerak lembut"
+      },
+      {
+       "kata": "TOPENG",
+       "clue": "Tari memakai penutup wajah khas"
+      },
+      {
+       "kata": "LILIN",
+       "clue": "Tari Minang membawa cahaya menyala"
+      },
+      {
+       "kata": "PAYUNG",
+       "clue": "Tari Minang memakai pelindung hujan"
+      },
+      {
+       "kata": "PAKARENA",
+       "clue": "Tari Gowa Sulawesi Selatan berkipas"
+      }
      ]
     },
     {
@@ -696,16 +1932,46 @@
      "nama": "Rumah Adat",
      "pertanyaan": "Sebutkan rumah adat",
      "anggota": [
-      "GADANG",
-      "JOGLO",
-      "LIMAS",
-      "HONAI",
-      "TONGKONAN",
-      "BOLON",
-      "BETANG",
-      "BAILEO",
-      "BUBUNGAN",
-      "SOURAJA"
+      {
+       "kata": "GADANG",
+       "clue": "Rumah Minang beratap gonjong runcing"
+      },
+      {
+       "kata": "JOGLO",
+       "clue": "Rumah Jawa tiang saka guru"
+      },
+      {
+       "kata": "LIMAS",
+       "clue": "Rumah Palembang atap bertingkat piramida"
+      },
+      {
+       "kata": "HONAI",
+       "clue": "Rumah Papua atap jerami bundar"
+      },
+      {
+       "kata": "TONGKONAN",
+       "clue": "Rumah Toraja atap melengkung perahu"
+      },
+      {
+       "kata": "BOLON",
+       "clue": "Rumah Batak ukiran gorga berwarna"
+      },
+      {
+       "kata": "BETANG",
+       "clue": "Rumah panjang suku Dayak Kalimantan"
+      },
+      {
+       "kata": "BAILEO",
+       "clue": "Rumah adat Maluku tanpa dinding"
+      },
+      {
+       "kata": "BUBUNGAN",
+       "clue": "Rumah Banjar atap curam menjulang"
+      },
+      {
+       "kata": "SOURAJA",
+       "clue": "Rumah adat Palu Sulawesi Tengah"
+      }
      ]
     }
    ]
@@ -719,18 +1985,54 @@
      "nama": "Anggota Tubuh",
      "pertanyaan": "Sebutkan anggota tubuh",
      "anggota": [
-      "KEPALA",
-      "MATA",
-      "HIDUNG",
-      "MULUT",
-      "TELINGA",
-      "TANGAN",
-      "KAKI",
-      "JARI",
-      "PERUT",
-      "PUNGGUNG",
-      "LEHER",
-      "RAMBUT"
+      {
+       "kata": "KEPALA",
+       "clue": "Bagian tubuh paling atas"
+      },
+      {
+       "kata": "MATA",
+       "clue": "Untuk melihat sekeliling"
+      },
+      {
+       "kata": "HIDUNG",
+       "clue": "Untuk mencium bau"
+      },
+      {
+       "kata": "MULUT",
+       "clue": "Untuk bicara dan mengunyah"
+      },
+      {
+       "kata": "TELINGA",
+       "clue": "Untuk mendengar suara"
+      },
+      {
+       "kata": "TANGAN",
+       "clue": "Untuk memegang benda"
+      },
+      {
+       "kata": "KAKI",
+       "clue": "Untuk berjalan dan berdiri"
+      },
+      {
+       "kata": "JARI",
+       "clue": "Ada lima di tangan"
+      },
+      {
+       "kata": "PERUT",
+       "clue": "Tempat makanan dicerna"
+      },
+      {
+       "kata": "PUNGGUNG",
+       "clue": "Bagian belakang tubuh"
+      },
+      {
+       "kata": "LEHER",
+       "clue": "Penghubung kepala dan badan"
+      },
+      {
+       "kata": "RAMBUT",
+       "clue": "Tumbuh di kepala"
+      }
      ]
     },
     {
@@ -738,18 +2040,54 @@
      "nama": "Emosi",
      "pertanyaan": "Sebutkan emosi",
      "anggota": [
-      "SENANG",
-      "SEDIH",
-      "MARAH",
-      "TAKUT",
-      "MALU",
-      "BANGGA",
-      "CEMAS",
-      "KECEWA",
-      "KAGET",
-      "SAYANG",
-      "BENCI",
-      "RINDU"
+      {
+       "kata": "SENANG",
+       "clue": "Perasaan gembira dan puas"
+      },
+      {
+       "kata": "SEDIH",
+       "clue": "Ingin menangis karena duka"
+      },
+      {
+       "kata": "MARAH",
+       "clue": "Emosi saat kesal sekali"
+      },
+      {
+       "kata": "TAKUT",
+       "clue": "Merasa terancam bahaya"
+      },
+      {
+       "kata": "MALU",
+       "clue": "Tidak percaya diri tampil"
+      },
+      {
+       "kata": "BANGGA",
+       "clue": "Puas atas pencapaian diri"
+      },
+      {
+       "kata": "CEMAS",
+       "clue": "Khawatir akan hal buruk"
+      },
+      {
+       "kata": "KECEWA",
+       "clue": "Harapan tidak terwujud"
+      },
+      {
+       "kata": "KAGET",
+       "clue": "Terkejut tiba tiba"
+      },
+      {
+       "kata": "SAYANG",
+       "clue": "Perasaan cinta dan peduli"
+      },
+      {
+       "kata": "BENCI",
+       "clue": "Tidak suka sangat kuat"
+      },
+      {
+       "kata": "RINDU",
+       "clue": "Ingin bertemu orang jauh"
+      }
      ]
     },
     {
@@ -757,18 +2095,54 @@
      "nama": "Penyakit Umum",
      "pertanyaan": "Sebutkan penyakit umum",
      "anggota": [
-      "FLU",
-      "BATUK",
-      "DEMAM",
-      "DIARE",
-      "ASMA",
-      "DIABETES",
-      "HIPERTENSI",
-      "MAAG",
-      "TIFUS",
-      "CAMPAK",
-      "CACAR",
-      "GONDOK"
+      {
+       "kata": "FLU",
+       "clue": "Pilek bersin karena virus"
+      },
+      {
+       "kata": "BATUK",
+       "clue": "Refleks membersihkan saluran napas"
+      },
+      {
+       "kata": "DEMAM",
+       "clue": "Suhu tubuh naik tinggi"
+      },
+      {
+       "kata": "DIARE",
+       "clue": "Buang air besar encer"
+      },
+      {
+       "kata": "ASMA",
+       "clue": "Penyakit sesak napas kambuhan"
+      },
+      {
+       "kata": "DIABETES",
+       "clue": "Gula darah terlalu tinggi"
+      },
+      {
+       "kata": "HIPERTENSI",
+       "clue": "Tekanan darah terlalu tinggi"
+      },
+      {
+       "kata": "MAAG",
+       "clue": "Nyeri lambung karena asam"
+      },
+      {
+       "kata": "TIFUS",
+       "clue": "Demam karena bakteri salmonela"
+      },
+      {
+       "kata": "CAMPAK",
+       "clue": "Ruam merah demam menular"
+      },
+      {
+       "kata": "CACAR",
+       "clue": "Bintik berair sangat gatal"
+      },
+      {
+       "kata": "GONDOK",
+       "clue": "Leher membengkak kekurangan yodium"
+      }
      ]
     },
     {
@@ -776,18 +2150,54 @@
      "nama": "Alat Kesehatan",
      "pertanyaan": "Sebutkan alat kesehatan",
      "anggota": [
-      "TERMOMETER",
-      "STETOSKOP",
-      "SUNTIK",
-      "PERBAN",
-      "KAPAS",
-      "MASKER",
-      "TANDU",
-      "INFUS",
-      "OKSIGEN",
-      "PLESTER",
-      "TENSI",
-      "KRUK"
+      {
+       "kata": "TERMOMETER",
+       "clue": "Alat pengukur suhu tubuh"
+      },
+      {
+       "kata": "STETOSKOP",
+       "clue": "Alat dengar bunyi jantung"
+      },
+      {
+       "kata": "SUNTIK",
+       "clue": "Memasukkan obat lewat jarum"
+      },
+      {
+       "kata": "PERBAN",
+       "clue": "Kain pembalut luka"
+      },
+      {
+       "kata": "KAPAS",
+       "clue": "Serat putih pembersih luka"
+      },
+      {
+       "kata": "MASKER",
+       "clue": "Penutup hidung dan mulut"
+      },
+      {
+       "kata": "TANDU",
+       "clue": "Alat angkut pasien berbaring"
+      },
+      {
+       "kata": "INFUS",
+       "clue": "Cairan obat lewat pembuluh darah"
+      },
+      {
+       "kata": "OKSIGEN",
+       "clue": "Gas penting untuk bernapas"
+      },
+      {
+       "kata": "PLESTER",
+       "clue": "Penempel kecil penutup luka"
+      },
+      {
+       "kata": "TENSI",
+       "clue": "Pemeriksaan tekanan darah"
+      },
+      {
+       "kata": "KRUK",
+       "clue": "Tongkat bantu berjalan"
+      }
      ]
     },
     {
@@ -795,18 +2205,54 @@
      "nama": "Olahraga",
      "pertanyaan": "Sebutkan olahraga",
      "anggota": [
-      "SEPAKBOLA",
-      "BASKET",
-      "VOLI",
-      "BADMINTON",
-      "TENIS",
-      "RENANG",
-      "TINJU",
-      "SILAT",
-      "KARATE",
-      "LARI",
-      "PANAHAN",
-      "CATUR"
+      {
+       "kata": "SEPAKBOLA",
+       "clue": "Sebelas pemain menendang ke gawang"
+      },
+      {
+       "kata": "BASKET",
+       "clue": "Memasukkan bola ke ring"
+      },
+      {
+       "kata": "VOLI",
+       "clue": "Memukul bola melewati net"
+      },
+      {
+       "kata": "BADMINTON",
+       "clue": "Raket memukul kok"
+      },
+      {
+       "kata": "TENIS",
+       "clue": "Permainan raket dan bola kuning"
+      },
+      {
+       "kata": "RENANG",
+       "clue": "Bergerak maju di air"
+      },
+      {
+       "kata": "TINJU",
+       "clue": "Bertarung memakai sarung tangan"
+      },
+      {
+       "kata": "SILAT",
+       "clue": "Beladiri tradisional Indonesia"
+      },
+      {
+       "kata": "KARATE",
+       "clue": "Beladiri asal Jepang"
+      },
+      {
+       "kata": "LARI",
+       "clue": "Bergerak cepat dengan kaki"
+      },
+      {
+       "kata": "PANAHAN",
+       "clue": "Menembak target dengan busur"
+      },
+      {
+       "kata": "CATUR",
+       "clue": "Papan enam puluh empat kotak"
+      }
      ]
     },
     {
@@ -814,18 +2260,54 @@
      "nama": "Aktivitas Harian",
      "pertanyaan": "Sebutkan aktivitas harian",
      "anggota": [
-      "MAKAN",
-      "MINUM",
-      "TIDUR",
-      "MANDI",
-      "BELAJAR",
-      "BEKERJA",
-      "BERMAIN",
-      "MEMASAK",
-      "MEMBACA",
-      "MENULIS",
-      "BERLARI",
-      "BERENANG"
+      {
+       "kata": "MAKAN",
+       "clue": "Mengunyah nasi dan lauk"
+      },
+      {
+       "kata": "MINUM",
+       "clue": "Meneguk air pelepas dahaga"
+      },
+      {
+       "kata": "TIDUR",
+       "clue": "Istirahat malam mata terpejam"
+      },
+      {
+       "kata": "MANDI",
+       "clue": "Membersihkan badan dengan air"
+      },
+      {
+       "kata": "BELAJAR",
+       "clue": "Menambah ilmu dan keterampilan"
+      },
+      {
+       "kata": "BEKERJA",
+       "clue": "Melakukan tugas untuk nafkah"
+      },
+      {
+       "kata": "BERMAIN",
+       "clue": "Bersenang senang dengan teman"
+      },
+      {
+       "kata": "MEMASAK",
+       "clue": "Menyiapkan hidangan di dapur"
+      },
+      {
+       "kata": "MEMBACA",
+       "clue": "Melihat tulisan memahami isi"
+      },
+      {
+       "kata": "MENULIS",
+       "clue": "Membuat huruf di kertas"
+      },
+      {
+       "kata": "BERLARI",
+       "clue": "Bergerak cepat dengan kaki"
+      },
+      {
+       "kata": "BERENANG",
+       "clue": "Bergerak maju di air"
+      }
      ]
     }
    ]
@@ -839,18 +2321,54 @@
      "nama": "Alat Sekolah",
      "pertanyaan": "Sebutkan alat sekolah",
      "anggota": [
-      "PENSIL",
-      "PENGGARIS",
-      "PENGHAPUS",
-      "BUKU",
-      "TAS",
-      "SEPATU",
-      "SERAGAM",
-      "KAPUR",
-      "SPIDOL",
-      "GUNTING",
-      "LEM",
-      "KRAYON"
+      {
+       "kata": "PENSIL",
+       "clue": "Menulis dengan grafit kayu"
+      },
+      {
+       "kata": "PENGGARIS",
+       "clue": "Alat ukur panjang lurus"
+      },
+      {
+       "kata": "PENGHAPUS",
+       "clue": "Menghilangkan tulisan pensil"
+      },
+      {
+       "kata": "BUKU",
+       "clue": "Kumpulan halaman untuk dibaca"
+      },
+      {
+       "kata": "TAS",
+       "clue": "Wadah membawa perlengkapan sekolah"
+      },
+      {
+       "kata": "SEPATU",
+       "clue": "Alas kaki bertali"
+      },
+      {
+       "kata": "SERAGAM",
+       "clue": "Pakaian sama untuk siswa"
+      },
+      {
+       "kata": "KAPUR",
+       "clue": "Batang putih menulis papan"
+      },
+      {
+       "kata": "SPIDOL",
+       "clue": "Pena tinta papan tulis"
+      },
+      {
+       "kata": "GUNTING",
+       "clue": "Alat potong dua bilah"
+      },
+      {
+       "kata": "LEM",
+       "clue": "Perekat kertas dan benda"
+      },
+      {
+       "kata": "KRAYON",
+       "clue": "Pewarna lilin untuk menggambar"
+      }
      ]
     },
     {
@@ -858,18 +2376,54 @@
      "nama": "Profesi",
      "pertanyaan": "Sebutkan profesi",
      "anggota": [
-      "GURU",
-      "DOKTER",
-      "POLISI",
-      "TENTARA",
-      "PETANI",
-      "NELAYAN",
-      "KOKI",
-      "SOPIR",
-      "PEDAGANG",
-      "PENYANYI",
-      "PELUKIS",
-      "PENULIS"
+      {
+       "kata": "GURU",
+       "clue": "Mengajar siswa di sekolah"
+      },
+      {
+       "kata": "DOKTER",
+       "clue": "Merawat dan mengobati pasien"
+      },
+      {
+       "kata": "POLISI",
+       "clue": "Menjaga keamanan dan ketertiban"
+      },
+      {
+       "kata": "TENTARA",
+       "clue": "Menjaga pertahanan negara"
+      },
+      {
+       "kata": "PETANI",
+       "clue": "Menanam padi di sawah"
+      },
+      {
+       "kata": "NELAYAN",
+       "clue": "Menangkap ikan di laut"
+      },
+      {
+       "kata": "KOKI",
+       "clue": "Juru masak restoran"
+      },
+      {
+       "kata": "SOPIR",
+       "clue": "Mengemudikan mobil atau bus"
+      },
+      {
+       "kata": "PEDAGANG",
+       "clue": "Menjual barang di pasar"
+      },
+      {
+       "kata": "PENYANYI",
+       "clue": "Melantunkan lagu di panggung"
+      },
+      {
+       "kata": "PELUKIS",
+       "clue": "Membuat gambar di kanvas"
+      },
+      {
+       "kata": "PENULIS",
+       "clue": "Membuat cerita atau buku"
+      }
      ]
     },
     {
@@ -877,18 +2431,54 @@
      "nama": "Benda di Kelas",
      "pertanyaan": "Sebutkan benda di kelas",
      "anggota": [
-      "MEJA",
-      "KURSI",
-      "JAM",
-      "PETA",
-      "GLOBE",
-      "BUKU",
-      "KAPUR",
-      "SPIDOL",
-      "PENGHAPUS",
-      "BENDERA",
-      "LEMARI",
-      "JENDELA"
+      {
+       "kata": "MEJA",
+       "clue": "Tempat menaruh buku belajar"
+      },
+      {
+       "kata": "KURSI",
+       "clue": "Tempat duduk siswa"
+      },
+      {
+       "kata": "JAM",
+       "clue": "Penunjuk waktu di dinding"
+      },
+      {
+       "kata": "PETA",
+       "clue": "Gambar wilayah dan arah"
+      },
+      {
+       "kata": "GLOBE",
+       "clue": "Bola tiruan bumi"
+      },
+      {
+       "kata": "BUKU",
+       "clue": "Sumber bacaan dan pelajaran"
+      },
+      {
+       "kata": "KAPUR",
+       "clue": "Batang putih menulis papan"
+      },
+      {
+       "kata": "SPIDOL",
+       "clue": "Pena tinta papan tulis"
+      },
+      {
+       "kata": "PENGHAPUS",
+       "clue": "Menghilangkan tulisan di papan"
+      },
+      {
+       "kata": "BENDERA",
+       "clue": "Kain lambang negara berkibar"
+      },
+      {
+       "kata": "LEMARI",
+       "clue": "Tempat menyimpan buku kelas"
+      },
+      {
+       "kata": "JENDELA",
+       "clue": "Bukaan cahaya dan udara"
+      }
      ]
     },
     {
@@ -896,18 +2486,54 @@
      "nama": "Benda di Kantor",
      "pertanyaan": "Sebutkan benda di kantor",
      "anggota": [
-      "KOMPUTER",
-      "PRINTER",
-      "MEJA",
-      "KURSI",
-      "TELEPON",
-      "KERTAS",
-      "PULPEN",
-      "MAP",
-      "STAPLER",
-      "LEMARI",
-      "JAM",
-      "KALENDER"
+      {
+       "kata": "KOMPUTER",
+       "clue": "Mesin olah data digital"
+      },
+      {
+       "kata": "PRINTER",
+       "clue": "Mencetak dokumen di kertas"
+      },
+      {
+       "kata": "MEJA",
+       "clue": "Tempat kerja dan komputer"
+      },
+      {
+       "kata": "KURSI",
+       "clue": "Tempat duduk pegawai"
+      },
+      {
+       "kata": "TELEPON",
+       "clue": "Alat bicara jarak jauh"
+      },
+      {
+       "kata": "KERTAS",
+       "clue": "Lembaran putih untuk mencetak"
+      },
+      {
+       "kata": "PULPEN",
+       "clue": "Alat tulis tinta permanen"
+      },
+      {
+       "kata": "MAP",
+       "clue": "Wadah menyimpan dokumen tipis"
+      },
+      {
+       "kata": "STAPLER",
+       "clue": "Penjepit kertas dengan kawat"
+      },
+      {
+       "kata": "LEMARI",
+       "clue": "Tempat menyimpan berkas kantor"
+      },
+      {
+       "kata": "JAM",
+       "clue": "Penunjuk waktu kerja"
+      },
+      {
+       "kata": "KALENDER",
+       "clue": "Penanda tanggal dan bulan"
+      }
      ]
     },
     {
@@ -915,18 +2541,54 @@
      "nama": "Alat Pertanian",
      "pertanyaan": "Sebutkan alat pertanian",
      "anggota": [
-      "CANGKUL",
-      "SABIT",
-      "PARANG",
-      "TRAKTOR",
-      "BAJAK",
-      "PENYEMPROT",
-      "SEKOP",
-      "EMBER",
-      "KERANJANG",
-      "LESUNG",
-      "GARU",
-      "CAPING"
+      {
+       "kata": "CANGKUL",
+       "clue": "Menggali tanah di kebun"
+      },
+      {
+       "kata": "SABIT",
+       "clue": "Pemotong rumput melengkung tajam"
+      },
+      {
+       "kata": "PARANG",
+       "clue": "Pisau besar menebas semak"
+      },
+      {
+       "kata": "TRAKTOR",
+       "clue": "Mesin bajak sawah modern"
+      },
+      {
+       "kata": "BAJAK",
+       "clue": "Membalik tanah sawah"
+      },
+      {
+       "kata": "PENYEMPROT",
+       "clue": "Menyiram pestisida ke tanaman"
+      },
+      {
+       "kata": "SEKOP",
+       "clue": "Alat menggali dan memindah tanah"
+      },
+      {
+       "kata": "EMBER",
+       "clue": "Wadah air berbentuk tabung"
+      },
+      {
+       "kata": "KERANJANG",
+       "clue": "Wadah anyaman membawa hasil"
+      },
+      {
+       "kata": "LESUNG",
+       "clue": "Wadah menumbuk padi"
+      },
+      {
+       "kata": "GARU",
+       "clue": "Alat meratakan tanah bergigi"
+      },
+      {
+       "kata": "CAPING",
+       "clue": "Topi lebar petani sawah"
+      }
      ]
     },
     {
@@ -934,18 +2596,54 @@
      "nama": "Alat Pertukangan",
      "pertanyaan": "Sebutkan alat pertukangan",
      "anggota": [
-      "PALU",
-      "GERGAJI",
-      "BOR",
-      "OBENG",
-      "TANG",
-      "PAKU",
-      "SEKRUP",
-      "METERAN",
-      "PAHAT",
-      "KIKIR",
-      "AMPELAS",
-      "KUNCI"
+      {
+       "kata": "PALU",
+       "clue": "Alat memukul paku"
+      },
+      {
+       "kata": "GERGAJI",
+       "clue": "Bilah tajam memotong kayu"
+      },
+      {
+       "kata": "BOR",
+       "clue": "Membuat lubang berputar"
+      },
+      {
+       "kata": "OBENG",
+       "clue": "Alat memutar sekrup"
+      },
+      {
+       "kata": "TANG",
+       "clue": "Penjepit dan pemotong kawat"
+      },
+      {
+       "kata": "PAKU",
+       "clue": "Penancap kayu dipukul palu"
+      },
+      {
+       "kata": "SEKRUP",
+       "clue": "Pengikat berulir diputar obeng"
+      },
+      {
+       "kata": "METERAN",
+       "clue": "Pita ukur panjang"
+      },
+      {
+       "kata": "PAHAT",
+       "clue": "Bilah tajam mengukir kayu"
+      },
+      {
+       "kata": "KIKIR",
+       "clue": "Menghaluskan logam kasar"
+      },
+      {
+       "kata": "AMPELAS",
+       "clue": "Kertas kasar penghalus kayu"
+      },
+      {
+       "kata": "KUNCI",
+       "clue": "Pembuka gembok pintu"
+      }
      ]
     }
    ]
@@ -959,18 +2657,54 @@
      "nama": "Alat Musik",
      "pertanyaan": "Sebutkan alat musik",
      "anggota": [
-      "GITAR",
-      "PIANO",
-      "BIOLA",
-      "SULING",
-      "KECAPI",
-      "GENDANG",
-      "ANGKLUNG",
-      "KOLINTANG",
-      "SASANDO",
-      "TIFA",
-      "REBAB",
-      "DRUM"
+      {
+       "kata": "GITAR",
+       "clue": "Senar dipetik badan kayu"
+      },
+      {
+       "kata": "PIANO",
+       "clue": "Tuts hitam putih ditekan"
+      },
+      {
+       "kata": "BIOLA",
+       "clue": "Senar digesek busur kecil"
+      },
+      {
+       "kata": "SULING",
+       "clue": "Bambu ditiup berlubang"
+      },
+      {
+       "kata": "KECAPI",
+       "clue": "Senar dipetik asal Sunda"
+      },
+      {
+       "kata": "GENDANG",
+       "clue": "Kulit dipukul tangan"
+      },
+      {
+       "kata": "ANGKLUNG",
+       "clue": "Bambu digoyang asal Sunda"
+      },
+      {
+       "kata": "KOLINTANG",
+       "clue": "Logam dipukul asal Minahasa"
+      },
+      {
+       "kata": "SASANDO",
+       "clue": "Senar daun lontar Rote"
+      },
+      {
+       "kata": "TIFA",
+       "clue": "Tabung kulit asal Papua"
+      },
+      {
+       "kata": "REBAB",
+       "clue": "Senar digesek dua utas"
+      },
+      {
+       "kata": "DRUM",
+       "clue": "Set perkusi dipukul stik"
+      }
      ]
     },
     {
@@ -978,18 +2712,54 @@
      "nama": "Genre Film",
      "pertanyaan": "Sebutkan genre film",
      "anggota": [
-      "HOROR",
-      "KOMEDI",
-      "DRAMA",
-      "AKSI",
-      "ROMANTIS",
-      "ANIMASI",
-      "DOKUMENTER",
-      "MISTERI",
-      "FANTASI",
-      "MUSIKAL",
-      "WESTERN",
-      "THRILLER"
+      {
+       "kata": "HOROR",
+       "clue": "Film seram menakutkan penonton"
+      },
+      {
+       "kata": "KOMEDI",
+       "clue": "Film lucu mengundang tawa"
+      },
+      {
+       "kata": "DRAMA",
+       "clue": "Kisah emosi kehidupan tokoh"
+      },
+      {
+       "kata": "AKSI",
+       "clue": "Adegan laga kejar mengejar"
+      },
+      {
+       "kata": "ROMANTIS",
+       "clue": "Kisah cinta dua tokoh"
+      },
+      {
+       "kata": "ANIMASI",
+       "clue": "Gambar bergerak jadi film"
+      },
+      {
+       "kata": "DOKUMENTER",
+       "clue": "Film fakta kejadian nyata"
+      },
+      {
+       "kata": "MISTERI",
+       "clue": "Teka teki belum terpecahkan"
+      },
+      {
+       "kata": "FANTASI",
+       "clue": "Dunia ajaib tak nyata"
+      },
+      {
+       "kata": "MUSIKAL",
+       "clue": "Cerita disampaikan lewat lagu"
+      },
+      {
+       "kata": "WESTERN",
+       "clue": "Koboi Amerika zaman dulu"
+      },
+      {
+       "kata": "THRILLER",
+       "clue": "Ketegangan menegangkan sampai akhir"
+      }
      ]
     },
     {
@@ -997,17 +2767,50 @@
      "nama": "Permainan Tradisional",
      "pertanyaan": "Sebutkan permainan tradisional",
      "anggota": [
-      "CONGKLAK",
-      "ENGKLEK",
-      "BEKEL",
-      "KELERENG",
-      "LAYANGAN",
-      "GANGSING",
-      "EGRANG",
-      "BENTENGAN",
-      "GALASIN",
-      "BOY-BOYAN",
-      "KASTI"
+      {
+       "kata": "CONGKLAK",
+       "clue": "Biji dipindah lubang papan"
+      },
+      {
+       "kata": "ENGKLEK",
+       "clue": "Melompat kotak gambar tanah"
+      },
+      {
+       "kata": "BEKEL",
+       "clue": "Bola dan biji logam"
+      },
+      {
+       "kata": "KELERENG",
+       "clue": "Bola kaca kecil menggelinding"
+      },
+      {
+       "kata": "LAYANGAN",
+       "clue": "Kertas terbang ditarik benang"
+      },
+      {
+       "kata": "GANGSING",
+       "clue": "Benda berputar pakai tali"
+      },
+      {
+       "kata": "EGRANG",
+       "clue": "Berjalan di atas bambu"
+      },
+      {
+       "kata": "BENTENGAN",
+       "clue": "Rebut markas tim lawan"
+      },
+      {
+       "kata": "GALASIN",
+       "clue": "Hadang lawan melewati garis"
+      },
+      {
+       "kata": "BOY-BOYAN",
+       "clue": "Susun pecahan genting dilempar"
+      },
+      {
+       "kata": "KASTI",
+       "clue": "Pukul bola lari pos"
+      }
      ]
     },
     {
@@ -1015,18 +2818,54 @@
      "nama": "Mainan Anak",
      "pertanyaan": "Sebutkan mainan anak",
      "anggota": [
-      "BONEKA",
-      "BOLA",
-      "YOYO",
-      "PUZZLE",
-      "ROBOT",
-      "BALON",
-      "LAYANGAN",
-      "KELERENG",
-      "GANGSING",
-      "MOBILAN",
-      "KARET",
-      "TAMAGOTCHI"
+      {
+       "kata": "BONEKA",
+       "clue": "Mainan tiruan manusia lucu"
+      },
+      {
+       "kata": "BOLA",
+       "clue": "Benda bulat ditendang"
+      },
+      {
+       "kata": "YOYO",
+       "clue": "Cakram naik turun tali"
+      },
+      {
+       "kata": "PUZZLE",
+       "clue": "Susun potongan jadi gambar"
+      },
+      {
+       "kata": "ROBOT",
+       "clue": "Mainan mesin bergerak sendiri"
+      },
+      {
+       "kata": "BALON",
+       "clue": "Karet ditiup mengembang"
+      },
+      {
+       "kata": "LAYANGAN",
+       "clue": "Kertas terbang ditarik benang"
+      },
+      {
+       "kata": "KELERENG",
+       "clue": "Bola kaca kecil menggelinding"
+      },
+      {
+       "kata": "GANGSING",
+       "clue": "Benda berputar pakai tali"
+      },
+      {
+       "kata": "MOBILAN",
+       "clue": "Kendaraan mini untuk anak"
+      },
+      {
+       "kata": "KARET",
+       "clue": "Elastis untuk lompat tali"
+      },
+      {
+       "kata": "TAMAGOTCHI",
+       "clue": "Hewan virtual dipelihara digital"
+      }
      ]
     },
     {
@@ -1034,18 +2873,54 @@
      "nama": "Genre Musik",
      "pertanyaan": "Sebutkan genre musik",
      "anggota": [
-      "POP",
-      "ROCK",
-      "JAZZ",
-      "DANGDUT",
-      "KERONCONG",
-      "REGGAE",
-      "RAP",
-      "KLASIK",
-      "BLUES",
-      "FOLK",
-      "METAL",
-      "DISKO"
+      {
+       "kata": "POP",
+       "clue": "Lagu ringan mudah diingat"
+      },
+      {
+       "kata": "ROCK",
+       "clue": "Gitar listrik distorsi keras"
+      },
+      {
+       "kata": "JAZZ",
+       "clue": "Improvisasi saksofon dan trompet"
+      },
+      {
+       "kata": "DANGDUT",
+       "clue": "Gendang kendang goyang asyik"
+      },
+      {
+       "kata": "KERONCONG",
+       "clue": "Petikan cuk asal Portugis"
+      },
+      {
+       "kata": "REGGAE",
+       "clue": "Ritme santai asal Jamaika"
+      },
+      {
+       "kata": "RAP",
+       "clue": "Rima cepat diiringi beat"
+      },
+      {
+       "kata": "KLASIK",
+       "clue": "Orkestra karya komponis lama"
+      },
+      {
+       "kata": "BLUES",
+       "clue": "Lagu melankolis asal Amerika"
+      },
+      {
+       "kata": "FOLK",
+       "clue": "Lagu rakyat akustik sederhana"
+      },
+      {
+       "kata": "METAL",
+       "clue": "Distorsi berat teriakan keras"
+      },
+      {
+       "kata": "DISKO",
+       "clue": "Musik dansa lampu warna"
+      }
      ]
     },
     {
@@ -1053,18 +2928,54 @@
      "nama": "Alat Olahraga",
      "pertanyaan": "Sebutkan alat olahraga",
      "anggota": [
-      "BOLA",
-      "RAKET",
-      "NET",
-      "PELUIT",
-      "HELM",
-      "SKATEBOARD",
-      "SEPEDA",
-      "PANAH",
-      "DAYUNG",
-      "SANSAK",
-      "SEPATU",
-      "JERSEY"
+      {
+       "kata": "BOLA",
+       "clue": "Benda bulat ditendang"
+      },
+      {
+       "kata": "RAKET",
+       "clue": "Pemukul kok dan bola"
+      },
+      {
+       "kata": "NET",
+       "clue": "Jaring pembatas lapangan"
+      },
+      {
+       "kata": "PELUIT",
+       "clue": "Ditiup wasit tanda berhenti"
+      },
+      {
+       "kata": "HELM",
+       "clue": "Pelindung kepala saat berkendara"
+      },
+      {
+       "kata": "SKATEBOARD",
+       "clue": "Papan roda meluncur trik"
+      },
+      {
+       "kata": "SEPEDA",
+       "clue": "Dua roda dikayuh kaki"
+      },
+      {
+       "kata": "PANAH",
+       "clue": "Busur pelontar anak tajam"
+      },
+      {
+       "kata": "DAYUNG",
+       "clue": "Pengayuh perahu di air"
+      },
+      {
+       "kata": "SANSAK",
+       "clue": "Karung tinju digantung"
+      },
+      {
+       "kata": "SEPATU",
+       "clue": "Alas kaki untuk berlari"
+      },
+      {
+       "kata": "JERSEY",
+       "clue": "Kaos tim bernomor punggung"
+      }
      ]
     }
    ]
@@ -1078,18 +2989,54 @@
      "nama": "Pakaian",
      "pertanyaan": "Sebutkan pakaian",
      "anggota": [
-      "BAJU",
-      "CELANA",
-      "ROK",
-      "GAUN",
-      "JAKET",
-      "KAOS",
-      "KEMEJA",
-      "SARUNG",
-      "KEBAYA",
-      "BATIK",
-      "TOPI",
-      "SEPATU"
+      {
+       "kata": "BAJU",
+       "clue": "pakaian atas menutup badan sehari hari"
+      },
+      {
+       "kata": "CELANA",
+       "clue": "pakaian bawah menutup kedua kaki"
+      },
+      {
+       "kata": "ROK",
+       "clue": "pakaian bawah perempuan tanpa pemisah kaki"
+      },
+      {
+       "kata": "GAUN",
+       "clue": "pakaian pesta perempuan panjang menjuntai"
+      },
+      {
+       "kata": "JAKET",
+       "clue": "pakaian luar penghangat saat cuaca dingin"
+      },
+      {
+       "kata": "KAOS",
+       "clue": "pakaian atas lengan pendek santai"
+      },
+      {
+       "kata": "KEMEJA",
+       "clue": "pakaian atas berkancing dan berkerah rapi"
+      },
+      {
+       "kata": "SARUNG",
+       "clue": "kain lilit penutup pinggang sampai bawah"
+      },
+      {
+       "kata": "KEBAYA",
+       "clue": "pakaian atas perempuan khas Jawa Bali"
+      },
+      {
+       "kata": "BATIK",
+       "clue": "kain bermotif dibuat memakai canting lilin"
+      },
+      {
+       "kata": "TOPI",
+       "clue": "penutup kepala pelindung dari panas matahari"
+      },
+      {
+       "kata": "SEPATU",
+       "clue": "alas kaki tertutup untuk berjalan jauh"
+      }
      ]
     },
     {
@@ -1097,18 +3044,54 @@
      "nama": "Pakaian Adat",
      "pertanyaan": "Sebutkan pakaian adat",
      "anggota": [
-      "KEBAYA",
-      "SARUNG",
-      "SONGKET",
-      "ULOS",
-      "BATIK",
-      "BLANGKON",
-      "BESKAP",
-      "TANJAK",
-      "KERUDUNG",
-      "SIGER",
-      "TAPIS",
-      "PECI"
+      {
+       "kata": "KEBAYA",
+       "clue": "busana tradisional perempuan Jawa dan Bali"
+      },
+      {
+       "kata": "SARUNG",
+       "clue": "kain tradisional dililitkan di pinggang"
+      },
+      {
+       "kata": "SONGKET",
+       "clue": "kain tenun benang emas khas Palembang"
+      },
+      {
+       "kata": "ULOS",
+       "clue": "kain tenun tradisional suku Batak"
+      },
+      {
+       "kata": "BATIK",
+       "clue": "kain motif tradisional warisan Indonesia"
+      },
+      {
+       "kata": "BLANGKON",
+       "clue": "penutup kepala tradisional pria Jawa"
+      },
+      {
+       "kata": "BESKAP",
+       "clue": "busana adat pria Jawa berkerah tegak"
+      },
+      {
+       "kata": "TANJAK",
+       "clue": "penutup kepala adat pria Melayu"
+      },
+      {
+       "kata": "KERUDUNG",
+       "clue": "penutup kepala perempuan muslim"
+      },
+      {
+       "kata": "SIGER",
+       "clue": "mahkota adat pengantin perempuan Lampung"
+      },
+      {
+       "kata": "TAPIS",
+       "clue": "kain sulam benang emas khas Lampung"
+      },
+      {
+       "kata": "PECI",
+       "clue": "penutup kepala hitam pria muslim"
+      }
      ]
     },
     {
@@ -1116,18 +3099,54 @@
      "nama": "Aksesoris",
      "pertanyaan": "Sebutkan aksesoris",
      "anggota": [
-      "TOPI",
-      "KACAMATA",
-      "JAM",
-      "GELANG",
-      "KALUNG",
-      "CINCIN",
-      "ANTING",
-      "BROS",
-      "DOMPET",
-      "TAS",
-      "SYAL",
-      "SABUK"
+      {
+       "kata": "TOPI",
+       "clue": "aksesori kepala peneduh dari panas matahari"
+      },
+      {
+       "kata": "KACAMATA",
+       "clue": "alat bantu penglihatan bertangkai di telinga"
+      },
+      {
+       "kata": "JAM",
+       "clue": "penunjuk waktu melingkar di lengan bawah"
+      },
+      {
+       "kata": "GELANG",
+       "clue": "perhiasan melingkar dipakai di lengan bawah"
+      },
+      {
+       "kata": "KALUNG",
+       "clue": "perhiasan melingkar dipakai di leher"
+      },
+      {
+       "kata": "CINCIN",
+       "clue": "perhiasan melingkar dipakai di jari"
+      },
+      {
+       "kata": "ANTING",
+       "clue": "perhiasan dipakai di daun telinga"
+      },
+      {
+       "kata": "BROS",
+       "clue": "hiasan peniti dipasang di dada pakaian"
+      },
+      {
+       "kata": "DOMPET",
+       "clue": "tempat menyimpan uang dan kartu"
+      },
+      {
+       "kata": "TAS",
+       "clue": "wadah membawa barang saat bepergian"
+      },
+      {
+       "kata": "SYAL",
+       "clue": "kain penghangat dililitkan di leher"
+      },
+      {
+       "kata": "SABUK",
+       "clue": "pengikat melingkari pinggang celana"
+      }
      ]
     },
     {
@@ -1135,16 +3154,46 @@
      "nama": "Alas Kaki",
      "pertanyaan": "Sebutkan alas kaki",
      "anggota": [
-      "SEPATU",
-      "SANDAL",
-      "BOOTS",
-      "SNEAKERS",
-      "PANTOFEL",
-      "SELOP",
-      "WEDGES",
-      "BAKIAK",
-      "KETS",
-      "FLATSHOES"
+      {
+       "kata": "SEPATU",
+       "clue": "alas tertutup pelindung kaki saat berjalan"
+      },
+      {
+       "kata": "SANDAL",
+       "clue": "alas terbuka dipakai di kaki"
+      },
+      {
+       "kata": "BOOTS",
+       "clue": "alas kaki tinggi menutup betis"
+      },
+      {
+       "kata": "SNEAKERS",
+       "clue": "sepatu olahraga santai bersol karet"
+      },
+      {
+       "kata": "PANTOFEL",
+       "clue": "alas kaki formal tanpa tali"
+      },
+      {
+       "kata": "SELOP",
+       "clue": "alas kaki terbuka mudah dilepas"
+      },
+      {
+       "kata": "WEDGES",
+       "clue": "alas kaki perempuan bersol tebal miring"
+      },
+      {
+       "kata": "BAKIAK",
+       "clue": "alas kaki kayu tradisional bersuara klotak"
+      },
+      {
+       "kata": "KETS",
+       "clue": "sepatu kain bersol karet untuk olahraga"
+      },
+      {
+       "kata": "FLATSHOES",
+       "clue": "alas kaki perempuan bersol datar tipis"
+      }
      ]
     },
     {
@@ -1152,18 +3201,54 @@
      "nama": "Jenis Kain",
      "pertanyaan": "Sebutkan jenis kain",
      "anggota": [
-      "KATUN",
-      "SUTRA",
-      "BATIK",
-      "DENIM",
-      "LINEN",
-      "SATIN",
-      "WOL",
-      "RAYON",
-      "SONGKET",
-      "TENUN",
-      "LURIK",
-      "BROKAT"
+      {
+       "kata": "KATUN",
+       "clue": "kain lembut dari serat kapas"
+      },
+      {
+       "kata": "SUTRA",
+       "clue": "kain halus dari kepompong ulat"
+      },
+      {
+       "kata": "BATIK",
+       "clue": "kain bermotif digambar memakai lilin panas"
+      },
+      {
+       "kata": "DENIM",
+       "clue": "kain tebal bahan celana jins"
+      },
+      {
+       "kata": "LINEN",
+       "clue": "kain dari serat tanaman rami"
+      },
+      {
+       "kata": "SATIN",
+       "clue": "kain licin berkilau permukaan halus"
+      },
+      {
+       "kata": "WOL",
+       "clue": "kain hangat dari bulu domba"
+      },
+      {
+       "kata": "RAYON",
+       "clue": "kain lembut dari serat buatan"
+      },
+      {
+       "kata": "SONGKET",
+       "clue": "kain tenun benang emas mengilap"
+      },
+      {
+       "kata": "TENUN",
+       "clue": "kain dibuat dengan menyilangkan benang"
+      },
+      {
+       "kata": "LURIK",
+       "clue": "kain bergaris tradisional khas Jawa"
+      },
+      {
+       "kata": "BROKAT",
+       "clue": "kain bermotif timbul benang emas perak"
+      }
      ]
     },
     {
@@ -1171,18 +3256,54 @@
      "nama": "Benda di Tas",
      "pertanyaan": "Sebutkan benda di tas",
      "anggota": [
-      "DOMPET",
-      "PONSEL",
-      "KUNCI",
-      "TISU",
-      "PULPEN",
-      "BUKU",
-      "BOTOL",
-      "PAYUNG",
-      "SIKAT",
-      "CERMIN",
-      "UANG",
-      "KARTU"
+      {
+       "kata": "DOMPET",
+       "clue": "wadah kecil penyimpan uang tunai"
+      },
+      {
+       "kata": "PONSEL",
+       "clue": "gawai genggam layar sentuh untuk internet"
+      },
+      {
+       "kata": "KUNCI",
+       "clue": "alat membuka gembok dan pintu"
+      },
+      {
+       "kata": "TISU",
+       "clue": "kertas lembut untuk mengelap wajah"
+      },
+      {
+       "kata": "PULPEN",
+       "clue": "alat tulis berisi tinta"
+      },
+      {
+       "kata": "BUKU",
+       "clue": "lembaran kertas terjilid untuk dibaca"
+      },
+      {
+       "kata": "BOTOL",
+       "clue": "wadah air minum dibawa bepergian"
+      },
+      {
+       "kata": "PAYUNG",
+       "clue": "pelindung dari hujan dan panas matahari"
+      },
+      {
+       "kata": "SIKAT",
+       "clue": "alat merapikan rambut atau membersihkan gigi"
+      },
+      {
+       "kata": "CERMIN",
+       "clue": "benda memantulkan bayangan wajah kita"
+      },
+      {
+       "kata": "UANG",
+       "clue": "alat pembayaran untuk membeli barang"
+      },
+      {
+       "kata": "KARTU",
+       "clue": "lembaran kecil berisi identitas atau pembayaran"
+      }
      ]
     }
    ]
@@ -1197,18 +3318,54 @@
      "nama": "Peralatan Elektronik",
      "pertanyaan": "Sebutkan peralatan elektronik",
      "anggota": [
-      "PONSEL",
-      "LAPTOP",
-      "KOMPUTER",
-      "TABLET",
-      "KAMERA",
-      "TELEVISI",
-      "RADIO",
-      "PRINTER",
-      "DRONE",
-      "KONSOL",
-      "HEADPHONE",
-      "SPEAKER"
+      {
+       "kata": "PONSEL",
+       "clue": "gawai pribadi untuk pesan dan internet"
+      },
+      {
+       "kata": "LAPTOP",
+       "clue": "komputer jinjing bisa dilipat dibawa"
+      },
+      {
+       "kata": "KOMPUTER",
+       "clue": "mesin elektronik pengolah data dan program"
+      },
+      {
+       "kata": "TABLET",
+       "clue": "komputer layar sentuh lebih besar dari ponsel"
+      },
+      {
+       "kata": "KAMERA",
+       "clue": "alat untuk memotret dan merekam video"
+      },
+      {
+       "kata": "TELEVISI",
+       "clue": "layar penampil siaran acara dan film"
+      },
+      {
+       "kata": "RADIO",
+       "clue": "alat penerima siaran suara tanpa gambar"
+      },
+      {
+       "kata": "PRINTER",
+       "clue": "mesin mencetak dokumen dari komputer"
+      },
+      {
+       "kata": "DRONE",
+       "clue": "pesawat kecil tanpa awak berkamera"
+      },
+      {
+       "kata": "KONSOL",
+       "clue": "perangkat khusus memainkan gim video"
+      },
+      {
+       "kata": "HEADPHONE",
+       "clue": "alat dengar musik menutup telinga"
+      },
+      {
+       "kata": "SPEAKER",
+       "clue": "alat pengeras suara musik dan pengumuman"
+      }
      ]
     },
     {
@@ -1216,18 +3373,54 @@
      "nama": "Aplikasi Populer",
      "pertanyaan": "Sebutkan aplikasi populer",
      "anggota": [
-      "WHATSAPP",
-      "INSTAGRAM",
-      "TIKTOK",
-      "YOUTUBE",
-      "FACEBOOK",
-      "TELEGRAM",
-      "SPOTIFY",
-      "NETFLIX",
-      "GOJEK",
-      "GRAB",
-      "TOKOPEDIA",
-      "SHOPEE"
+      {
+       "kata": "WHATSAPP",
+       "clue": "aplikasi kirim pesan dan telepon internet"
+      },
+      {
+       "kata": "INSTAGRAM",
+       "clue": "aplikasi berbagi foto dan video pendek"
+      },
+      {
+       "kata": "TIKTOK",
+       "clue": "aplikasi video pendek dan siaran langsung"
+      },
+      {
+       "kata": "YOUTUBE",
+       "clue": "situs menonton dan mengunggah video panjang"
+      },
+      {
+       "kata": "FACEBOOK",
+       "clue": "media sosial untuk berteman dan berbagi"
+      },
+      {
+       "kata": "TELEGRAM",
+       "clue": "aplikasi pesan dengan grup sangat besar"
+      },
+      {
+       "kata": "SPOTIFY",
+       "clue": "aplikasi mendengarkan musik dan podcast"
+      },
+      {
+       "kata": "NETFLIX",
+       "clue": "layanan menonton film dan serial daring"
+      },
+      {
+       "kata": "GOJEK",
+       "clue": "aplikasi transportasi daring asal Indonesia hijau"
+      },
+      {
+       "kata": "GRAB",
+       "clue": "aplikasi transportasi dan pesan makanan daring"
+      },
+      {
+       "kata": "TOKOPEDIA",
+       "clue": "lokapasar belanja daring asal Indonesia"
+      },
+      {
+       "kata": "SHOPEE",
+       "clue": "lokapasar belanja daring terkenal promo ongkir"
+      }
      ]
     },
     {
@@ -1235,18 +3428,54 @@
      "nama": "Tempat Umum",
      "pertanyaan": "Sebutkan tempat umum",
      "anggota": [
-      "PASAR",
-      "SEKOLAH",
-      "MASJID",
-      "GEREJA",
-      "VIHARA",
-      "PURA",
-      "BANDARA",
-      "STASIUN",
-      "PELABUHAN",
-      "TERMINAL",
-      "MUSEUM",
-      "PERPUSTAKAAN"
+      {
+       "kata": "PASAR",
+       "clue": "tempat jual beli kebutuhan sehari hari"
+      },
+      {
+       "kata": "SEKOLAH",
+       "clue": "tempat anak belajar bersama guru"
+      },
+      {
+       "kata": "MASJID",
+       "clue": "tempat ibadah umat Islam berjamaah"
+      },
+      {
+       "kata": "GEREJA",
+       "clue": "tempat ibadah umat Kristen dan Katolik"
+      },
+      {
+       "kata": "VIHARA",
+       "clue": "tempat ibadah umat Buddha"
+      },
+      {
+       "kata": "PURA",
+       "clue": "tempat ibadah umat Hindu Bali"
+      },
+      {
+       "kata": "BANDARA",
+       "clue": "tempat pesawat lepas landas mendarat"
+      },
+      {
+       "kata": "STASIUN",
+       "clue": "tempat kereta berhenti menaikkan penumpang"
+      },
+      {
+       "kata": "PELABUHAN",
+       "clue": "tempat kapal bersandar memuat penumpang barang"
+      },
+      {
+       "kata": "TERMINAL",
+       "clue": "tempat bus berhenti menaikkan penumpang"
+      },
+      {
+       "kata": "MUSEUM",
+       "clue": "tempat menyimpan benda bersejarah untuk dipamerkan"
+      },
+      {
+       "kata": "PERPUSTAKAAN",
+       "clue": "tempat meminjam dan membaca banyak buku"
+      }
      ]
     },
     {
@@ -1254,18 +3483,54 @@
      "nama": "Negara di Asia",
      "pertanyaan": "Sebutkan negara di asia",
      "anggota": [
-      "INDONESIA",
-      "JEPANG",
-      "KOREA",
-      "CHINA",
-      "INDIA",
-      "THAILAND",
-      "VIETNAM",
-      "MALAYSIA",
-      "FILIPINA",
-      "SINGAPURA",
-      "KAMBOJA",
-      "NEPAL"
+      {
+       "kata": "INDONESIA",
+       "clue": "negara kepulauan beribu kota Jakarta"
+      },
+      {
+       "kata": "JEPANG",
+       "clue": "negara Sakura penghasil anime dan manga"
+      },
+      {
+       "kata": "KOREA",
+       "clue": "negara asal musik Kpop dan drakor"
+      },
+      {
+       "kata": "CHINA",
+       "clue": "negara Tembok Besar beribu kota Beijing"
+      },
+      {
+       "kata": "INDIA",
+       "clue": "negara asal Bollywood beribu kota New Delhi"
+      },
+      {
+       "kata": "THAILAND",
+       "clue": "negara Gajah Putih beribu kota Bangkok"
+      },
+      {
+       "kata": "VIETNAM",
+       "clue": "negara beribu kota Hanoi di Asia Tenggara"
+      },
+      {
+       "kata": "MALAYSIA",
+       "clue": "negara tetangga beribu kota Kuala Lumpur"
+      },
+      {
+       "kata": "FILIPINA",
+       "clue": "negara kepulauan beribu kota Manila"
+      },
+      {
+       "kata": "SINGAPURA",
+       "clue": "negara kota kecil berpatung Merlion"
+      },
+      {
+       "kata": "KAMBOJA",
+       "clue": "negara Angkor Wat beribu kota Phnom Penh"
+      },
+      {
+       "kata": "NEPAL",
+       "clue": "negara Himalaya beribu kota Kathmandu"
+      }
      ]
     },
     {
@@ -1273,18 +3538,54 @@
      "nama": "Negara di Eropa",
      "pertanyaan": "Sebutkan negara di eropa",
      "anggota": [
-      "PRANCIS",
-      "JERMAN",
-      "ITALIA",
-      "SPANYOL",
-      "PORTUGAL",
-      "BELANDA",
-      "BELGIA",
-      "SWISS",
-      "AUSTRIA",
-      "POLANDIA",
-      "YUNANI",
-      "SWEDIA"
+      {
+       "kata": "PRANCIS",
+       "clue": "negara Menara Eiffel beribu kota Paris"
+      },
+      {
+       "kata": "JERMAN",
+       "clue": "negara beribu kota Berlin penghasil mobil"
+      },
+      {
+       "kata": "ITALIA",
+       "clue": "negara pasta pizza beribu kota Roma"
+      },
+      {
+       "kata": "SPANYOL",
+       "clue": "negara matador beribu kota Madrid"
+      },
+      {
+       "kata": "PORTUGAL",
+       "clue": "negara asal Cristiano Ronaldo di Eropa"
+      },
+      {
+       "kata": "BELANDA",
+       "clue": "negara kincir angin beribu kota Amsterdam"
+      },
+      {
+       "kata": "BELGIA",
+       "clue": "negara cokelat beribu kota Brussel"
+      },
+      {
+       "kata": "SWISS",
+       "clue": "negara pegunungan Alpen terkenal jam tangan"
+      },
+      {
+       "kata": "AUSTRIA",
+       "clue": "negara asal Mozart beribu kota Wina"
+      },
+      {
+       "kata": "POLANDIA",
+       "clue": "negara asal Lewandowski beribu kota Warsawa"
+      },
+      {
+       "kata": "YUNANI",
+       "clue": "negara asal Olimpiade beribu kota Athena"
+      },
+      {
+       "kata": "SWEDIA",
+       "clue": "negara asal IKEA beribu kota Stockholm"
+      }
      ]
     },
     {
@@ -1292,18 +3593,54 @@
      "nama": "Kota di Dunia",
      "pertanyaan": "Sebutkan kota di dunia",
      "anggota": [
-      "TOKYO",
-      "LONDON",
-      "PARIS",
-      "DUBAI",
-      "SINGAPURA",
-      "BANGKOK",
-      "SEOUL",
-      "BEIJING",
-      "SYDNEY",
-      "ROMA",
-      "MADRID",
-      "BERLIN"
+      {
+       "kata": "TOKYO",
+       "clue": "ibu kota Jepang dengan persimpangan Shibuya"
+      },
+      {
+       "kata": "LONDON",
+       "clue": "ibu kota Inggris menara jam Big Ben"
+      },
+      {
+       "kata": "PARIS",
+       "clue": "ibu kota Prancis menara Eiffel terkenal"
+      },
+      {
+       "kata": "DUBAI",
+       "clue": "kota menara Burj Khalifa di Emirat"
+      },
+      {
+       "kata": "SINGAPURA",
+       "clue": "kota negara Merlion dan Marina Bay"
+      },
+      {
+       "kata": "BANGKOK",
+       "clue": "ibu kota Thailand terkenal kuil Wat Arun"
+      },
+      {
+       "kata": "SEOUL",
+       "clue": "ibu kota Korea Selatan istana Gyeongbokgung"
+      },
+      {
+       "kata": "BEIJING",
+       "clue": "ibu kota China dekat Tembok Besar"
+      },
+      {
+       "kata": "SYDNEY",
+       "clue": "kota opera house terkenal di Australia"
+      },
+      {
+       "kata": "ROMA",
+       "clue": "ibu kota Italia kota Koloseum kuno"
+      },
+      {
+       "kata": "MADRID",
+       "clue": "ibu kota Spanyol markas klub Real"
+      },
+      {
+       "kata": "BERLIN",
+       "clue": "ibu kota Jerman gerbang Brandenburg terkenal"
+      }
      ]
     }
    ]
@@ -1318,18 +3655,54 @@
      "nama": "Bentuk Geometri",
      "pertanyaan": "Sebutkan bentuk geometri",
      "anggota": [
-      "LINGKARAN",
-      "SEGITIGA",
-      "PERSEGI",
-      "OVAL",
-      "TRAPESIUM",
-      "TABUNG",
-      "BOLA",
-      "KUBUS",
-      "BALOK",
-      "KERUCUT",
-      "ELIPS",
-      "PRISMA"
+      {
+       "kata": "LINGKARAN",
+       "clue": "bentuk bulat tanpa sudut sama sekali"
+      },
+      {
+       "kata": "SEGITIGA",
+       "clue": "bentuk mirip gunung dengan alas datar"
+      },
+      {
+       "kata": "PERSEGI",
+       "clue": "bangun datar empat sisi sama panjang"
+      },
+      {
+       "kata": "OVAL",
+       "clue": "bentuk bulat lonjong mirip telur"
+      },
+      {
+       "kata": "TRAPESIUM",
+       "clue": "bangun datar sepasang sisi sejajar"
+      },
+      {
+       "kata": "TABUNG",
+       "clue": "bangun ruang mirip kaleng susu"
+      },
+      {
+       "kata": "BOLA",
+       "clue": "bangun ruang bulat sempurna tanpa sudut"
+      },
+      {
+       "kata": "KUBUS",
+       "clue": "bangun ruang mirip dadu bersisi sama"
+      },
+      {
+       "kata": "BALOK",
+       "clue": "bangun ruang mirip bata memanjang"
+      },
+      {
+       "kata": "KERUCUT",
+       "clue": "bangun ruang mirip topi ulang tahun"
+      },
+      {
+       "kata": "ELIPS",
+       "clue": "bentuk lonjong mirip orbit planet"
+      },
+      {
+       "kata": "PRISMA",
+       "clue": "bangun ruang sisi tegaknya persegi panjang"
+      }
      ]
     },
     {
@@ -1337,18 +3710,54 @@
      "nama": "Warna",
      "pertanyaan": "Sebutkan warna",
      "anggota": [
-      "MERAH",
-      "KUNING",
-      "BIRU",
-      "HIJAU",
-      "JINGGA",
-      "UNGU",
-      "HITAM",
-      "PUTIH",
-      "COKLAT",
-      "PINK",
-      "ABU-ABU",
-      "EMAS"
+      {
+       "kata": "MERAH",
+       "clue": "warna cabai matang dan darah"
+      },
+      {
+       "kata": "KUNING",
+       "clue": "warna kunyit dan pisang matang"
+      },
+      {
+       "kata": "BIRU",
+       "clue": "warna langit cerah dan laut"
+      },
+      {
+       "kata": "HIJAU",
+       "clue": "warna daun segar dan rumput"
+      },
+      {
+       "kata": "JINGGA",
+       "clue": "warna oranye seperti buah jeruk matang"
+      },
+      {
+       "kata": "UNGU",
+       "clue": "warna terong dan bunga lavender"
+      },
+      {
+       "kata": "HITAM",
+       "clue": "warna arang dan malam gelap"
+      },
+      {
+       "kata": "PUTIH",
+       "clue": "warna salju dan kapas bersih"
+      },
+      {
+       "kata": "COKLAT",
+       "clue": "warna tanah dan biji kakao"
+      },
+      {
+       "kata": "PINK",
+       "clue": "warna merah muda bunga sakura"
+      },
+      {
+       "kata": "ABU-ABU",
+       "clue": "warna campuran hitam dan putih"
+      },
+      {
+       "kata": "EMAS",
+       "clue": "warna kuning mengilap seperti logam mulia"
+      }
      ]
     },
     {
@@ -1356,18 +3765,54 @@
      "nama": "Rasa dan Tekstur Makanan",
      "pertanyaan": "Sebutkan rasa dan tekstur makanan",
      "anggota": [
-      "MANIS",
-      "ASIN",
-      "ASAM",
-      "PAHIT",
-      "PEDAS",
-      "GURIH",
-      "RENYAH",
-      "LEMBUT",
-      "KENYAL",
-      "SEPAT",
-      "HAMBAR",
-      "SEGAR"
+      {
+       "kata": "MANIS",
+       "clue": "rasa gula dan madu asli"
+      },
+      {
+       "kata": "ASIN",
+       "clue": "rasa garam pada makanan laut"
+      },
+      {
+       "kata": "ASAM",
+       "clue": "rasa jeruk nipis dan cuka"
+      },
+      {
+       "kata": "PAHIT",
+       "clue": "rasa kopi tanpa gula sama sekali"
+      },
+      {
+       "kata": "PEDAS",
+       "clue": "rasa cabai membuat lidah terbakar"
+      },
+      {
+       "kata": "GURIH",
+       "clue": "rasa kaldu ayam dan keju"
+      },
+      {
+       "kata": "RENYAH",
+       "clue": "tekstur kerupuk saat digigit berbunyi"
+      },
+      {
+       "kata": "LEMBUT",
+       "clue": "tekstur puding mudah hancur di mulut"
+      },
+      {
+       "kata": "KENYAL",
+       "clue": "tekstur bakso dan permen karet"
+      },
+      {
+       "kata": "SEPAT",
+       "clue": "rasa buah salak muda di lidah"
+      },
+      {
+       "kata": "HAMBAR",
+       "clue": "rasa makanan kurang garam dan bumbu"
+      },
+      {
+       "kata": "SEGAR",
+       "clue": "rasa minuman dingin menghilangkan dahaga"
+      }
      ]
     },
     {
@@ -1375,18 +3820,54 @@
      "nama": "Sifat Manusia",
      "pertanyaan": "Sebutkan sifat manusia",
      "anggota": [
-      "JUJUR",
-      "RAJIN",
-      "SABAR",
-      "RAMAH",
-      "PEMBERANI",
-      "PEMALU",
-      "SOMBONG",
-      "PELIT",
-      "DERMAWAN",
-      "CERDAS",
-      "LUCU",
-      "GALAK"
+      {
+       "kata": "JUJUR",
+       "clue": "selalu berkata benar tidak berbohong"
+      },
+      {
+       "kata": "RAJIN",
+       "clue": "suka bekerja keras dan tekun belajar"
+      },
+      {
+       "kata": "SABAR",
+       "clue": "tenang menunggu tanpa mudah marah"
+      },
+      {
+       "kata": "RAMAH",
+       "clue": "suka menyapa dan tersenyum pada orang"
+      },
+      {
+       "kata": "PEMBERANI",
+       "clue": "tidak takut menghadapi bahaya besar"
+      },
+      {
+       "kata": "PEMALU",
+       "clue": "enggan tampil di depan banyak orang"
+      },
+      {
+       "kata": "SOMBONG",
+       "clue": "merasa diri paling hebat dari orang lain"
+      },
+      {
+       "kata": "PELIT",
+       "clue": "enggan berbagi uang kepada orang lain"
+      },
+      {
+       "kata": "DERMAWAN",
+       "clue": "suka memberi bantuan kepada orang lain"
+      },
+      {
+       "kata": "CERDAS",
+       "clue": "cepat memahami pelajaran dan memecahkan masalah"
+      },
+      {
+       "kata": "LUCU",
+       "clue": "membuat orang tertawa karena tingkahnya"
+      },
+      {
+       "kata": "GALAK",
+       "clue": "mudah marah dan suka membentak"
+      }
      ]
     },
     {
@@ -1394,18 +3875,54 @@
      "nama": "Sifat Benda",
      "pertanyaan": "Sebutkan sifat benda",
      "anggota": [
-      "BESAR",
-      "KECIL",
-      "PANJANG",
-      "PENDEK",
-      "TINGGI",
-      "RENDAH",
-      "BERAT",
-      "RINGAN",
-      "KERAS",
-      "LUNAK",
-      "KASAR",
-      "HALUS"
+      {
+       "kata": "BESAR",
+       "clue": "lawan kecil berukuran sangat luas"
+      },
+      {
+       "kata": "KECIL",
+       "clue": "lawan besar berukuran sangat mini"
+      },
+      {
+       "kata": "PANJANG",
+       "clue": "lawan pendek jarak ujungnya jauh"
+      },
+      {
+       "kata": "PENDEK",
+       "clue": "lawan panjang jarak ujungnya dekat"
+      },
+      {
+       "kata": "TINGGI",
+       "clue": "lawan rendah menjulang ke atas"
+      },
+      {
+       "kata": "RENDAH",
+       "clue": "lawan tinggi dekat dengan tanah"
+      },
+      {
+       "kata": "BERAT",
+       "clue": "lawan ringan sulit diangkat tangan"
+      },
+      {
+       "kata": "RINGAN",
+       "clue": "lawan berat mudah diangkat tangan"
+      },
+      {
+       "kata": "KERAS",
+       "clue": "lawan lunak tidak mudah ditekan"
+      },
+      {
+       "kata": "LUNAK",
+       "clue": "lawan keras mudah berubah bentuk ditekan"
+      },
+      {
+       "kata": "KASAR",
+       "clue": "lawan halus permukaan terasa tidak rata"
+      },
+      {
+       "kata": "HALUS",
+       "clue": "lawan kasar permukaan terasa sangat lembut"
+      }
      ]
     },
     {
@@ -1413,22 +3930,58 @@
      "nama": "Kondisi Benda",
      "pertanyaan": "Sebutkan kondisi benda",
      "anggota": [
-      "BASAH",
-      "KERING",
-      "PANAS",
-      "DINGIN",
-      "BARU",
-      "LAMA",
-      "RUSAK",
-      "UTUH",
-      "BERSIH",
-      "KOTOR",
-      "WANGI",
-      "BUSUK"
+      {
+       "kata": "BASAH",
+       "clue": "terkena air lawan kering"
+      },
+      {
+       "kata": "KERING",
+       "clue": "tidak terkena air lawan basah"
+      },
+      {
+       "kata": "PANAS",
+       "clue": "lawan dingin suhu sangat tinggi"
+      },
+      {
+       "kata": "DINGIN",
+       "clue": "lawan panas suhu sangat rendah"
+      },
+      {
+       "kata": "BARU",
+       "clue": "lawan lama belum pernah dipakai"
+      },
+      {
+       "kata": "LAMA",
+       "clue": "lawan baru sudah bertahun tahun dipakai"
+      },
+      {
+       "kata": "RUSAK",
+       "clue": "tidak bisa berfungsi seperti semula"
+      },
+      {
+       "kata": "UTUH",
+       "clue": "lengkap tidak ada bagian hilang"
+      },
+      {
+       "kata": "BERSIH",
+       "clue": "lawan kotor bebas dari debu"
+      },
+      {
+       "kata": "KOTOR",
+       "clue": "lawan bersih penuh debu dan noda"
+      },
+      {
+       "kata": "WANGI",
+       "clue": "berbau harum menyenangkan hidung kita"
+      },
+      {
+       "kata": "BUSUK",
+       "clue": "bau menyengat dari makanan basi"
+      }
      ]
     }
    ]
   }
  ],
- "versi": "2026-12-16-1"
+ "versi": "2026-12-16-3"
 }
