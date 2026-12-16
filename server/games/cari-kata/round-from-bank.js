@@ -94,11 +94,18 @@ async function generateNewRound(level = 2) {
   for (const tryLevel of levelsToTry) {
     const tryConfig = LEVEL_CONFIG[tryLevel];
 
+    const triedIds = [];
     for (let i = 0; i < MAX_BANK_ATTEMPTS; i++) {
-      const group = pickFallbackGroup(usedIds, tryConfig.minWords);
+      const group = pickFallbackGroup([...usedIds, ...triedIds], tryConfig.minWords);
       if (!group) break;
+      triedIds.push(group.id);
 
-      const placement = placeWithFallbackDrop(group.words, {
+      // Saring di depan: kata lebih panjang dari grid tidak akan muat,
+      // jangan dibuang acak saat penempatan.
+      const words = group.words.filter(w => w.length >= 3 && w.length <= tryConfig.size);
+      if (words.length < tryConfig.minWords) continue;
+
+      const placement = placeWithFallbackDrop(words, {
         size: tryConfig.size,
         minWords: tryConfig.minWords,
         directions: tryConfig.directions

@@ -115,14 +115,23 @@ function pickFamily100(usedIds = []) {
   };
 }
 
+// Kata untuk grid: huruf saja. Tanda hubung/spasi dibuang supaya tidak
+// ada sel "-" di grid (LUMBA-LUMBA -> LUMBALUMBA). Pencocokan jawaban
+// chat juga menormalkan dengan cara yang sama, jadi penonton boleh
+// mengetik dengan atau tanpa tanda hubung.
+function kataGrid(kata) {
+  return String(kata).toUpperCase().replace(/[^A-Z]/g, '');
+}
+
 // Cari Kata / TTS Tema: { id, theme, words }
 function pickTema(usedIds = [], minWords = 0) {
   const turunan = pickTurunan(usedIds, minWords);
   if (!turunan) return null;
+  const words = [...new Set(turunan.anggota.map(a => kataGrid(a.kata)).filter(w => w.length >= 3))];
   return {
     id: turunan.id,
     theme: turunan.nama,
-    words: turunan.anggota.map(a => a.kata)
+    words
   };
 }
 
@@ -132,7 +141,7 @@ function pickTema(usedIds = [], minWords = 0) {
 function getAllWords() {
   const kata = new Set();
   for (const turunan of getAllTurunan()) {
-    for (const a of turunan.anggota) kata.add(a.kata.toUpperCase());
+    for (const a of turunan.anggota) { const w = kataGrid(a.kata); if (w.length >= 3) kata.add(w); }
   }
   return [...kata];
 }
