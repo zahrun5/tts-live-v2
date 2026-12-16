@@ -1,11 +1,12 @@
 /**
- * Pembuat ronde TTS dari bank lokal.
+ * Pembuat ronde TTS dari bank pohon.
  *
  * Menggantikan ai-question-generator.js yang dicabut permanen: tidak
- * ada lagi pool kata karangan AI. Ronde hanya dibangun dari grup bank
- * lokal (fallback-manager) kalau nanti diisi kurasi manual; selama
- * bank kosong, kembalikan { success: false, error } yang rapi --
- * game istirahat, rotasi melewatinya.
+ * ada lagi pool kata karangan AI. Ronde dibangun dari satu turunan
+ * bank pohon bersama (lewat fallback-manager) dengan petunjuk khusus
+ * per kata hasil kurasi manual; kalau tidak ada grup yang cocok,
+ * kembalikan { success: false, error } yang rapi -- game istirahat,
+ * rotasi melewatinya.
  */
 
 const fs = require('fs');
