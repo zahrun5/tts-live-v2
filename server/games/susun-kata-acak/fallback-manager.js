@@ -1,39 +1,29 @@
 /**
- * Fallback Manager - Susun Kata Acak
+ * Fallback Manager - Susun Kata Acak (adaptor bank pohon)
  *
- * Bank lama game ini sudah dihapus dan AI worker/generator dicabut
- * permanen. Manager ini hanya membaca bank lokal (folder fallback/)
- * kalau nanti diisi kurasi manual; selama folder/file tidak ada,
- * semua fungsi aman: pick mengembalikan null, daftar kosong, total 0.
- * Simpan otomatis dari runtime dimatikan (bank hanya diisi manual).
+ * Sumber kata: bank pohon bersama (server/games/bank-pohon), diratakan
+ * lewat getAllWords(). Huruf Hilang ikut hidup karena game itu membaca
+ * loadWordbank() dari word-bank.js, yang membaca manager ini.
+ *
+ * Saringan kesulitan: hanya kata 4-8 huruf. Kata 3 huruf terlalu ambigu
+ * kalau diacak/dibolongin, kata 9+ huruf bikin penonton turun (keluhan
+ * live pemilik). Kata bertanda hubung sudah dinormalkan loader jadi
+ * huruf saja (LUMBA-LUMBA -> LUMBALUMBA, 10 huruf, ikut tersaring keluar).
+ *
+ * Bank lama dan AI worker sudah dicabut permanen. Simpan otomatis dari
+ * runtime dimatikan: bank hanya diisi kurasi manual di bank pohon.
+ * Ekspor dipertahankan sama seperti sebelumnya.
  */
 
-const fs = require('fs');
-const path = require('path');
+const { getAllWords } = require('../bank-pohon/loader');
 
-const FALLBACK_DIR = path.join(__dirname, 'fallback');
-
-function readBankFiles() {
-  let files = [];
-  try {
-    files = fs.readdirSync(FALLBACK_DIR).filter(f => f.endsWith('.json')).sort();
-  } catch (e) {
-    return []; // folder bank belum ada = stok kosong, bukan error
-  }
-  let all = [];
-  for (const file of files) {
-    try {
-      const data = JSON.parse(fs.readFileSync(path.join(FALLBACK_DIR, file), 'utf8'));
-      if (Array.isArray(data)) all = all.concat(data);
-    } catch (e) {
-      console.error(`Gagal baca fallback file ${file}:`, e.message);
-    }
-  }
-  return all;
-}
+const MIN_LEN = 4;
+const MAX_LEN = 8;
 
 function getAllFallbackWords() {
-  return readBankFiles().filter(w => typeof w === 'string');
+  return getAllWords().filter(
+    w => /^[A-Z]+$/.test(w) && w.length >= MIN_LEN && w.length <= MAX_LEN
+  );
 }
 
 function saveFallbackWord() {
