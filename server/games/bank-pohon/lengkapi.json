@@ -821,5 +821,623 @@
       "wartawan",
       "jurnalis"
     ]
+  },
+  {
+    "sentence": "____ adalah ibu kota provinsi Jawa Barat.",
+    "answers": [
+      "Bandung"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota provinsi Jawa Timur.",
+    "answers": [
+      "Surabaya"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota provinsi Sumatra Utara.",
+    "answers": [
+      "Medan"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota provinsi Sulawesi Selatan.",
+    "answers": [
+      "Makassar"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota provinsi Kalimantan Timur.",
+    "answers": [
+      "Samarinda"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota negara Jepang.",
+    "answers": [
+      "Tokyo"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota negara Prancis.",
+    "answers": [
+      "Paris"
+    ]
+  },
+  {
+    "sentence": "____ adalah ibu kota negara Australia.",
+    "answers": [
+      "Canberra"
+    ]
+  },
+  {
+    "sentence": "____ adalah planet terdekat kedua dari Matahari.",
+    "answers": [
+      "Venus"
+    ]
+  },
+  {
+    "sentence": "____ adalah planet yang dikenal sebagai planet cincin.",
+    "answers": [
+      "Saturnus"
+    ]
+  },
+  {
+    "sentence": "____ adalah hewan berkantung pemakan daun eukaliptus dari Australia.",
+    "answers": [
+      "koala"
+    ]
+  },
+  {
+    "sentence": "____ adalah burung besar dari Australia yang tidak bisa terbang.",
+    "answers": [
+      "emu"
+    ]
+  },
+  {
+    "sentence": "____ adalah hewan mamalia berparuh bebek dari Australia.",
+    "answers": [
+      "platipus"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk mengukur berat benda.",
+    "answers": [
+      "timbangan"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk memotong kertas dan kain.",
+    "answers": [
+      "gunting"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk menjahit kain dengan benang.",
+    "answers": [
+      "jarum"
+    ]
+  },
+  {
+    "sentence": "____ adalah alat untuk mengukur panjang benda.",
+    "answers": [
+      "penggaris",
+      "meteran"
+    ]
+  },
+  {
+    "sentence": "____ adalah organ tubuh yang menyaring darah dan menghasilkan urine.",
+    "answers": [
+      "ginjal"
+    ]
+  },
+  {
+    "sentence": "____ adalah organ tubuh tempat udara masuk dan oksigen diambil.",
+    "answers": [
+      "paru-paru"
+    ]
+  },
+  {
+    "sentence": "____ adalah bagian tumbuhan yang menjadi tempat biji dan bakal buah.",
+    "answers": [
+      "bunga"
+    ]
+  },
+  {
+    "sentence": "____ adalah kendaraan yang mengantar astronaut ke luar angkasa.",
+    "answers": [
+      "roket"
+    ]
+  },
+  {
+    "sentence": "____ adalah warna campuran merah dan biru.",
+    "answers": [
+      "ungu"
+    ]
+  },
+  {
+    "sentence": "____ adalah warna campuran merah dan kuning.",
+    "answers": [
+      "jingga",
+      "oranye"
+    ]
+  },
+  {
+    "sentence": "____ adalah bentuk bangun datar yang memiliki lima sisi.",
+    "answers": [
+      "segilima"
+    ]
+  },
+  {
+    "sentence": "____ adalah hasil dari empat ditambah lima.",
+    "answers": [
+      "sembilan"
+    ]
+  },
+  {
+    "sentence": "____ adalah hasil dari dua puluh dikurangi sembilan.",
+    "answers": [
+      "sebelas"
+    ]
+  },
+  {
+    "sentence": "____ adalah mata uang resmi Malaysia.",
+    "answers": [
+      "ringgit"
+    ]
+  },
+  {
+    "sentence": "____ adalah mata uang resmi Thailand.",
+    "answers": [
+      "baht"
+    ]
+  },
+  {
+    "sentence": "____ adalah mata uang resmi Amerika Serikat.",
+    "answers": [
+      "dolar"
+    ]
+  },
+  {
+    "sentence": "____ adalah hari setelah Rabu.",
+    "answers": [
+      "Kamis"
+    ]
+  },
+  {
+    "sentence": "____ adalah bulan kedua dalam satu tahun.",
+    "answers": [
+      "Februari"
+    ]
+  },
+  {
+    "sentence": "____ adalah bulan yang memiliki hari kemerdekaan Indonesia.",
+    "answers": [
+      "Agustus"
+    ]
+  },
+  {
+    "sentence": "____ adalah benua terkecil di dunia.",
+    "answers": [
+      "Australia"
+    ]
+  },
+  {
+    "sentence": "____ adalah samudra di sebelah barat Indonesia.",
+    "answers": [
+      "Hindia"
+    ]
+  },
+  {
+    "sentence": "Petani membajak ____ dengan traktor sebelum menanam padi.",
+    "answers": [
+      "sawah"
+    ]
+  },
+  {
+    "sentence": "Kita memakai ____ di kepala agar terlindung dari panas matahari.",
+    "answers": [
+      "topi"
+    ]
+  },
+  {
+    "sentence": "Ibu menyimpan uang di dalam ____ yang dibawa di tas.",
+    "answers": [
+      "dompet"
+    ]
+  },
+  {
+    "sentence": "Siswa mengerjakan soal dengan ____ agar tulisan dapat dihapus.",
+    "answers": [
+      "pensil"
+    ]
+  },
+  {
+    "sentence": "Ayah mengendarai ____ ke kantor setiap pagi.",
+    "answers": [
+      "motor",
+      "mobil"
+    ]
+  },
+  {
+    "sentence": "Nelayan menangkap ikan dengan ____ dari perahunya.",
+    "answers": [
+      "jala",
+      "pancing"
+    ]
+  },
+  {
+    "sentence": "Kita menyikat ____ dua kali sehari agar tidak berlubang.",
+    "answers": [
+      "gigi"
+    ]
+  },
+  {
+    "sentence": "Adik minum susu dari ____ sebelum tidur.",
+    "answers": [
+      "gelas"
+    ]
+  },
+  {
+    "sentence": "Kakak membaca ____ cerita sebelum tidur malam.",
+    "answers": [
+      "buku"
+    ]
+  },
+  {
+    "sentence": "Petugas memadamkan ____ dengan air dan busa khusus.",
+    "answers": [
+      "api",
+      "kebakaran"
+    ]
+  },
+  {
+    "sentence": "Penumpang menunggu kereta di ____ sambil membawa koper.",
+    "answers": [
+      "stasiun",
+      "peron"
+    ]
+  },
+  {
+    "sentence": "Dokter memberi ____ kepada pasien agar cepat sembuh.",
+    "answers": [
+      "obat"
+    ]
+  },
+  {
+    "sentence": "Kita mencuci pakaian kotor dengan ____ dan air bersih.",
+    "answers": [
+      "deterjen",
+      "sabun"
+    ]
+  },
+  {
+    "sentence": "Burung membuat ____ di dahan pohon untuk bertelur.",
+    "answers": [
+      "sarang"
+    ]
+  },
+  {
+    "sentence": "Lebah mengumpulkan ____ dari bunga untuk membuat madu.",
+    "answers": [
+      "nektar"
+    ]
+  },
+  {
+    "sentence": "Kucing menangkap ____ yang bersembunyi di dapur.",
+    "answers": [
+      "tikus"
+    ]
+  },
+  {
+    "sentence": "Sapi memakan ____ hijau di padang luas.",
+    "answers": [
+      "rumput"
+    ]
+  },
+  {
+    "sentence": "Ibu memasak nasi menggunakan ____ listrik di dapur.",
+    "answers": [
+      "penanak"
+    ]
+  },
+  {
+    "sentence": "Kita membuka ____ dengan kunci sebelum masuk rumah.",
+    "answers": [
+      "pintu"
+    ]
+  },
+  {
+    "sentence": "Siswa berbaris di ____ sekolah setiap Senin pagi.",
+    "answers": [
+      "halaman",
+      "lapangan"
+    ]
+  },
+  {
+    "sentence": "Penjual menimbang ____ menggunakan timbangan digital.",
+    "answers": [
+      "beras",
+      "gula"
+    ]
+  },
+  {
+    "sentence": "Ayah memaku papan dengan ____ dan paku besi.",
+    "answers": [
+      "palu"
+    ]
+  },
+  {
+    "sentence": "Kakak mengecat ____ kamar dengan warna biru muda.",
+    "answers": [
+      "dinding",
+      "tembok"
+    ]
+  },
+  {
+    "sentence": "Adik bermain ____ di taman bersama teman-temannya.",
+    "answers": [
+      "bola",
+      "layangan"
+    ]
+  },
+  {
+    "sentence": "Kita memakai ____ saat naik motor agar kepala aman.",
+    "answers": [
+      "helm"
+    ]
+  },
+  {
+    "sentence": "Guru menghapus tulisan di ____ setelah pelajaran selesai.",
+    "answers": [
+      "papan"
+    ]
+  },
+  {
+    "sentence": "Ibu menjemur pakaian basah di bawah sinar ____ yang terik.",
+    "answers": [
+      "matahari"
+    ]
+  },
+  {
+    "sentence": "Petani memanen ____ yang sudah menguning di sawah.",
+    "answers": [
+      "padi"
+    ]
+  },
+  {
+    "sentence": "Nenek merajut ____ dari benang wol berwarna merah.",
+    "answers": [
+      "syal",
+      "sweater"
+    ]
+  },
+  {
+    "sentence": "Kita membuang sampah ke ____ agar lingkungan bersih.",
+    "answers": [
+      "tong"
+    ]
+  },
+  {
+    "sentence": "Dokter memeriksa ____ darah pasien dengan alat khusus.",
+    "answers": [
+      "tekanan"
+    ]
+  },
+  {
+    "sentence": "Siswa membawa ____ berisi buku dan alat tulis.",
+    "answers": [
+      "tas",
+      "ransel"
+    ]
+  },
+  {
+    "sentence": "Kakak menyalakan ____ agar kamar tidak gelap.",
+    "answers": [
+      "lampu"
+    ]
+  },
+  {
+    "sentence": "Hewan yang bersuara embik dan suka memakan rumput adalah ____.",
+    "answers": [
+      "kambing"
+    ]
+  },
+  {
+    "sentence": "Hewan yang berkokok di pagi hari adalah ____.",
+    "answers": [
+      "ayam"
+    ]
+  },
+  {
+    "sentence": "Hewan yang menghasilkan telur dan berenang di kolam adalah ____.",
+    "answers": [
+      "bebek"
+    ]
+  },
+  {
+    "sentence": "Buah kuning melengkung yang disukai monyet adalah ____.",
+    "answers": [
+      "pisang"
+    ]
+  },
+  {
+    "sentence": "Buah hijau besar berduri lunak dan berbau khas adalah ____.",
+    "answers": [
+      "nangka"
+    ]
+  },
+  {
+    "sentence": "Buah hijau asam yang sering dibuat rujak adalah ____.",
+    "answers": [
+      "kedondong"
+    ]
+  },
+  {
+    "sentence": "Sayuran oranye panjang yang baik untuk mata adalah ____.",
+    "answers": [
+      "wortel"
+    ]
+  },
+  {
+    "sentence": "Sayuran hijau yang dibuat sayur bening dan kaya zat besi adalah ____.",
+    "answers": [
+      "bayam"
+    ]
+  },
+  {
+    "sentence": "Makanan khas Padang dari daging sapi berbumbu pekat adalah ____.",
+    "answers": [
+      "rendang"
+    ]
+  },
+  {
+    "sentence": "Makanan berkuah dengan bola daging dan mi adalah ____.",
+    "answers": [
+      "bakso"
+    ]
+  },
+  {
+    "sentence": "Minuman pahit dari biji sangrai yang membuat melek adalah ____.",
+    "answers": [
+      "kopi"
+    ]
+  },
+  {
+    "sentence": "Alat musik pukul dari kulit yang ditabuh dengan tangan adalah ____.",
+    "answers": [
+      "gendang",
+      "kendang"
+    ]
+  },
+  {
+    "sentence": "Alat musik tiup bambu khas Sunda adalah ____.",
+    "answers": [
+      "angklung"
+    ]
+  },
+  {
+    "sentence": "Olahraga menendang bola ke gawang lawan di lapangan kecil adalah ____.",
+    "answers": [
+      "futsal"
+    ]
+  },
+  {
+    "sentence": "Olahraga memukul kok melewati net adalah ____.",
+    "answers": [
+      "badminton",
+      "bulutangkis"
+    ]
+  },
+  {
+    "sentence": "Kendaraan terbang yang mengangkut penumpang antarnegara adalah ____.",
+    "answers": [
+      "pesawat"
+    ]
+  },
+  {
+    "sentence": "Kendaraan air besar yang mengangkut penumpang antarpulau adalah ____.",
+    "answers": [
+      "kapal",
+      "feri"
+    ]
+  },
+  {
+    "sentence": "Tempat orang berobat di tingkat kecamatan adalah ____.",
+    "answers": [
+      "puskesmas"
+    ]
+  },
+  {
+    "sentence": "Tempat siswa belajar dan bermain bersama guru adalah ____.",
+    "answers": [
+      "sekolah"
+    ]
+  },
+  {
+    "sentence": "Orang yang menjaga keamanan dan mengatur lalu lintas adalah ____.",
+    "answers": [
+      "polisi"
+    ]
+  },
+  {
+    "sentence": "Orang yang menanam padi di sawah adalah ____.",
+    "answers": [
+      "petani"
+    ]
+  },
+  {
+    "sentence": "Orang yang menangkap ikan di laut adalah ____.",
+    "answers": [
+      "nelayan"
+    ]
+  },
+  {
+    "sentence": "Benda langit yang bersinar di malam hari dan berubah bentuk adalah ____.",
+    "answers": [
+      "bulan"
+    ]
+  },
+  {
+    "sentence": "Benda yang dipakai untuk melihat waktu di pergelangan tangan adalah ____.",
+    "answers": [
+      "arloji",
+      "jam"
+    ]
+  },
+  {
+    "sentence": "Benda yang dipakai untuk menulis dengan tinta adalah ____.",
+    "answers": [
+      "pulpen",
+      "pena"
+    ]
+  },
+  {
+    "sentence": "Hari libur akhir pekan setelah Sabtu adalah ____.",
+    "answers": [
+      "Minggu"
+    ]
+  },
+  {
+    "sentence": "Bulan pertama setelah Desember adalah ____.",
+    "answers": [
+      "Januari"
+    ]
+  },
+  {
+    "sentence": "Warna daun yang segar pada umumnya adalah ____.",
+    "answers": [
+      "hijau"
+    ]
+  },
+  {
+    "sentence": "Warna langit cerah di siang hari adalah ____.",
+    "answers": [
+      "biru"
+    ]
+  },
+  {
+    "sentence": "Angka setelah sembilan adalah ____.",
+    "answers": [
+      "sepuluh"
+    ]
+  },
+  {
+    "sentence": "Angka sebelum lima adalah ____.",
+    "answers": [
+      "empat"
+    ]
+  },
+  {
+    "sentence": "Satu tahun terdiri dari dua belas ____.",
+    "answers": [
+      "bulan"
+    ]
+  },
+  {
+    "sentence": "Satu hari terdiri dari dua puluh empat ____.",
+    "answers": [
+      "jam"
+    ]
   }
 ]

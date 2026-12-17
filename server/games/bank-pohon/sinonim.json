@@ -856,5 +856,485 @@
     "answers": [
       "CEPAT"
     ]
+  },
+  {
+    "word": "HANCUR",
+    "answers": [
+      "LULUH"
+    ]
+  },
+  {
+    "word": "UTUH",
+    "answers": [
+      "LENGKAP"
+    ]
+  },
+  {
+    "word": "RAPI",
+    "answers": [
+      "TERATUR"
+    ]
+  },
+  {
+    "word": "ACAK",
+    "answers": [
+      "SEMBARANG"
+    ]
+  },
+  {
+    "word": "PENDEK",
+    "answers": [
+      "SINGKAT"
+    ]
+  },
+  {
+    "word": "LEBAR",
+    "answers": [
+      "LUAS"
+    ]
+  },
+  {
+    "word": "SEMPIT",
+    "answers": [
+      "SESAK"
+    ]
+  },
+  {
+    "word": "DANGKAL",
+    "answers": [
+      "CETEK"
+    ]
+  },
+  {
+    "word": "KERAS",
+    "answers": [
+      "PADAT"
+    ]
+  },
+  {
+    "word": "LUNAK",
+    "answers": [
+      "EMPUK"
+    ]
+  },
+  {
+    "word": "KASAR",
+    "answers": [
+      "KESAT"
+    ]
+  },
+  {
+    "word": "HALUS",
+    "answers": [
+      "LEMBUT"
+    ]
+  },
+  {
+    "word": "TAJAM",
+    "answers": [
+      "RUNCING"
+    ]
+  },
+  {
+    "word": "TUMPUL",
+    "answers": [
+      "MAJAL"
+    ]
+  },
+  {
+    "word": "MURAH",
+    "answers": [
+      "TERJANGKAU"
+    ]
+  },
+  {
+    "word": "TUA",
+    "answers": [
+      "SEPUH"
+    ]
+  },
+  {
+    "word": "MUDA",
+    "answers": [
+      "BELIA"
+    ]
+  },
+  {
+    "word": "SIBUK",
+    "answers": [
+      "REPOT"
+    ]
+  },
+  {
+    "word": "SANTAI",
+    "answers": [
+      "RILEKS"
+    ]
+  },
+  {
+    "word": "RAMAI",
+    "answers": [
+      "HINGAR"
+    ]
+  },
+  {
+    "word": "SEPI",
+    "answers": [
+      "SUNYI"
+    ]
+  },
+  {
+    "word": "PENUH",
+    "answers": [
+      "SARAT"
+    ]
+  },
+  {
+    "word": "KOSONG",
+    "answers": [
+      "HAMPA"
+    ]
+  },
+  {
+    "word": "KERING",
+    "answers": [
+      "GERSANG"
+    ]
+  },
+  {
+    "word": "BASAH",
+    "answers": [
+      "LEMBAP"
+    ]
+  },
+  {
+    "word": "WANGI",
+    "answers": [
+      "HARUM"
+    ]
+  },
+  {
+    "word": "BUSUK",
+    "answers": [
+      "BASI"
+    ]
+  },
+  {
+    "word": "MANIS",
+    "answers": [
+      "LEGI"
+    ]
+  },
+  {
+    "word": "PAHIT",
+    "answers": [
+      "GETIR"
+    ]
+  },
+  {
+    "word": "ASAM",
+    "answers": [
+      "KECUT"
+    ]
+  },
+  {
+    "word": "GURIH",
+    "answers": [
+      "LEZAT"
+    ]
+  },
+  {
+    "word": "RENYAH",
+    "answers": [
+      "GARING"
+    ]
+  },
+  {
+    "word": "KENYAL",
+    "answers": [
+      "ELASTIS"
+    ]
+  },
+  {
+    "word": "MAKAN",
+    "answers": [
+      "SANTAP"
+    ]
+  },
+  {
+    "word": "BERDIRI",
+    "answers": [
+      "TEGAK"
+    ]
+  },
+  {
+    "word": "BERJALAN",
+    "answers": [
+      "MELANGKAH"
+    ]
+  },
+  {
+    "word": "MENDENGAR",
+    "answers": [
+      "SIMAK"
+    ]
+  },
+  {
+    "word": "MENULIS",
+    "answers": [
+      "MENCATAT"
+    ]
+  },
+  {
+    "word": "LAPAR",
+    "answers": [
+      "KELAPARAN"
+    ]
+  },
+  {
+    "word": "HAUS",
+    "answers": [
+      "DAHAGA"
+    ]
+  },
+  {
+    "word": "DALAN",
+    "answers": [
+      "JALAN"
+    ]
+  },
+  {
+    "word": "ESUK",
+    "answers": [
+      "PAGI"
+    ]
+  },
+  {
+    "word": "AWAN",
+    "answers": [
+      "SIANG"
+    ]
+  },
+  {
+    "word": "LUWE",
+    "answers": [
+      "LAPAR"
+    ]
+  },
+  {
+    "word": "WEDI",
+    "answers": [
+      "TAKUT"
+    ]
+  },
+  {
+    "word": "WANI",
+    "answers": [
+      "BERANI"
+    ]
+  },
+  {
+    "word": "BAPAK",
+    "answers": [
+      "AYAH"
+    ]
+  },
+  {
+    "word": "EMBOK",
+    "answers": [
+      "IBU"
+    ]
+  },
+  {
+    "word": "KONCO",
+    "answers": [
+      "TEMAN"
+    ]
+  },
+  {
+    "word": "DOLAN",
+    "answers": [
+      "BERMAIN"
+    ]
+  },
+  {
+    "word": "KERJO",
+    "answers": [
+      "BEKERJA"
+    ]
+  },
+  {
+    "word": "SINAU",
+    "answers": [
+      "BELAJAR"
+    ]
+  },
+  {
+    "word": "DEWEKE",
+    "answers": [
+      "DIA"
+    ]
+  },
+  {
+    "word": "ORA",
+    "answers": [
+      "TIDAK"
+    ]
+  },
+  {
+    "word": "IYO",
+    "answers": [
+      "IYA"
+    ]
+  },
+  {
+    "word": "WIS",
+    "answers": [
+      "SUDAH"
+    ]
+  },
+  {
+    "word": "DURUNG",
+    "answers": [
+      "BELUM"
+    ]
+  },
+  {
+    "word": "SAIKI",
+    "answers": [
+      "SEKARANG"
+    ]
+  },
+  {
+    "word": "SESUK",
+    "answers": [
+      "BESOK"
+    ]
+  },
+  {
+    "word": "WINGI",
+    "answers": [
+      "KEMARIN"
+    ]
+  },
+  {
+    "word": "PANON",
+    "answers": [
+      "MATA"
+    ]
+  },
+  {
+    "word": "CEULI",
+    "answers": [
+      "TELINGA"
+    ]
+  },
+  {
+    "word": "IRUNG",
+    "answers": [
+      "HIDUNG"
+    ]
+  },
+  {
+    "word": "SUKU",
+    "answers": [
+      "KAKI"
+    ]
+  },
+  {
+    "word": "LEUNGEUN",
+    "answers": [
+      "TANGAN"
+    ]
+  },
+  {
+    "word": "BEUTEUNG",
+    "answers": [
+      "PERUT"
+    ]
+  },
+  {
+    "word": "HULU",
+    "answers": [
+      "KEPALA"
+    ]
+  },
+  {
+    "word": "BUUK",
+    "answers": [
+      "RAMBUT"
+    ]
+  },
+  {
+    "word": "HUDANG",
+    "answers": [
+      "BANGUN"
+    ]
+  },
+  {
+    "word": "LAMAK",
+    "answers": [
+      "ENAK"
+    ]
+  },
+  {
+    "word": "GADIAH",
+    "answers": [
+      "GADIS"
+    ]
+  },
+  {
+    "word": "BUJANG",
+    "answers": [
+      "PEMUDA"
+    ]
+  },
+  {
+    "word": "BURUAK",
+    "answers": [
+      "JELEK"
+    ]
+  },
+  {
+    "word": "HORAS",
+    "answers": [
+      "SALAM"
+    ]
+  },
+  {
+    "word": "MAULIATE",
+    "answers": [
+      "TERIMAKASIH"
+    ]
+  },
+  {
+    "word": "SIRI",
+    "answers": [
+      "MALU"
+    ]
+  },
+  {
+    "word": "LOPI",
+    "answers": [
+      "PERAHU"
+    ]
+  },
+  {
+    "word": "MACCA",
+    "answers": [
+      "PINTAR"
+    ]
+  },
+  {
+    "word": "MEBELANJA",
+    "answers": [
+      "BERBELANJA"
+    ]
+  },
+  {
+    "word": "KIAP",
+    "answers": [
+      "NGANTUK"
+    ]
   }
 ]
