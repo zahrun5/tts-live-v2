@@ -62,7 +62,9 @@
 
   var zone = null;
   var cfg = window.TTS_LIVE_V2_CONFIG || {};
-  var enabled = cfg.avatarEnabled !== false;
+  // Halaman avatar saja (aset terpisah) selalu tampil, tidak ikut sakelar
+  // avatar overlay kuis.
+  var enabled = cfg.avatarOnly ? true : cfg.avatarEnabled !== false;
   var seq = 0;                 // urutan masuk, biar posisi stabil
   var meta = new WeakMap();    // el -> { seq, active }
   var raf = 0;
@@ -199,7 +201,7 @@
   // 'avatar:settings' (termasuk keadaan awal dari sendFullState server).
   var socketTries = 0;
   function connectSettingsSocket() {
-    if (!cfg.username) return;
+    if (!cfg.username || cfg.avatarOnly) return; // halaman avatar saja: sakelar diabaikan
     if (typeof window.io !== 'function') {
       if (++socketTries <= 20) setTimeout(connectSettingsSocket, 500);
       return;

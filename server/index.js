@@ -117,7 +117,7 @@ app.get('/overlay/:username', async (req, res) => {
 
     // JSON.stringify + escape "<" supaya nilai apa pun nggak bisa nutup tag <script>.
     const cfg = JSON.stringify({ username: room.username, avatarEnabled: !room.avatarSettings || room.avatarSettings.enabled !== false })
-      .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      .replace(/</g, '\u003c').replace(/\u2028/g, '\u2028').replace(/\u2029/g, '\u2029');
     const injection = `<script>window.TTS_LIVE_V2_CONFIG = ${cfg};</script>\n`;
 
     let html = fs.readFileSync(gamePath, 'utf8');
@@ -159,9 +159,26 @@ app.get('/overlay-game/:username/:gameId', async (req, res) => {
     const gamePath = path.join(PUBLIC_DIR, gameId, 'index.html');
     if (!fs.existsSync(gamePath)) return res.status(404).send('Game tidak ditemukan');
     const cfg = JSON.stringify({ username: room.username, avatarEnabled: !room.avatarSettings || room.avatarSettings.enabled !== false })
-      .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+      .replace(/</g, '\u003c').replace(/\u2028/g, '\u2028').replace(/\u2029/g, '\u2029');
     const injection = '<script>window.TTS_LIVE_V2_CONFIG = ' + cfg + ';</script>\n';
     let html = fs.readFileSync(gamePath, 'utf8');
+    html = html.includes('</head>') ? html.replace('</head>', () => injection + '</head>') : injection + html;
+    res.type('html').send(html);
+  } catch (err) { res.status(500).send('Error'); }
+});
+
+// Halaman avatar penonton saja (aset/layer terpisah, latar transparan).
+// Selalu tampil walaupun sakelar avatar overlay kuis dimatikan: kuis
+// tanpa avatar, avatar ditambahkan sendiri di aplikasi live.
+app.get('/overlay-avatar/:username', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const room = await roomManager.getRoom(req.params.username);
+    if (!room) return res.status(404).send('User tidak ditemukan');
+    let html = fs.readFileSync(path.join(PUBLIC_DIR, 'shared/overlay-avatar.html'), 'utf8');
+    const cfg = JSON.stringify({ username: room.username, avatarOnly: true, avatarEnabled: true })
+      .replace(/</g, '\u003c').replace(/\u2028/g, '\u2028').replace(/\u2029/g, '\u2029');
+    const injection = '<script>window.TTS_LIVE_V2_CONFIG = ' + cfg + ';</script>\n';
     html = html.includes('</head>') ? html.replace('</head>', () => injection + '</head>') : injection + html;
     res.type('html').send(html);
   } catch (err) { res.status(500).send('Error'); }
@@ -188,6 +205,19 @@ io.on('connection', (socket) => {
       room.sendFullState(socket);
     } catch (err) {
       console.error('[Socket] join-overlay gagal:', err.message);
+    }
+  });
+
+// Halaman avatar saja: room socket terpisah, avatar selalu dikirim
+  // (tidak ikut sakelar avatar overlay kuis).
+  socket.on('join-avatar', async (username) => {
+    try {
+      const room = await roomManager.getRoom(username);
+      if (!room) return;
+      socket.join(room.avatarRoomName);
+      room.sendFullState(socket, { avatarOnly: true });
+    } catch (err) {
+      console.error('[Socket] join-avatar gagal:', err.message);
     }
   });
 
