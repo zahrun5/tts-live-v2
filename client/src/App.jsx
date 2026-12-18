@@ -957,7 +957,7 @@ function Dashboard() {
             </a>
           </div>
           <label className="mb-2 mt-5 block text-sm font-medium text-gray-300">Avatar penonton saja (aset terpisah)</label>
-          <p className="mb-2 text-xs text-gray-400">Halaman avatar saja dengan latar transparan, buat ditambahkan sebagai layer sendiri di aplikasi live. Tetap tampil walaupun sakelar avatar di overlay kuis dimatikan.</p>
+          <p className="mb-2 text-xs text-gray-400">Halaman avatar saja dengan latar transparan, buat ditambahkan sebagai layer sendiri di aplikasi live. Tetap tampil walaupun sakelar avatar di overlay kuis dimatikan. Dibuka langsung di browser tampil putih kosong, itu normal: avatar baru muncul saat penonton live berkomentar. Buat melihat contohnya, buka pratinjau.</p>
           <div className="flex flex-wrap items-center gap-3">
             <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-xl border border-gray-700 bg-[#111827] px-4 py-3 font-mono text-sm text-amber-300 select-all">
               https://live.albiontools.fun/overlay-avatar/{user?.username}
@@ -969,6 +969,14 @@ function Dashboard() {
             >
               Salin link
             </button>
+            <a
+              href={'https://live.albiontools.fun/overlay-avatar/' + user?.username + '?demo=1'}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[48px] items-center rounded-xl border border-gray-600 px-5 py-3 font-bold text-gray-100 transition hover:bg-gray-700"
+            >
+              Buka pratinjau
+            </a>
           </div>
         </section>
       </main>
