@@ -43,7 +43,7 @@ roomManager.init({
   // Return setelan user dari DB, atau null kalau user nggak ada.
   settingsLoader: async (username) => {
     const u = await User.findOne({ username }).lean();
-    return u ? { activeGame: u.activeGame, randomGames: u.randomGames, avatarType: u.avatarType || 'emoji', botSettings: u.botSettings || null } : null;
+    return u ? { activeGame: u.activeGame, randomGames: u.randomGames, avatarType: u.avatarType || 'emoji', botSettings: u.botSettings || null, avatarSettings: u.avatarSettings || null } : null;
   }
 });
 
@@ -116,7 +116,7 @@ app.get('/overlay/:username', async (req, res) => {
     if (!fs.existsSync(gamePath)) return res.status(404).send('Game UI tidak ditemukan');
 
     // JSON.stringify + escape "<" supaya nilai apa pun nggak bisa nutup tag <script>.
-    const cfg = JSON.stringify({ username: room.username })
+    const cfg = JSON.stringify({ username: room.username, avatarEnabled: !room.avatarSettings || room.avatarSettings.enabled !== false })
       .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     const injection = `<script>window.TTS_LIVE_V2_CONFIG = ${cfg};</script>\n`;
 
@@ -158,7 +158,7 @@ app.get('/overlay-game/:username/:gameId', async (req, res) => {
     if (!VALID_GAMES.includes(gameId)) return res.status(404).send('Game tidak ditemukan');
     const gamePath = path.join(PUBLIC_DIR, gameId, 'index.html');
     if (!fs.existsSync(gamePath)) return res.status(404).send('Game tidak ditemukan');
-    const cfg = JSON.stringify({ username: room.username })
+    const cfg = JSON.stringify({ username: room.username, avatarEnabled: !room.avatarSettings || room.avatarSettings.enabled !== false })
       .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
     const injection = '<script>window.TTS_LIVE_V2_CONFIG = ' + cfg + ';</script>\n';
     let html = fs.readFileSync(gamePath, 'utf8');

@@ -22,6 +22,11 @@ const userSchema = new mongoose.Schema({
     antiStuckSec: { type: Number, default: 60 },
     names: { type: String, default: '' }
   },
+  // Avatar penonton di overlay: aktif/nonaktif per pengguna.
+  // Bawaan sama dengan services/avatarSettings.js.
+  avatarSettings: {
+    enabled: { type: Boolean, default: true }
+  },
   // Onboarding: false sampai user selesai 4-step wizard
   onboardingCompleted: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now }
