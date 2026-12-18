@@ -10,6 +10,7 @@ const roomManager = require('../services/roomManager');
 const { TIKTOK_RE, VALID_GAMES } = require('../config');
 const { getActiveSubscription } = require('../services/subscriptionHelper');
 const { normalizeBotSettings, validateBotSettings } = require('../services/botSettings');
+const { normalizeAvatarSettings, validateAvatarSettings } = require('../services/avatarSettings');
 
 // Health check di-mount langsung di index.js pada /api/health (publik).
 // Endpoint di sini (di bawah /api/sys) butuh auth.
@@ -154,6 +155,26 @@ router.post('/bot-settings', auth, wrap(async (req, res) => {
   const room = await roomManager.getRoom(user.username);
   if (room && room.applyBotSettings) room.applyBotSettings(checked.value);
   res.json({ message: 'Pengaturan bot disimpan', botSettings: checked.value });
+}));
+
+// Pengaturan avatar penonton: baca dan simpan per pengguna.
+// Simpan langsung berlaku ke overlay yang sedang live, tanpa restart.
+router.get('/avatar-settings', auth, wrap(async (req, res) => {
+  const user = await currentUser(req);
+  if (!user) return res.status(401).json({ error: 'User tidak ditemukan' });
+  res.json({ avatarSettings: normalizeAvatarSettings(user.avatarSettings) });
+}));
+
+router.post('/avatar-settings', auth, wrap(async (req, res) => {
+  const user = await currentUser(req);
+  if (!user) return res.status(401).json({ error: 'User tidak ditemukan' });
+  const checked = validateAvatarSettings(req.body || {}, user.avatarSettings);
+  if (!checked.ok) return res.status(400).json({ error: checked.error });
+  user.avatarSettings = checked.value;
+  await user.save();
+  const room = await roomManager.getRoom(user.username);
+  if (room && room.applyAvatarSettings) room.applyAvatarSettings(checked.value);
+  res.json({ message: 'Pengaturan avatar disimpan', avatarSettings: checked.value });
 }));
 
 router.post('/overlay/reload', auth, wrap(async (req, res) => {

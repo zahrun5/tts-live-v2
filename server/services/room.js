@@ -19,6 +19,7 @@ const path = require('path');
 // aktif/nonaktif, jeda sebelum bot menjawab, jeda antar jawaban bot,
 // maksimal jawaban bot per ronde, anti-macet, dan nama samaran bot.
 const { normalizeBotSettings, botNamePool } = require('./botSettings');
+const { normalizeAvatarSettings } = require('./avatarSettings');
 const GHOST_SKIP_GAMES = new Set(['ular-tangga', 'labirin', 'memory-card', 'spam-tap']);
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -203,6 +204,7 @@ class Room {
     this.botAnswersThisRound = 0;
     this.botBusy = false;
     this.botSettings = normalizeBotSettings(this.initialSettings.botSettings);
+    this.avatarSettings = normalizeAvatarSettings(this.initialSettings.avatarSettings);
     this.ghostTimer = null;
   }
 
@@ -413,7 +415,12 @@ class Room {
     this.emitTo(socket, 'leaderboard:update', this.buildLeaderboardPayload()); this.emitTo(socket, 'scores:update', this.buildFullScorePayload());
     this.emitTo(socket, 'live:status', this.liveStatus);
     this.emitTo(socket, 'status', { connected: this.liveStatus.active });
-    this.emitTo(socket, 'avatar:sync', Object.entries(this.sessionAvatars).map(([player, d]) => ({ player, emoji: d.emoji, profileUrl: d.profileUrl, avatarType: this.avatarType })));
+    this.emitTo(socket, 'avatar:settings', { enabled: this.avatarSettings.enabled });
+    this.emitTo(socket, 'avatar:sync', this.avatarSettings.enabled ? this.avatarSyncPayload() : []);
+  }
+
+  avatarSyncPayload() {
+    return Object.entries(this.sessionAvatars).map(([player, d]) => ({ player, emoji: d.emoji, profileUrl: d.profileUrl, avatarType: this.avatarType }));
   }
 
   // ---------- leaderboard & level ----------
@@ -619,6 +626,21 @@ class Room {
   applyBotSettings(settings) {
     this.botSettings = normalizeBotSettings(settings);
     return this.botSettings;
+  }
+
+  // Dipanggil dari POST /avatar-settings. Langsung berlaku ke overlay
+  // yang sedang live, tanpa restart. Nonaktif: avatar yang sudah tampil
+  // dibersihkan dan spawn baru tidak dikirim. Aktif lagi: avatar sesi
+  // yang masih tercatat dikirim ulang. Game dan skor tidak disentuh.
+  applyAvatarSettings(settings) {
+    this.avatarSettings = normalizeAvatarSettings(settings);
+    this.emit('avatar:settings', { enabled: this.avatarSettings.enabled });
+    if (this.avatarSettings.enabled) {
+      this.emit('avatar:sync', this.avatarSyncPayload());
+    } else {
+      this.emit('avatar:reset');
+    }
+    return this.avatarSettings;
   }
 
   // ---------- ganti game / ronde ----------
@@ -844,7 +866,7 @@ class Room {
     if (!msg) return;
 
     const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(name, profileUrl) || {};
-    if (emoji || (avatarUrl && useProfilePic)) {
+    if (this.avatarSettings.enabled && (emoji || (avatarUrl && useProfilePic))) {
       this.emit('avatar:spawn', { player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
     this.emit('chat:comment', { player: name, text: msg });

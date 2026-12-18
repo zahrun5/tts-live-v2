@@ -120,6 +120,8 @@ function Dashboard() {
     antiStuckMode: 'off', antiStuckSec: 60, names: ''
   });
   const [botSaving, setBotSaving] = useState(false);
+  const [avatarSettings, setAvatarSettings] = useState({ enabled: true });
+  const [avatarSaving, setAvatarSaving] = useState(false);
   const [giftMappings, setGiftMappings] = useState([]);
   const [giftLoading, setGiftLoading] = useState(true);
   const [giftSaving, setGiftSaving] = useState(false);
@@ -220,6 +222,9 @@ function Dashboard() {
         if (res.data.user.botSettings) {
           setBotSettings(prev => ({ ...prev, ...res.data.user.botSettings }));
         }
+        if (res.data.user.avatarSettings) {
+          setAvatarSettings(prev => ({ ...prev, ...res.data.user.avatarSettings }));
+        }
         setIsConnected(res.data.isConnected);
         setIsYoutubeConnected(!!res.data.isYoutubeConnected);
         refreshActiveSoal(res.data.user.username);
@@ -262,6 +267,24 @@ function Dashboard() {
       setStatusMsg({ text: err.response?.data?.error || 'Gagal menyimpan pengaturan bot', type: 'error' });
     } finally {
       setBotSaving(false);
+    }
+  };
+
+  // Sakelar avatar penonton: langsung disimpan dan langsung berlaku
+  // ke overlay yang sedang live, tanpa tombol simpan terpisah.
+  const toggleAvatarSettings = async (enabled) => {
+    setAvatarSettings({ enabled });
+    setAvatarSaving(true);
+    try {
+      const res = await axios.post('/api/sys/avatar-settings', { enabled });
+      setAvatarSettings(res.data.avatarSettings);
+      setStatusMsg({ text: enabled ? 'Avatar penonton ditampilkan.' : 'Avatar penonton disembunyikan, game dan skor tetap jalan.', type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 3000);
+    } catch (err) {
+      setAvatarSettings({ enabled: !enabled });
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal menyimpan pengaturan avatar', type: 'error' });
+    } finally {
+      setAvatarSaving(false);
     }
   };
 
@@ -545,6 +568,22 @@ function Dashboard() {
                 <label className={`flex min-h-[48px] flex-1 cursor-pointer items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-medium transition ${avatarType === 'tiktok' ? 'border-amber-500 bg-amber-500/10 text-amber-300' : 'border-gray-600 text-gray-300 hover:border-gray-400'}`}>
                   <input type="radio" name="avatarType" value="tiktok" checked={avatarType === 'tiktok'} onChange={() => setAvatarType('tiktok')} className="hidden" />
                   Profil TT
+                </label>
+              </div>
+              <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-gray-700 bg-[#111827] p-3">
+                <div className="min-w-0">
+                  <span className="block text-sm font-medium text-gray-200">Avatar penonton</span>
+                  <span className="block text-xs text-gray-400">Matikan kalau layar glitch saat avatar tampil. Game dan skor tetap jalan.</span>
+                </div>
+                <label className="flex shrink-0 cursor-pointer items-center gap-2 text-sm text-gray-300">
+                  <span>{avatarSettings.enabled ? 'Aktif' : 'Nonaktif'}</span>
+                  <input
+                    type="checkbox"
+                    checked={avatarSettings.enabled}
+                    disabled={avatarSaving}
+                    onChange={e => toggleAvatarSettings(e.target.checked)}
+                    className="h-5 w-5 accent-amber-500 disabled:opacity-50"
+                  />
                 </label>
               </div>
               <div className="mb-3 flex gap-2">

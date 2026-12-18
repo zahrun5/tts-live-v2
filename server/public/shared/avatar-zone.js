@@ -16,6 +16,12 @@
  *   4. kalau penonton lebih banyak dari slot, yang paling lama diam disembunyikan
  *      dan yang baru komen/masuk dapat slot.
  *
+ * Sakelar avatar penonton (pengaturan per pengguna di dashboard):
+ * keadaan awal dari window.TTS_LIVE_V2_CONFIG.avatarEnabled, perubahan
+ * saat live diterima lewat socket 'avatar:settings'. Nonaktif berarti
+ * zone disembunyikan dan tidak ada avatar yang digambar; game dan skor
+ * tetap jalan.
+ *
  * Pasang SETELAH script game: <script src="/shared/avatar-zone.js"></script>
  */
 (function () {
@@ -55,6 +61,8 @@
   }
 
   var zone = null;
+  var cfg = window.TTS_LIVE_V2_CONFIG || {};
+  var enabled = cfg.avatarEnabled !== false;
   var seq = 0;                 // urutan masuk, biar posisi stabil
   var meta = new WeakMap();    // el -> { seq, active }
   var raf = 0;
@@ -74,7 +82,7 @@
 
   function layout() {
     raf = 0;
-    if (!zone) return;
+    if (!zone || !enabled) return;
     var W = zone.clientWidth;
     if (!W) return;
 
@@ -147,7 +155,7 @@
   // sebentar, lalu jalan lagi. Slot tetap, jadi tidak pernah tumpuk.
   var walkTimer = 0;
   function wander() {
-    if (!zone) return;
+    if (!zone || !enabled) return;
     var els = zone.querySelectorAll('.mini-avatar:not(.az-hidden)');
     els.forEach(function (el) {
       var m = info(el);
@@ -172,14 +180,49 @@
     walkTimer = setInterval(wander, 120);
   }
 
+  // ── Sakelar avatar penonton ────────────────────────────────────────────
+  function setEnabled(on) {
+    enabled = on !== false;
+    if (!zone) return;
+    if (enabled) {
+      zone.style.removeProperty('display');
+      lastRows = 0; // paksa hitung ulang tinggi zone
+      schedule();
+      startWander();
+    } else {
+      zone.style.setProperty('display', 'none', 'important');
+    }
+  }
+
+  // Koneksi socket sendiri khusus mendengar sakelar. Game punya socket-nya
+  // sendiri; yang ini tidak menggambar apa pun, cuma menerima
+  // 'avatar:settings' (termasuk keadaan awal dari sendFullState server).
+  var socketTries = 0;
+  function connectSettingsSocket() {
+    if (!cfg.username) return;
+    if (typeof window.io !== 'function') {
+      if (++socketTries <= 20) setTimeout(connectSettingsSocket, 500);
+      return;
+    }
+    try {
+      var socket = window.io({ reconnection: true, reconnectionDelay: 1000 });
+      socket.on('connect', function () { socket.emit('join-overlay', cfg.username); });
+      socket.on('avatar:settings', function (data) {
+        if (data) setEnabled(data.enabled !== false);
+      });
+    } catch (e) { /* overlay tetap jalan tanpa sakelar langsung */ }
+  }
+
   function start() {
     zone = document.getElementById('avatarZone');
     if (!zone) return;
     injectStyle();
     new MutationObserver(onMutations).observe(zone, { childList: true, subtree: true });
     window.addEventListener('resize', schedule);
+    if (!enabled) zone.style.setProperty('display', 'none', 'important');
     schedule();
     startWander();
+    connectSettingsSocket();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
