@@ -129,6 +129,32 @@
         if (em) em.textContent = '🐱';
       }
     });
+    // Label gerakan (demo saja) + gerakan diperlihatkan bergantian,
+    // tiap avatar beda gerakan, berputar tiap 2,4 detik.
+    var gerakan = [['idle','Diam'],['walk','Jalan'],['run','Lari'],
+      ['jump','Lompat'],['wave','Melambai'],['dance','Menari']];
+    var labelGerak = {};
+    contoh.forEach(function (c) {
+      var el = avatars[c[0]];
+      if (!el) return;
+      var lb = document.createElement('div');
+      lb.style.cssText = 'background:rgba(245,158,11,.92);color:#111827;font-size:10px;' +
+        'font-weight:800;padding:0 6px;border-radius:999px;line-height:1.6';
+      el.appendChild(lb);
+      labelGerak[c[0]] = lb;
+    });
+    var putaran = 0;
+    function tampilGerakan() {
+      contoh.forEach(function (c, i) {
+        var g = gerakan[(i + putaran) % gerakan.length];
+        if (window.__azSetState) window.__azSetState(avatars[c[0]], g[0], g[0] === 'jump' ? 760 : 2300);
+        if (labelGerak[c[0]]) labelGerak[c[0]].textContent = g[1];
+      });
+      putaran++;
+    }
+    setTimeout(tampilGerakan, 900);
+    setInterval(tampilGerakan, 2400);
+
     var sapaan = ['Halo!', 'Gas terus!', 'Aku duluan', 'Seru banget', 'Mantap!'];
     var gi = 0;
     setInterval(function () {
@@ -157,8 +183,11 @@
   socket.on('chat:comment', function (data) {
     if (data) bubble(data.player, data.text);
   });
+  socket.on('answer:correct', function (data) {
+    if (data && window.__azDanceFor) window.__azDanceFor(data.player);
+  });
 })();
 </script>
-<script src="/shared/avatar-zone.js?v=20261218b"></script>
+<script src="/shared/avatar-zone.js?v=20261218c"></script>
 </body>
 </html>

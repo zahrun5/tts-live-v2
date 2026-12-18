@@ -31,7 +31,7 @@
 
   var SLOT_MIN = 64;   // lebar minimum satu slot (px) -> menentukan jumlah kolom
   var SLOT_MAX = 84;   // lebar maksimum satu slot kalau avatar sedikit
-  var ROW_H = 88;      // tinggi satu baris: nama + foto + poin
+  var ROW_H = 104;      // tinggi satu baris: nama + foto + poin
   var MAX_ROWS = 2;
   var PAD_BOTTOM = 4;
   var PIN_TOP = 3;     // juara skor yang selalu tampil
@@ -47,20 +47,79 @@
         'width:var(--aw,' + SLOT_MIN + 'px);' +
         'transition:left .6s ease,bottom .6s ease!important}' +
       '#avatarZone .mini-avatar.az-hidden{display:none!important}' +
-      /* jalan-jalan di dalam slot: geser halus mengikuti --walk (px) */
       '#avatarZone .mini-avatar{transform:translateX(var(--walk,0px))}' +
-      '#avatarZone .mini-avatar .emoji,#avatarZone .mini-avatar img{transition:transform .3s ease}' +
-      '#avatarZone .mini-avatar.az-face-left .emoji,#avatarZone .mini-avatar.az-face-left img{transform:scaleX(-1)}' +
-      '@keyframes az-bob{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}' +
-      '#avatarZone .mini-avatar .emoji,#avatarZone .mini-avatar img{animation:az-bob .9s ease-in-out infinite}' +
       '#avatarZone .mini-avatar .name-tag{max-width:calc(var(--aw,' + SLOT_MIN + 'px) - 6px)!important;' +
         'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}' +
       '#avatarZone .mini-avatar .av-score{max-width:100%;overflow:hidden;text-overflow:clip}' +
       '#avatarZone .mini-avatar .comment-bubble{z-index:6}' +
-      '#avatarZone .mini-avatar .emoji svg{width:44px;height:44px;display:block}';
+      '#avatarZone .mini-avatar .emoji svg{width:52px;height:62px;display:block;overflow:visible}' +
+      /* sendi: semua bagian SVG berputar dari pangkalnya sendiri */
+      '#avatarZone .az-part{transform-box:fill-box}' +
+      '#avatarZone .az-head{transform-origin:50% 88%}' +
+      '#avatarZone .az-body{transform-origin:50% 92%}' +
+      '#avatarZone .az-arm-l{transform-origin:88% 12%}' +
+      '#avatarZone .az-arm-r{transform-origin:12% 12%}' +
+      '#avatarZone .az-leg-l{transform-origin:50% 8%}' +
+      '#avatarZone .az-leg-r{transform-origin:50% 8%}' +
+      '#avatarZone .az-ear-l{transform-origin:78% 92%}' +
+      '#avatarZone .az-ear-r{transform-origin:22% 92%}' +
+      '#avatarZone .az-tail{transform-origin:92% 50%}' +
+      '#avatarZone .az-eye{transform-origin:50% 50%}' +
+      '#avatarZone .mini-avatar.az-face-left .emoji svg,#avatarZone .mini-avatar.az-face-left img{transform:scaleX(-1)}' +
+      '@keyframes az-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.035)}}' +
+      '@keyframes az-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}' +
+      '@keyframes az-earwig{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}' +
+      '@keyframes az-tailwag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg)}}' +
+      '@keyframes az-headbob{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-.7px)}}' +
+      '#avatarZone .az-idle .az-body,#avatarZone .az-wave .az-body{animation:az-breathe 1.7s ease-in-out infinite}' +
+      '#avatarZone .az-eye{animation:az-blink 3.4s ease-in-out infinite}' +
+      '#avatarZone .az-ear-l,#avatarZone .az-ear-r{animation:az-earwig 2.6s ease-in-out infinite}' +
+      '#avatarZone .az-ear-r{animation-delay:.35s}' +
+      '#avatarZone .az-tail{animation:az-tailwag .85s ease-in-out infinite}' +
+      '#avatarZone .az-idle .az-head{animation:az-headbob 2.2s ease-in-out infinite}' +
+      '@keyframes az-swing{0%,100%{transform:rotate(26deg)}50%{transform:rotate(-26deg)}}' +
+      '@keyframes az-swing2{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}' +
+      '@keyframes az-walkbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2.6px) rotate(2deg)}}' +
+      '#avatarZone .az-walk .az-leg-l,#avatarZone .az-walk .az-arm-r{animation:az-swing .52s ease-in-out infinite}' +
+      '#avatarZone .az-walk .az-leg-r,#avatarZone .az-walk .az-arm-l{animation:az-swing2 .52s ease-in-out infinite}' +
+      '#avatarZone .az-walk .az-body{animation:az-walkbob .52s ease-in-out infinite}' +
+      '#avatarZone .az-walk .az-head{animation:az-headbob .52s ease-in-out infinite}' +
+      '@keyframes az-runswing{0%,100%{transform:rotate(52deg)}50%{transform:rotate(-52deg)}}' +
+      '@keyframes az-runswing2{0%,100%{transform:rotate(-52deg)}50%{transform:rotate(52deg)}}' +
+      '@keyframes az-runbob{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-4.5px) rotate(13deg)}}' +
+      '@keyframes az-earback{0%,100%{transform:rotate(16deg)}50%{transform:rotate(26deg)}}' +
+      '#avatarZone .az-run .az-leg-l,#avatarZone .az-run .az-arm-r{animation:az-runswing .3s ease-in-out infinite}' +
+      '#avatarZone .az-run .az-leg-r,#avatarZone .az-run .az-arm-l{animation:az-runswing2 .3s ease-in-out infinite}' +
+      '#avatarZone .az-run .az-body{animation:az-runbob .3s ease-in-out infinite}' +
+      '#avatarZone .az-run .az-ear-l,#avatarZone .az-run .az-ear-r{animation:az-earback .3s ease-in-out infinite}' +
+      '@keyframes az-jump{0%{transform:translateY(0) scale(1,1)}16%{transform:translateY(2px) scale(1.16,.78)}' +
+        '34%{transform:translateY(-17px) scale(.9,1.14)}52%{transform:translateY(-27px) scale(.97,1.05)}' +
+        '70%{transform:translateY(-13px) scale(.94,1.1)}86%{transform:translateY(1px) scale(1.18,.76)}' +
+        '100%{transform:translateY(0) scale(1,1)}}' +
+      '@keyframes az-jumparm{0%{transform:rotate(0)}30%{transform:rotate(-148deg)}62%{transform:rotate(-162deg)}100%{transform:rotate(0)}}' +
+      '@keyframes az-jumparm2{0%{transform:rotate(0)}30%{transform:rotate(148deg)}62%{transform:rotate(162deg)}100%{transform:rotate(0)}}' +
+      '@keyframes az-jumpleg{0%,100%{transform:rotate(0)}45%{transform:rotate(34deg)}75%{transform:rotate(-14deg)}}' +
+      '#avatarZone .az-jump .emoji,#avatarZone .az-jump img{animation:az-jump .74s cubic-bezier(.34,1.3,.5,1) 1;transform-origin:50% 100%}' +
+      '#avatarZone .az-jump .az-arm-l{animation:az-jumparm .74s ease-in-out 1}' +
+      '#avatarZone .az-jump .az-arm-r{animation:az-jumparm2 .74s ease-in-out 1}' +
+      '#avatarZone .az-jump .az-leg-l{animation:az-jumpleg .74s ease-in-out 1}' +
+      '#avatarZone .az-jump .az-leg-r{animation:az-jumpleg .74s ease-in-out .06s 1}' +
+      '@keyframes az-wavearm{0%,100%{transform:rotate(152deg)}50%{transform:rotate(112deg)}}' +
+      '@keyframes az-wavesway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}' +
+      '#avatarZone .az-wave .az-arm-r{animation:az-wavearm .42s ease-in-out infinite}' +
+      '#avatarZone .az-wave .az-head{animation:az-wavesway .84s ease-in-out infinite}' +
+      '#avatarZone .az-wave .emoji{animation:az-wavesway .84s ease-in-out infinite;transform-origin:50% 100%}' +
+      '@keyframes az-dance{0%{transform:translateY(0) rotate(0) scale(1,1)}18%{transform:translateY(-11px) rotate(-11deg) scale(.95,1.07)}' +
+        '36%{transform:translateY(0) rotate(0) scale(1.1,.88)}54%{transform:translateY(-13px) rotate(11deg) scale(.95,1.07)}' +
+        '72%{transform:translateY(0) rotate(0) scale(1.1,.88)}88%{transform:translateY(-8px) rotate(360deg)}100%{transform:translateY(0) rotate(360deg)}}' +
+      '#avatarZone .az-dance .emoji,#avatarZone .az-dance img{animation:az-dance 1.15s ease-in-out infinite;transform-origin:50% 92%}' +
+      '#avatarZone .az-dance .az-arm-l{animation:az-jumparm .58s ease-in-out infinite}' +
+      '#avatarZone .az-dance .az-arm-r{animation:az-jumparm2 .58s ease-in-out .29s infinite}' +
+      '#avatarZone .az-dance .az-leg-l{animation:az-runswing .58s ease-in-out infinite}' +
+      '#avatarZone .az-dance .az-leg-r{animation:az-runswing2 .58s ease-in-out infinite}' +
+      '#avatarZone .az-dance .az-ear-l,#avatarZone .az-dance .az-ear-r{animation:az-earwig .58s ease-in-out infinite}';
     (document.head || document.documentElement).appendChild(st);
   }
-
 
   // ── Bentuk avatar beda-beda ──────────────────────────────────────────
   // 8 hewan (kucing, anjing, kelinci, panda, rubah, lumba-lumba, beruang,
@@ -78,102 +137,123 @@
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
-  function azFace(c, dark) {
-    return '<circle cx="22" cy="26" r="2.4" fill="#1f2937"/><circle cx="38" cy="26" r="2.4" fill="#1f2937"/>' +
-      '<ellipse cx="30" cy="34" rx="7" ry="5" fill="' + c[1] + '"/>' +
-      '<path d="M27 32h6l-3 3z" fill="' + dark + '"/>' +
-      '<path d="M30 35v2M30 37q-3 3-6 1M30 37q3 3 6 1" stroke="#1f2937" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
+  function azEyes(x1, x2, y, col) {
+    return '<circle class="az-part az-eye" cx="' + x1 + '" cy="' + y + '" r="2.3" fill="' + (col || '#1f2937') + '"/>' +
+      '<circle class="az-part az-eye" cx="' + x2 + '" cy="' + y + '" r="2.3" fill="' + (col || '#1f2937') + '"/>';
   }
-  function azShape(kind, c) {
+  // Kepala per hewan, semua bagian bergerak dibungkus <g class="az-part ...">
+  // supaya telinga bisa bergoyang sendiri (secondary motion).
+  function azHead(kind, c) {
     var dark = '#374151';
     switch (kind) {
-      case 0: // kucing: telinga segitiga + kumis
-        return '<path d="M14 18L16 4l10 8M46 18L44 4L34 12" fill="' + c[0] + '"/>' +
-          '<path d="M17 15l1-6 5 4M43 15l-1-6-5 4" fill="#fda4af"/>' +
-          '<circle cx="30" cy="28" r="17" fill="' + c[0] + '"/>' + azFace(c, '#e11d48') +
-          '<path d="M6 30h9M7 36l8-2M54 30h-9M53 36l-8-2" stroke="#9ca3af" stroke-width="1.3" stroke-linecap="round"/>';
-      case 1: // anjing: telinga panjang terkulai
-        return '<ellipse cx="13" cy="28" rx="6" ry="14" fill="' + dark + '"/>' +
-          '<ellipse cx="47" cy="28" rx="6" ry="14" fill="' + dark + '"/>' +
-          '<circle cx="30" cy="27" r="17" fill="' + c[0] + '"/>' +
-          '<ellipse cx="30" cy="35" rx="9" ry="7" fill="' + c[1] + '"/>' +
-          '<circle cx="22" cy="25" r="2.4" fill="#1f2937"/><circle cx="38" cy="25" r="2.4" fill="#1f2937"/>' +
-          '<ellipse cx="30" cy="32" rx="4" ry="3" fill="#1f2937"/>' +
-          '<path d="M30 35v3M26 41q4 3 8 0" stroke="#1f2937" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
-      case 2: // kelinci: telinga panjang tegak + gigi
-        return '<ellipse cx="21" cy="10" rx="5" ry="11" fill="' + c[0] + '"/>' +
-          '<ellipse cx="39" cy="10" rx="5" ry="11" fill="' + c[0] + '"/>' +
-          '<ellipse cx="21" cy="11" rx="2.4" ry="7" fill="#fda4af"/>' +
-          '<ellipse cx="39" cy="11" rx="2.4" ry="7" fill="#fda4af"/>' +
-          '<circle cx="30" cy="32" r="16" fill="' + c[0] + '"/>' +
-          '<circle cx="23" cy="30" r="2.4" fill="#1f2937"/><circle cx="37" cy="30" r="2.4" fill="#1f2937"/>' +
-          '<path d="M27 35h6l-3 3z" fill="#e11d48"/>' +
-          '<rect x="27.5" y="39" width="5" height="5" rx="1" fill="#fff" stroke="#d1d5db"/>';
-      case 3: // panda: telinga bulat hitam + bercak mata
-        return '<circle cx="15" cy="14" r="8" fill="#1f2937"/><circle cx="45" cy="14" r="8" fill="#1f2937"/>' +
-          '<circle cx="30" cy="29" r="18" fill="#f8fafc"/>' +
-          '<ellipse cx="21" cy="26" rx="5" ry="7" fill="#1f2937" transform="rotate(-18 21 26)"/>' +
-          '<ellipse cx="39" cy="26" rx="5" ry="7" fill="#1f2937" transform="rotate(18 39 26)"/>' +
-          '<circle cx="22" cy="25" r="2" fill="#fff"/><circle cx="38" cy="25" r="2" fill="#fff"/>' +
-          '<ellipse cx="30" cy="34" rx="3.4" ry="2.6" fill="#1f2937"/>' +
-          '<path d="M25 41q5 3 10 0" stroke="#1f2937" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
-      case 4: // rubah: telinga runcing + pipi putih segitiga
-        return '<path d="M12 20L13 3l13 10M48 20L47 3L34 13" fill="' + c[0] + '"/>' +
-          '<path d="M15 16l1-8 7 6M45 16l-1-8-7 6" fill="#1f2937"/>' +
-          '<circle cx="30" cy="28" r="17" fill="' + c[0] + '"/>' +
-          '<path d="M14 30q6 14 16 15q10-1 16-15q-8 5-16 5t-16-5z" fill="#fff7ed"/>' +
-          '<circle cx="22" cy="25" r="2.4" fill="#1f2937"/><circle cx="38" cy="25" r="2.4" fill="#1f2937"/>' +
-          '<path d="M26 37h8l-4 4z" fill="#1f2937"/>';
-      case 5: // lumba-lumba: badan melengkung + sirip
-        return '<path d="M8 38q4-20 24-22q16-1 22 10l-7 2q2 6-3 9q-16 8-30 3q-5 4-9 2q4-2 3-4z" fill="' + c[0] + '"/>' +
-          '<path d="M28 17q3-8 10-9q-1 7-5 10z" fill="' + c[0] + '"/>' +
-          '<path d="M16 40q14 4 26-3q-8 8-20 7q-5 0-6-4z" fill="' + c[1] + '"/>' +
-          '<circle cx="44" cy="25" r="2.2" fill="#1f2937"/>' +
-          '<path d="M47 31q4 1 6-1" stroke="#1f2937" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
-      case 6: // beruang: telinga bulat + moncong besar
-        return '<circle cx="15" cy="15" r="8" fill="' + c[0] + '"/><circle cx="45" cy="15" r="8" fill="' + c[0] + '"/>' +
-          '<circle cx="15" cy="15" r="3.6" fill="' + c[1] + '"/><circle cx="45" cy="15" r="3.6" fill="' + c[1] + '"/>' +
-          '<circle cx="30" cy="29" r="17" fill="' + c[0] + '"/>' +
-          '<ellipse cx="30" cy="35" rx="9" ry="7" fill="' + c[1] + '"/>' +
-          '<circle cx="22" cy="25" r="2.4" fill="#1f2937"/><circle cx="38" cy="25" r="2.4" fill="#1f2937"/>' +
-          '<ellipse cx="30" cy="32" rx="4" ry="3" fill="#1f2937"/>' +
-          '<path d="M30 35v3M26 41q4 3 8 0" stroke="#1f2937" stroke-width="1.4" fill="none" stroke-linecap="round"/>';
-      default: // katak: mata menonjol di atas kepala
-        return '<circle cx="18" cy="14" r="8" fill="' + c[0] + '"/><circle cx="42" cy="14" r="8" fill="' + c[0] + '"/>' +
-          '<ellipse cx="30" cy="33" rx="19" ry="15" fill="' + c[0] + '"/>' +
-          '<circle cx="18" cy="14" r="4.6" fill="#fff"/><circle cx="42" cy="14" r="4.6" fill="#fff"/>' +
-          '<circle cx="18" cy="15" r="2.4" fill="#1f2937"/><circle cx="42" cy="15" r="2.4" fill="#1f2937"/>' +
-          '<path d="M17 36q13 9 26 0" stroke="#14532d" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="15" cy="33" r="3.4" fill="#fda4af" opacity=".7"/><circle cx="45" cy="33" r="3.4" fill="#fda4af" opacity=".7"/>';
+      case 0: // kucing
+        return '<g class="az-part az-ear-l"><path d="M16 16L18 3l9 8z" fill="' + c[0] + '"/><path d="M19 13l1-5 4 3z" fill="#fda4af"/></g>' +
+          '<g class="az-part az-ear-r"><path d="M44 16L42 3l-9 8z" fill="' + c[0] + '"/><path d="M41 13l-1-5-4 3z" fill="#fda4af"/></g>' +
+          '<circle cx="30" cy="24" r="15" fill="' + c[0] + '"/>' + azEyes(24, 36, 22) +
+          '<ellipse cx="30" cy="29" rx="6" ry="4.4" fill="' + c[1] + '"/>' +
+          '<path d="M27.5 27.5h5L30 30z" fill="#e11d48"/>' +
+          '<path d="M30 30v1.6M30 31.6q-2.6 2.6-5.4.8M30 31.6q2.6 2.6 5.4.8" stroke="#1f2937" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+          '<path d="M8 26h8M9 31l7-1.6M52 26h-8M51 31l-7-1.6" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round"/>';
+      case 1: // anjing: telinga terkulai ikut bergoyang
+        return '<g class="az-part az-ear-l"><ellipse cx="15" cy="24" rx="5.4" ry="12" fill="' + dark + '"/></g>' +
+          '<g class="az-part az-ear-r"><ellipse cx="45" cy="24" rx="5.4" ry="12" fill="' + dark + '"/></g>' +
+          '<circle cx="30" cy="23" r="15" fill="' + c[0] + '"/>' + azEyes(24, 36, 21) +
+          '<ellipse cx="30" cy="30" rx="8" ry="6" fill="' + c[1] + '"/>' +
+          '<ellipse cx="30" cy="27.4" rx="3.6" ry="2.7" fill="#1f2937"/>' +
+          '<path d="M30 30v2.4M26.6 35q3.4 2.6 6.8 0" stroke="#1f2937" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+      case 2: // kelinci
+        return '<g class="az-part az-ear-l"><ellipse cx="22" cy="8" rx="4.4" ry="9.6" fill="' + c[0] + '"/><ellipse cx="22" cy="9" rx="2" ry="6" fill="#fda4af"/></g>' +
+          '<g class="az-part az-ear-r"><ellipse cx="38" cy="8" rx="4.4" ry="9.6" fill="' + c[0] + '"/><ellipse cx="38" cy="9" rx="2" ry="6" fill="#fda4af"/></g>' +
+          '<circle cx="30" cy="27" r="14" fill="' + c[0] + '"/>' + azEyes(24.5, 35.5, 25) +
+          '<path d="M27.5 29.5h5L30 32z" fill="#e11d48"/>' +
+          '<rect x="27.8" y="33" width="4.4" height="4.6" rx="1" fill="#fff" stroke="#d1d5db"/>';
+      case 3: // panda
+        return '<g class="az-part az-ear-l"><circle cx="17" cy="12" r="7" fill="#1f2937"/></g>' +
+          '<g class="az-part az-ear-r"><circle cx="43" cy="12" r="7" fill="#1f2937"/></g>' +
+          '<circle cx="30" cy="25" r="16" fill="#f8fafc"/>' +
+          '<ellipse cx="22" cy="22" rx="4.4" ry="6.2" fill="#1f2937" transform="rotate(-18 22 22)"/>' +
+          '<ellipse cx="38" cy="22" rx="4.4" ry="6.2" fill="#1f2937" transform="rotate(18 38 22)"/>' +
+          azEyes(23, 37, 21.4, '#fff') +
+          '<ellipse cx="30" cy="29" rx="3" ry="2.3" fill="#1f2937"/>' +
+          '<path d="M25.6 34.6q4.4 2.8 8.8 0" stroke="#1f2937" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+      case 4: // rubah
+        return '<g class="az-part az-ear-l"><path d="M14 17L15 2l11 9z" fill="' + c[0] + '"/><path d="M17 14l.6-7 6 5z" fill="#1f2937"/></g>' +
+          '<g class="az-part az-ear-r"><path d="M46 17L45 2L34 11z" fill="' + c[0] + '"/><path d="M43 14l-.6-7-6 5z" fill="#1f2937"/></g>' +
+          '<circle cx="30" cy="24" r="15" fill="' + c[0] + '"/>' +
+          '<path d="M16 26q5 12 14 13q9-1 14-13q-7 4.4-14 4.4T16 26z" fill="#fff7ed"/>' +
+          azEyes(24, 36, 21.6) + '<path d="M26.6 31.6h6.8L30 35z" fill="#1f2937"/>';
+      case 6: // beruang
+        return '<g class="az-part az-ear-l"><circle cx="17" cy="13" r="7" fill="' + c[0] + '"/><circle cx="17" cy="13" r="3.2" fill="' + c[1] + '"/></g>' +
+          '<g class="az-part az-ear-r"><circle cx="43" cy="13" r="7" fill="' + c[0] + '"/><circle cx="43" cy="13" r="3.2" fill="' + c[1] + '"/></g>' +
+          '<circle cx="30" cy="25" r="15" fill="' + c[0] + '"/>' + azEyes(24, 36, 21.6) +
+          '<ellipse cx="30" cy="30" rx="8" ry="6" fill="' + c[1] + '"/>' +
+          '<ellipse cx="30" cy="27.4" rx="3.6" ry="2.7" fill="#1f2937"/>' +
+          '<path d="M30 30v2.4M26.6 35q3.4 2.6 6.8 0" stroke="#1f2937" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+      default: // katak: mata menonjol ikut berkedip
+        return '<ellipse cx="30" cy="27" rx="17" ry="13.4" fill="' + c[0] + '"/>' +
+          '<g class="az-part az-ear-l"><circle cx="19" cy="14" r="7" fill="' + c[0] + '"/><circle cx="19" cy="14" r="4" fill="#fff"/></g>' +
+          '<g class="az-part az-ear-r"><circle cx="41" cy="14" r="7" fill="' + c[0] + '"/><circle cx="41" cy="14" r="4" fill="#fff"/></g>' +
+          '<circle class="az-part az-eye" cx="19" cy="15" r="2.1" fill="#1f2937"/>' +
+          '<circle class="az-part az-eye" cx="41" cy="15" r="2.1" fill="#1f2937"/>' +
+          '<path d="M18 30q12 8 24 0" stroke="#14532d" stroke-width="1.9" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="16" cy="27" r="3" fill="#fda4af" opacity=".7"/><circle cx="44" cy="27" r="3" fill="#fda4af" opacity=".7"/>';
     }
+  }
+  // Karakter berbadan: kaki, ekor, badan, lengan, kepala — semua sendi.
+  function azShape(kind, c) {
+    if (kind === 5) { // lumba-lumba: badan melengkung, ekor + sirip bergerak
+      return '<g class="az-part az-body">' +
+        '<g class="az-part az-tail"><path d="M13 44q-8-1-11-8q7 1 10 5q1-5 5-7q1 7-1 11z" fill="' + c[0] + '"/></g>' +
+        '<path d="M10 46q3-19 22-23q15-3 23 7l-6 2.4q2.4 5.4-2 9Q33 50 19 48q-6-.6-9-2z" fill="' + c[0] + '"/>' +
+        '<path d="M18 47q12 2.4 22-4q-6 7-17 6.4q-4.4-.4-5-2.4z" fill="' + c[1] + '"/>' +
+        '<g class="az-part az-ear-l"><path d="M27 24q2.4-8 9-10q-.6 7-4.4 10.4z" fill="' + c[0] + '"/></g>' +
+        '<g class="az-part az-arm-r"><path d="M34 42q7 4 6 11q-7-1-9.4-7z" fill="' + c[0] + '"/></g>' +
+        '<g class="az-part az-arm-l"><path d="M24 44q-6 5-4 11q6-2 7.4-8z" fill="' + c[0] + '"/></g>' +
+        '<circle class="az-part az-eye" cx="46" cy="29" r="2.1" fill="#1f2937"/>' +
+        '<path d="M48.6 34.6q3.6 1 5.4-1" stroke="#1f2937" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+        '<g class="az-part az-leg-l"></g><g class="az-part az-leg-r"></g></g>';
+    }
+    var tail = (kind === 0 || kind === 4)
+      ? '<g class="az-part az-tail"><path d="M18 56q-11 2-13-9q8 1 12 6z" fill="' + c[0] + '"/></g>'
+      : (kind === 2 ? '<g class="az-part az-tail"><circle cx="16" cy="54" r="4.6" fill="#fff"/></g>' : '');
+    var legCol = kind === 3 ? '#1f2937' : c[0];
+    return tail +
+      '<g class="az-part az-leg-l"><rect x="21" y="56" width="6.4" height="11" rx="3.2" fill="' + legCol + '"/>' +
+        '<ellipse cx="23" cy="68" rx="4.6" ry="2.6" fill="' + legCol + '"/></g>' +
+      '<g class="az-part az-leg-r"><rect x="32.6" y="56" width="6.4" height="11" rx="3.2" fill="' + legCol + '"/>' +
+        '<ellipse cx="37" cy="68" rx="4.6" ry="2.6" fill="' + legCol + '"/></g>' +
+      '<g class="az-part az-body">' +
+        '<ellipse cx="30" cy="50" rx="12.6" ry="11" fill="' + c[0] + '"/>' +
+        '<ellipse cx="30" cy="53" rx="7.6" ry="7.4" fill="' + c[1] + '"/>' +
+        '<g class="az-part az-arm-l"><rect x="13.4" y="42" width="5.6" height="13" rx="2.8" fill="' + c[0] + '" transform="rotate(18 16 44)"/></g>' +
+        '<g class="az-part az-arm-r"><rect x="41" y="42" width="5.6" height="13" rx="2.8" fill="' + c[0] + '" transform="rotate(-18 44 44)"/></g>' +
+        '<g class="az-part az-head">' + azHead(kind, c) + '</g>' +
+      '</g>';
   }
   function azAccessory(kind, c) {
     switch (kind) {
-      case 0: // topi
-        return '<path d="M16 16a14 11 0 0 1 28 0z" fill="#7c3aed"/><rect x="11" y="15" width="38" height="4.6" rx="2.3" fill="#5b21b6"/>';
+      case 0: // topi di atas kepala
+        return '<path d="M17 13a13 10 0 0 1 26 0z" fill="#7c3aed"/><rect x="12" y="12" width="36" height="4.4" rx="2.2" fill="#5b21b6"/>';
       case 1: // kacamata
-        return '<g fill="none" stroke="#111827" stroke-width="2.2"><circle cx="22" cy="26" r="7"/><circle cx="38" cy="26" r="7"/><path d="M29 26h2M15 24l-5-2M45 24l5-2"/></g>';
-      case 2: // syal
-        return '<path d="M13 43q17 7 34 0l-2 8q-15 5-30 0z" fill="#dc2626"/><path d="M40 47l3 11h-7l-1-10z" fill="#b91c1c"/>';
+        return '<g fill="none" stroke="#111827" stroke-width="2"><circle cx="24" cy="22" r="6.4"/><circle cx="36" cy="22" r="6.4"/><path d="M30.4 22h-.8M17.6 20l-4.6-1.8M42.4 20l4.6-1.8"/></g>';
+      case 2: // syal di leher, ujungnya ikut badan
+        return '<path d="M18 39q12 5.4 24 0l-1.6 6.4q-10.8 4-20.8 0z" fill="#dc2626"/><path d="M38 43l2.4 10h-6.4l-.8-9z" fill="#b91c1c"/>';
       case 3: // pita
-        return '<path d="M42 10l10-6v12zM42 10L32 4v12z" fill="#ec4899"/><circle cx="42" cy="10" r="3.4" fill="#be185d"/>';
+        return '<path d="M41 8l9-5.4v10.8zM41 8L32 2.6v10.8z" fill="#ec4899"/><circle cx="41" cy="8" r="3.2" fill="#be185d"/>';
       default: return '';
     }
   }
   function decorateAvatar(el) {
     if (!el || el.dataset.azShape) return;
     var em = el.querySelector('.emoji');
-    if (!em) return; // foto profil TikTok: biarkan apa adanya
+    if (!em) { el.classList.add('az-idle'); return; } // foto profil: tetap dapat gerakan badan
     var nameEl = el.querySelector('.name-tag');
     var name = nameEl ? nameEl.textContent.trim() : '';
     if (!name) return;
     el.dataset.azShape = '1';
     var h = azHash(name.toLowerCase());
     // h tak bertanda (>>> 0) dan bisa > 2^31: geser HARUS pakai >>>,
-    // kalau >> hasilnya negatif, indeks palet/aksesoris jadi negatif,
-    // AZ_COLORS[negatif] undefined dan fungsi ini error sebelum SVG
-    // terpasang (emoji kucing bawaan tidak pernah terganti).
-    // Mode demo boleh memaksa bentuk/warna/aksesoris lewat data-az-*.
+    // kalau >> hasilnya negatif dan SVG tidak pernah terpasang.
     var shape = el.dataset.azForceShape !== undefined
       ? parseInt(el.dataset.azForceShape, 10) % 8 : h % 8;
     var acc = el.dataset.azForceAcc !== undefined
@@ -181,8 +261,9 @@
     var c = AZ_COLORS[el.dataset.azForceColor !== undefined
       ? parseInt(el.dataset.azForceColor, 10) % AZ_COLORS.length
       : (h >>> 6) % AZ_COLORS.length];
-    em.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true">' +
+    em.innerHTML = '<svg viewBox="0 0 60 72" aria-hidden="true">' +
       azShape(shape, c) + azAccessory(acc, c) + '</svg>';
+    if (!el.className.match(/az-(idle|walk|run|jump|wave|dance)/)) el.classList.add('az-idle');
   }
 
   var zone = null;
@@ -266,9 +347,11 @@
         if (n.nodeType !== 1) return;
         if (n.classList.contains('mini-avatar')) {
           var mm = info(n); mm.active = Date.now(); decorateAvatar(n);
+          setState(n, 'wave', 1700); // baru muncul: melambai menyapa
         } else if (n.classList.contains('comment-bubble')) {
           var p = n.closest && n.closest('.mini-avatar');
-          if (p) info(p).active = Date.now();   // komen = aktif lagi
+          if (p) { info(p).active = Date.now();   // komen = aktif lagi
+            if (!p.classList.contains('az-dance')) setState(p, 'jump', 760); }
         }
       });
     });
@@ -276,30 +359,54 @@
     startWander();
   }
 
-  // ── Jalan-jalan di dalam slot ──────────────────────────────────────────
-  // Tiap avatar punya target geser acak di dalam slotnya (maks setengah
-  // lebar slot dikurangi sedikit), bergerak pelan ke sana, berhenti
-  // sebentar, lalu jalan lagi. Slot tetap, jadi tidak pernah tumpuk.
+  // ── Mesin keadaan gerakan ──────────────────────────────────────────────
+  // idle (napas/kedip) -> jalan -> lari -> lompat -> melambai -> menari.
+  // Avatar tetap di slotnya (nama/poin tidak tumpuk) tapi badannya hidup:
+  // jalan santai, sesekali lari ke ujung slot, sesekali lompat sendiri,
+  // melambai saat baru muncul, menari saat jawaban benar.
+  var STATES = ['az-idle', 'az-walk', 'az-run', 'az-jump', 'az-wave', 'az-dance'];
+  function setState(el, state, durMs) {
+    if (!el) return;
+    STATES.forEach(function (c) { el.classList.remove(c); });
+    el.classList.add('az-' + state);
+    var m = info(el);
+    m.state = state;
+    m.stateUntil = durMs ? Date.now() + durMs : 0;
+    if (state === 'walk' || state === 'run') {
+      var slotW = parseFloat(el.style.getPropertyValue('--aw')) || SLOT_MIN;
+      var maxOff = Math.max(0, slotW / 2 - 14);
+      m.walkTarget = (Math.random() * 2 - 1) * maxOff;
+      if (Math.abs(m.walkTarget - (m.walkX || 0)) < maxOff * 0.7)
+        m.walkTarget = m.walkTarget >= 0 ? -maxOff : maxOff; // lari/jalan yang jauh sekalian
+    }
+  }
+  // Dipakai halaman demo untuk memperlihatkan gerakan bergantian.
+  window.__azSetState = setState;
+
   var walkTimer = 0;
   function wander() {
     if (!zone || !enabled) return;
-    var els = zone.querySelectorAll('.mini-avatar:not(.az-hidden)');
-    els.forEach(function (el) {
+    var now = Date.now();
+    zone.querySelectorAll('.mini-avatar:not(.az-hidden)').forEach(function (el) {
       var m = info(el);
-      var slotW = parseFloat(el.style.getPropertyValue('--aw')) || SLOT_MIN;
-      var maxOff = Math.max(0, slotW / 2 - 14);
-      if (m.walkX === undefined) { m.walkX = 0; m.walkTarget = 0; m.walkWait = Math.random() * 2000; }
-      if (m.walkWait > 0) { m.walkWait -= 120; return; }
-      var dx = m.walkTarget - m.walkX;
-      if (Math.abs(dx) < 1.5) {
-        m.walkTarget = (Math.random() * 2 - 1) * maxOff;
-        m.walkWait = 600 + Math.random() * 2400; // berhenti sebentar
+      if (m.walkX === undefined) { m.walkX = 0; m.walkTarget = 0; m.state = 'idle'; m.stateUntil = now + 400 + Math.random() * 1400; }
+      if (m.state === 'walk' || m.state === 'run') {
+        var dx = m.walkTarget - m.walkX;
+        var speed = m.state === 'run' ? 4.6 : 1.7; // px per 120ms
+        if (Math.abs(dx) < 2) { setState(el, 'idle', 500 + Math.random() * 2000); return; }
+        var step = Math.sign(dx) * Math.min(Math.abs(dx), speed);
+        m.walkX += step;
+        el.style.setProperty('--walk', m.walkX.toFixed(1) + 'px');
+        el.classList.toggle('az-face-left', step < 0);
         return;
       }
-      var step = Math.sign(dx) * Math.min(Math.abs(dx), 1.6); // kecepatan jalan
-      m.walkX += step;
-      el.style.setProperty('--walk', m.walkX.toFixed(1) + 'px');
-      el.classList.toggle('az-face-left', step < 0);
+      if (m.stateUntil && now < m.stateUntil) return; // jump/wave/dance/idle berjalan
+      // Pilih gerakan berikutnya: jalan paling sering, lari & lompat sesekali.
+      var r = Math.random();
+      if (r < 0.52) setState(el, 'walk');
+      else if (r < 0.72) setState(el, 'run');
+      else if (r < 0.86) setState(el, 'jump', 760);
+      else setState(el, 'idle', 700 + Math.random() * 2200);
     });
   }
   function startWander() {
@@ -324,6 +431,15 @@
   // Koneksi socket sendiri khusus mendengar sakelar. Game punya socket-nya
   // sendiri; yang ini tidak menggambar apa pun, cuma menerima
   // 'avatar:settings' (termasuk keadaan awal dari sendFullState server).
+  function danceFor(player) {
+    if (!zone || !player) return;
+    zone.querySelectorAll('.mini-avatar').forEach(function (el) {
+      var n = el.querySelector('.name-tag');
+      if (n && n.textContent.trim() === player) setState(el, 'dance', 2400);
+    });
+  }
+  window.__azDanceFor = danceFor;
+
   var socketTries = 0;
   function connectSettingsSocket() {
     if (!cfg.username || cfg.avatarOnly) return; // halaman avatar saja: sakelar diabaikan
@@ -337,6 +453,7 @@
       socket.on('avatar:settings', function (data) {
         if (data) setEnabled(data.enabled !== false);
       });
+      socket.on('answer:correct', function (data) { danceFor(data && data.player); });
     } catch (e) { /* overlay tetap jalan tanpa sakelar langsung */ }
   }
 
