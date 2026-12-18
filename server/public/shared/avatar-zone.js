@@ -169,9 +169,20 @@
     if (!name) return;
     el.dataset.azShape = '1';
     var h = azHash(name.toLowerCase());
-    var c = AZ_COLORS[(h >> 6) % AZ_COLORS.length];
+    // h tak bertanda (>>> 0) dan bisa > 2^31: geser HARUS pakai >>>,
+    // kalau >> hasilnya negatif, indeks palet/aksesoris jadi negatif,
+    // AZ_COLORS[negatif] undefined dan fungsi ini error sebelum SVG
+    // terpasang (emoji kucing bawaan tidak pernah terganti).
+    // Mode demo boleh memaksa bentuk/warna/aksesoris lewat data-az-*.
+    var shape = el.dataset.azForceShape !== undefined
+      ? parseInt(el.dataset.azForceShape, 10) % 8 : h % 8;
+    var acc = el.dataset.azForceAcc !== undefined
+      ? parseInt(el.dataset.azForceAcc, 10) % 5 : (h >>> 3) % 5;
+    var c = AZ_COLORS[el.dataset.azForceColor !== undefined
+      ? parseInt(el.dataset.azForceColor, 10) % AZ_COLORS.length
+      : (h >>> 6) % AZ_COLORS.length];
     em.innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true">' +
-      azShape(h % 8, c) + azAccessory((h >> 3) % 5, c) + '</svg>';
+      azShape(shape, c) + azAccessory(acc, c) + '</svg>';
   }
 
   var zone = null;

@@ -113,9 +113,21 @@
       ['Rara', 320], ['Bimo', 210], ['Sinta', 540], ['Dimas', 95],
       ['Amel', 430], ['Rizky', 150], ['Nindy', 610], ['SultanR', 780]
     ];
-    contoh.forEach(function (c) {
+    contoh.forEach(function (c, i) {
       scores[c[0]] = c[1];
       spawn({ player: c[0], emoji: '🐱' });
+      // Pratinjau menampilkan kedelapan bentuk + warna berbeda, sebagian
+      // beraksesoris, supaya kelihatan bedanya (hash nama contoh saja
+      // tidak menjamin 8 bentuk unik).
+      var el = avatars[c[0]];
+      if (el) {
+        el.dataset.azForceShape = String(i % 8);
+        el.dataset.azForceColor = String(i % 8);
+        el.dataset.azForceAcc = String(i % 5);
+        delete el.dataset.azShape;
+        var em = el.querySelector('.emoji');
+        if (em) em.textContent = '🐱';
+      }
     });
     var sapaan = ['Halo!', 'Gas terus!', 'Aku duluan', 'Seru banget', 'Mantap!'];
     var gi = 0;
@@ -147,6 +159,6 @@
   });
 })();
 </script>
-<script src="/shared/avatar-zone.js"></script>
+<script src="/shared/avatar-zone.js?v=20261218b"></script>
 </body>
 </html>
