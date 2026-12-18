@@ -97,6 +97,34 @@
     setTimeout(function () { b.remove(); }, 3500);
   }
 
+  // Mode pratinjau ?demo=1: avatar contoh beda bentuk jalan-jalan tanpa
+  // perlu live, di atas latar gelap supaya kelihatan. Tanpa demo halaman
+  // tetap transparan bersih (di browser biasa transparan tampil putih,
+  // dan avatar hanya muncul saat penonton live berkomentar).
+  var demo = /[?&]demo=1\b/.test(window.location.search);
+  if (demo) {
+    document.body.style.background = 'linear-gradient(180deg,#1f2937,#111827)';
+    var label = document.createElement('div');
+    label.textContent = 'Pratinjau avatar penonton';
+    label.style.cssText = 'position:fixed;top:14px;left:0;right:0;text-align:center;' +
+      'color:#f9fafb;font-weight:700;font-size:15px';
+    document.body.appendChild(label);
+    var contoh = [
+      ['Rara', 320], ['Bimo', 210], ['Sinta', 540], ['Dimas', 95],
+      ['Amel', 430], ['Rizky', 150], ['Nindy', 610], ['SultanR', 780]
+    ];
+    contoh.forEach(function (c) {
+      scores[c[0]] = c[1];
+      spawn({ player: c[0], emoji: '🐱' });
+    });
+    var sapaan = ['Halo!', 'Gas terus!', 'Aku duluan', 'Seru banget', 'Mantap!'];
+    var gi = 0;
+    setInterval(function () {
+      var c = contoh[gi++ % contoh.length];
+      bubble(c[0], sapaan[gi % sapaan.length]);
+    }, 2200);
+  }
+
   var socket = io({ reconnection: true, reconnectionDelay: 1000 });
   socket.on('connect', function () { socket.emit('join-avatar', cfg.username); });
   socket.on('avatar:sync', function (list) {
