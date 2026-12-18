@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avatar Penonton</title>
+<style>
+  /* Halaman avatar saja: latar transparan, tanpa game/skor/latar.
+     Ditambahkan sebagai aset/layer terpisah di aplikasi live. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: transparent; overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  #avatarZone { position: fixed; left: 0; right: 0; bottom: 0; height: 96px; }
+  .mini-avatar { position: absolute; bottom: 4px; display: flex; flex-direction: column;
+    align-items: center; gap: 1px; pointer-events: none; }
+  .mini-avatar .name-tag { background: rgba(0,0,0,.65); color: #fff; font-size: 11px;
+    font-weight: 700; padding: 1px 7px; border-radius: 999px; line-height: 1.5; }
+  .mini-avatar .emoji { font-size: 40px; line-height: 1.15; }
+  .mini-avatar img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2px solid rgba(255,255,255,.85); }
+  .mini-avatar .av-score { background: rgba(0,0,0,.65); color: #fbbf24; font-size: 11px;
+    font-weight: 800; padding: 1px 7px; border-radius: 999px; line-height: 1.5; }
+  .mini-avatar .comment-bubble { position: absolute; bottom: calc(100% + 4px); left: 50%;
+    transform: translateX(-50%); background: #fff; color: #111827; font-size: 12px;
+    font-weight: 600; padding: 4px 9px; border-radius: 12px; max-width: 150px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="avatarZone"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.TTS_LIVE_V2_CONFIG || {};
+  var zone = document.getElementById('avatarZone');
+  var avatars = {};   // player -> elemen .mini-avatar
+  var scores = {};    // player -> poin
+
+  function scoreText(player) {
+    var v = scores[player] || 0;
+    return v + ' poin';
+  }
+
+  function spawn(data) {
+    if (!data || !data.player || avatars[data.player]) return;
+    var el = document.createElement('div');
+    el.className = 'mini-avatar';
+
+    var name = document.createElement('div');
+    name.className = 'name-tag';
+    name.textContent = data.player;
+    el.appendChild(name);
+
+    if (data.avatarType === 'tiktok' && data.profileUrl) {
+      var img = document.createElement('img');
+      img.src = data.profileUrl;
+      img.alt = '';
+      img.onerror = function () {
+        var em = document.createElement('div');
+        em.className = 'emoji';
+        em.textContent = data.emoji || '🐱';
+        img.replaceWith(em);
+      };
+      el.appendChild(img);
+    } else {
+      var emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = data.emoji || '🐱';
+      el.appendChild(emoji);
+    }
+
+    var score = document.createElement('div');
+    score.className = 'av-score';
+    score.textContent = scoreText(data.player);
+    el.appendChild(score);
+
+    avatars[data.player] = el;
+    zone.appendChild(el);
+  }
+
+  function remove(player) {
+    var el = avatars[player];
+    if (el) { el.remove(); delete avatars[player]; }
+  }
+
+  function bubble(player, text) {
+    var el = avatars[player];
+    if (!el || !text) return;
+    var old = el.querySelector('.comment-bubble');
+    if (old) old.remove();
+    var b = document.createElement('div');
+    b.className = 'comment-bubble';
+    b.textContent = text;
+    el.appendChild(b);
+    setTimeout(function () { b.remove(); }, 3500);
+  }
+
+  var socket = io({ reconnection: true, reconnectionDelay: 1000 });
+  socket.on('connect', function () { socket.emit('join-avatar', cfg.username); });
+  socket.on('avatar:sync', function (list) {
+    (list || []).forEach(spawn);
+  });
+  socket.on('avatar:spawn', spawn);
+  socket.on('avatar:remove', function (data) { if (data) remove(data.player); });
+  socket.on('avatar:reset', function () {
+    Object.keys(avatars).forEach(remove);
+  });
+  socket.on('scores:update', function (data) {
+    scores = data || {};
+    Object.keys(avatars).forEach(function (player) {
+      var s = avatars[player].querySelector('.av-score');
+      if (s) s.textContent = scoreText(player);
+    });
+  });
+  socket.on('chat:comment', function (data) {
+    if (data) bubble(data.player, data.text);
+  });
+})();
+</script>
+<script src="/shared/avatar-zone.js"></script>
+</body>
+</html>

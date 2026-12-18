@@ -172,6 +172,9 @@ class Room {
     this.username = username;
     this.io = io;
     this.roomName = `room_${username}`;
+    // Halaman avatar saja (aset terpisah) join ke room ini. Avatar di sana
+    // SELALU tampil, tidak ikut sakelar avatar overlay kuis.
+    this.avatarRoomName = `room_${username}_avatar`;
     this.roomDir = path.join(dataDir, 'rooms', username);
     this.templateDir = templateDir;
     this.aiClientPath = aiClientPath;
@@ -391,6 +394,10 @@ class Room {
     try {
       JSON.stringify(payload);
       this.io.to(this.roomName).emit(event, payload);
+      // Halaman avatar saja butuh poin + bubble komentar juga.
+      if (event === 'scores:update' || event === 'chat:comment') {
+        this.io.to(this.avatarRoomName).emit(event, payload);
+      }
     } catch (err) {
       console.error(`❌ [Room ${this.username}] emit('${event}') dibatalkan, payload bermasalah (${findCircularPath(payload) || 'cek manual'}): ${err.message}`);
     }
@@ -405,8 +412,20 @@ class Room {
     }
   }
 
+  // Spawn avatar: overlay kuis hanya kalau sakelar nyala, halaman avatar
+  // saja selalu menerima (justru itu gunanya aset terpisah).
+  emitAvatarSpawn(payload) {
+    if (this.avatarSettings.enabled) this.emit('avatar:spawn', payload);
+    try { this.io.to(this.avatarRoomName).emit('avatar:spawn', payload); } catch (e) {}
+  }
+
   // Dikirim ke satu overlay yang baru join (atau join ulang setelah reconnect).
-  sendFullState(socket) {
+  sendFullState(socket, opts) {
+    if (opts && opts.avatarOnly) {
+      this.emitTo(socket, 'scores:update', this.buildFullScorePayload());
+      this.emitTo(socket, 'avatar:sync', this.avatarSyncPayload());
+      return;
+    }
     try {
       this.emitTo(socket, 'update', this.activeGame.buildStatePayload());
     } catch (err) {
@@ -525,6 +544,7 @@ class Room {
     clearTimeout(this.sessionAvatars[player].timer);
     delete this.sessionAvatars[player];
     this.emit('avatar:remove', { player });
+    try { this.io.to(this.avatarRoomName).emit('avatar:remove', { player }); } catch (e) {}
   }
 
   assignAvatarIfNeeded(player, profileUrl) {
@@ -555,6 +575,7 @@ class Room {
     for (const p of Object.keys(this.sessionAvatars)) clearTimeout(this.sessionAvatars[p].timer);
     this.sessionAvatars = {};
     this.emit('avatar:reset');
+    try { this.io.to(this.avatarRoomName).emit('avatar:reset'); } catch (e) {}
   }
 
   // ---------- status live TikTok ----------
@@ -866,8 +887,8 @@ class Room {
     if (!msg) return;
 
     const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(name, profileUrl) || {};
-    if (this.avatarSettings.enabled && (emoji || (avatarUrl && useProfilePic))) {
-      this.emit('avatar:spawn', { player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+    if (emoji || (avatarUrl && useProfilePic)) {
+      this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
     this.emit('chat:comment', { player: name, text: msg });
 
@@ -986,7 +1007,7 @@ class Room {
 
     const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(player, payload.profileUrl) || {};
     if (emoji || (avatarUrl && useProfilePic)) {
-      this.emit('avatar:spawn', { player, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+      this.emitAvatarSpawn({ player, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
 
     this.emit('update', game.buildStatePayload());
@@ -1012,7 +1033,7 @@ class Room {
         this.recordRoundScore(name, result.points || 0); // tap: masuk skor ronde, bukan daftar jawaban
         const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(name, profileUrl) || {};
         if (emoji || (avatarUrl && useProfilePic)) {
-          this.emit('avatar:spawn', { player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+          this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
         }
         if (this.activeGame.isComplete()) this.handleRoundCompleted();
       }
