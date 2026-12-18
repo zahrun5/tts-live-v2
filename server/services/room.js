@@ -395,7 +395,7 @@ class Room {
       JSON.stringify(payload);
       this.io.to(this.roomName).emit(event, payload);
       // Halaman avatar saja butuh poin + bubble komentar juga.
-      if (event === 'scores:update' || event === 'chat:comment') {
+      if (event === 'scores:update' || event === 'chat:comment' || event === 'answer:correct') {
         this.io.to(this.avatarRoomName).emit(event, payload);
       }
     } catch (err) {
