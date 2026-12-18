@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Penonton</title>
+<style>
+  /* Halaman chat saja: latar transparan, tanpa game/latar.
+     Gayanya mengikuti chat PusLive: gelembung membulat, foto profil
+     bulat, nama tebal berwarna, komentar baru pop masuk dari bawah,
+     yang lama memudar di atas. Ditambahkan sebagai layer terpisah
+     di aplikasi live. */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: transparent; overflow: hidden;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  #chatZone { position: fixed; left: 12px; right: 12px; bottom: 12px; top: 12px;
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+    overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 90px); }
+  .chat-msg { align-self: flex-start; max-width: 92%;
+    background: rgba(17, 24, 39, .72); color: #f9fafb;
+    border-radius: 18px; padding: 7px 14px 7px 7px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; line-height: 1.3; word-break: break-word;
+    animation: chatpop .25s ease-out; transition: opacity .8s ease; }
+  .chat-msg.fading { opacity: 0; }
+  .chat-msg img { width: 36px; height: 36px; border-radius: 50%; flex: none;
+    object-fit: cover; background: #ffb070; }
+  .chat-msg .emoji { width: 36px; height: 36px; flex: none; font-size: 30px;
+    line-height: 36px; text-align: center; }
+  .chat-msg .n { color: #fbbf24; font-weight: 800; margin-right: 6px; }
+  @keyframes chatpop {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div id="chatZone"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(function () {
+  'use strict';
+  var cfg = window.TTS_LIVE_V2_CONFIG || {};
+  var zone = document.getElementById('chatZone');
+  var MAKS = 14;          // seperti chat PusLive: tampil 14 terakhir
+  var UMUR_MS = 30000;    // komentar hilang perlahan sesudah 30 detik
+
+  function addMsg(data) {
+    if (!data || !data.player || !data.text) return;
+    var d = document.createElement('div');
+    d.className = 'chat-msg';
+
+    if (data.profileUrl) {
+      var img = document.createElement('img');
+      img.src = data.profileUrl;
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      img.onerror = function () {
+        var em = document.createElement('span');
+        em.className = 'emoji';
+        em.textContent = data.emoji || '🐱';
+        img.replaceWith(em);
+      };
+      d.appendChild(img);
+    } else {
+      var emoji = document.createElement('span');
+      emoji.className = 'emoji';
+      emoji.textContent = data.emoji || '🐱';
+      d.appendChild(emoji);
+    }
+
+    var body = document.createElement('span');
+    var name = document.createElement('span');
+    name.className = 'n';
+    name.textContent = data.player + ':';
+    body.appendChild(name);
+    body.appendChild(document.createTextNode(data.text));
+    d.appendChild(body);
+
+    zone.appendChild(d);
+    while (zone.children.length > MAKS) zone.removeChild(zone.firstChild);
+
+    setTimeout(function () {
+      d.classList.add('fading');
+      setTimeout(function () { d.remove(); }, 900);
+    }, UMUR_MS);
+  }
+
+  // Mode pratinjau ?demo=1: komentar contoh di latar gelap supaya
+  // kelihatan tanpa live. Tanpa demo halaman transparan bersih
+  // (di browser biasa transparan tampil putih kosong, komentar baru
+  // muncul saat penonton live berkomentar).
+  var demo = /[?&]demo=1\b/.test(window.location.search);
+  if (demo) {
+    document.body.style.background = 'linear-gradient(180deg,#1f2937,#111827)';
+    var label = document.createElement('div');
+    label.textContent = 'Pratinjau chat penonton';
+    label.style.cssText = 'position:fixed;top:14px;left:0;right:0;text-align:center;' +
+      'color:#f9fafb;font-weight:700;font-size:15px';
+    document.body.appendChild(label);
+    var contoh = [
+      ['Rara', 'Halo, baru gabung!'], ['Bimo', 'Gas terus Mang'],
+      ['Sinta', 'Soalnya seru banget'], ['Dimas', 'Aku tahu jawabannya'],
+      ['Amel', 'Semangat semuanya'], ['Rizky', 'Hampir ketebak tadi'],
+      ['Nindy', 'Live-nya rame ya'], ['SultanR', 'Lanjut ronde berikutnya']
+    ];
+    var i = 0;
+    function contohBerikut() {
+      var c = contoh[i++ % contoh.length];
+      addMsg({ player: c[0], text: c[1] });
+    }
+    contohBerikut(); contohBerikut(); contohBerikut();
+    setInterval(contohBerikut, 2200);
+  }
+
+  var socket = io({ reconnection: true, reconnectionDelay: 1000 });
+  socket.on('connect', function () { socket.emit('join-chat', cfg.username); });
+  socket.on('chat:comment', addMsg);
+})();
+</script>
+</body>
+</html>

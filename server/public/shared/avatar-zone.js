@@ -6,15 +6,13 @@
  * nama/poinnya jadi tidak terbaca.
  *
  * Cara kerja: script ini TIDAK mengubah kode game. Game tetap membuat elemen
- * `.mini-avatar` di `#avatarZone`; di sini kita
- *   1. membagi avatar ke slot grid (maks 2 baris), tidak mungkin tumpang tindih,
- *   2. avatar jalan-jalan di dalam slotnya sendiri (geser kiri-kanan +
- *      memantul kecil + arah hadap mengikuti arah jalan), jadi tetap hidup
- *      tapi nama/poin tidak saling tumpuk,
- *   3. mematikan posisi acak milik game lewat CSS `!important` (aturan stylesheet
- *      !important mengalahkan `el.style.left = ...` dari game),
- *   4. kalau penonton lebih banyak dari slot, yang paling lama diam disembunyikan
- *      dan yang baru komen/masuk dapat slot.
+ * `.mini-avatar` di `#avatarZone`; di sini avatar BEBAS berkeliaran seperti
+ * buatan Paman dulu: tiap avatar memilih tujuan acak di zona, jalan atau
+ * lari ke sana, sesekali lompat, berhenti sebentar, lalu tujuan baru.
+ * Tidak ada slot grid / barisan rapi. Nama/poin dijaga terbaca sebisa
+ * mungkin dengan pemisahan ringan antar avatar (bukan slot), dan avatar
+ * dikecilkan bertahap kalau penonton sangat banyak. Yang paling lama diam
+ * disembunyikan kalau melebihi batas tampil.
  *
  * Sakelar avatar penonton (pengaturan per pengguna di dashboard):
  * keadaan awal dari window.TTS_LIVE_V2_CONFIG.avatarEnabled, perubahan
@@ -29,12 +27,11 @@
   if (window.__avatarZoneInit) return;
   window.__avatarZoneInit = true;
 
-  var SLOT_MIN = 64;   // lebar minimum satu slot (px) -> menentukan jumlah kolom
-  var SLOT_MAX = 84;   // lebar maksimum satu slot kalau avatar sedikit
-  var ROW_H = 104;      // tinggi satu baris: nama + foto + poin
-  var MAX_ROWS = 2;
-  var PAD_BOTTOM = 4;
+  var AV_W = 72;       // lebar avatar (px)
+  var AV_H = 104;      // tinggi avatar: nama + badan + poin
+  var PAD = 4;
   var PIN_TOP = 3;     // juara skor yang selalu tampil
+  var MAX_SHOW = 30;   // batas avatar tampil sekaligus
 
   function injectStyle() {
     if (document.getElementById('avatar-zone-css')) return;
@@ -43,12 +40,11 @@
     st.textContent =
       '#avatarZone{overflow:visible}' +
       '#avatarZone .mini-avatar{' +
-        'left:var(--ax,0px)!important;bottom:var(--ay,' + PAD_BOTTOM + 'px)!important;' +
-        'width:var(--aw,' + SLOT_MIN + 'px);' +
-        'transition:left .6s ease,bottom .6s ease!important}' +
+        'left:0!important;bottom:0!important;width:' + AV_W + 'px;' +
+        'transform:translate(var(--ax,0px),calc(-1 * var(--ay,' + PAD + 'px))) scale(var(--ascale,1));' +
+        'transform-origin:50% 100%;will-change:transform}' +
       '#avatarZone .mini-avatar.az-hidden{display:none!important}' +
-      '#avatarZone .mini-avatar{transform:translateX(var(--walk,0px))}' +
-      '#avatarZone .mini-avatar .name-tag{max-width:calc(var(--aw,' + SLOT_MIN + 'px) - 6px)!important;' +
+      '#avatarZone .mini-avatar .name-tag{max-width:76px!important;' +
         'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}' +
       '#avatarZone .mini-avatar .av-score{max-width:100%;overflow:hidden;text-overflow:clip}' +
       '#avatarZone .mini-avatar .comment-bubble{z-index:6}' +
@@ -123,13 +119,13 @@
 
   // ── Bentuk avatar beda-beda ──────────────────────────────────────────
   // 8 hewan (kucing, anjing, kelinci, panda, rubah, lumba-lumba, beruang,
-  // katak) x 5 aksesoris (topi, kacamata, syal, pita, tanpa) x palet warna,
+  // katak) x 5 aksesoris netral (topi, kacamata, syal, headphone, tanpa)
   // dipilih dari hash username: penonton yang sama selalu dapat kombinasi
   // yang sama antar sesi, penonton berbeda terlihat berbeda. SVG inline
   // ringan, menggantikan emoji di elemen .emoji (foto profil TikTok tetap).
   var AZ_COLORS = [
-    ['#f59e0b', '#fde68a'], ['#38bdf8', '#e0f2fe'], ['#f472b6', '#fce7f3'],
-    ['#a78bfa', '#ede9fe'], ['#34d399', '#d1fae5'], ['#fb7185', '#ffe4e6'],
+    ['#f59e0b', '#fde68a'], ['#38bdf8', '#e0f2fe'], ['#2dd4bf', '#ccfbf1'],
+    ['#a78bfa', '#ede9fe'], ['#34d399', '#d1fae5'], ['#fb923c', '#ffedd5'],
     ['#facc15', '#fef9c3'], ['#94a3b8', '#f1f5f9']
   ];
   function azHash(str) {
@@ -238,8 +234,12 @@
         return '<g fill="none" stroke="#111827" stroke-width="2"><circle cx="24" cy="22" r="6.4"/><circle cx="36" cy="22" r="6.4"/><path d="M30.4 22h-.8M17.6 20l-4.6-1.8M42.4 20l4.6-1.8"/></g>';
       case 2: // syal di leher, ujungnya ikut badan
         return '<path d="M18 39q12 5.4 24 0l-1.6 6.4q-10.8 4-20.8 0z" fill="#dc2626"/><path d="M38 43l2.4 10h-6.4l-.8-9z" fill="#b91c1c"/>';
-      case 3: // pita
-        return '<path d="M41 8l9-5.4v10.8zM41 8L32 2.6v10.8z" fill="#ec4899"/><circle cx="41" cy="8" r="3.2" fill="#be185d"/>';
+      case 3: // headphone: bando + bantalan telinga, netral
+        return '<path d="M14 26a17 17 0 0 1 32 0" fill="none" stroke="#111827" stroke-width="3.4" stroke-linecap="round"/>' +
+          '<rect x="9.4" y="23" width="7.6" height="13" rx="3.4" fill="#111827"/>' +
+          '<rect x="43" y="23" width="7.6" height="13" rx="3.4" fill="#111827"/>' +
+          '<rect x="11.6" y="26" width="3.2" height="7" rx="1.6" fill="#f59e0b"/>' +
+          '<rect x="45.2" y="26" width="3.2" height="7" rx="1.6" fill="#f59e0b"/>';
       default: return '';
     }
   }
@@ -288,24 +288,29 @@
     return s ? (parseInt(s.textContent, 10) || 0) : 0;
   }
 
+  function zoneHeight(count) {
+    // Zona cukup tinggi buat lari-larian bebas, tidak cuma dua baris.
+    if (count <= 8) return 190;
+    if (count <= 18) return 240;
+    return 290;
+  }
+  function scaleFor(count) {
+    if (count <= 10) return 1;
+    if (count <= 18) return 0.86;
+    if (count <= 26) return 0.74;
+    return 0.64;
+  }
   function layout() {
     raf = 0;
     if (!zone || !enabled) return;
     var W = zone.clientWidth;
     if (!W) return;
-
     var all = [];
     for (var i = 0; i < zone.children.length; i++) {
       var c = zone.children[i];
       if (c.classList && c.classList.contains('mini-avatar')) all.push(c);
     }
-
-    var perRow = Math.max(1, Math.floor(W / SLOT_MIN));
-    var slotW = Math.min(SLOT_MAX, W / perRow);
-    var cap = perRow * MAX_ROWS;
-
-    // Yang tampil = 3 skor tertinggi (selalu, biar juara tidak hilang) + sisanya
-    // yang paling baru aktif (masuk / komen), total maksimal `cap`.
+    var cap = Math.min(MAX_SHOW, Math.max(8, Math.floor(W / 26)));
     var pinned = all.filter(function (el) { return scoreOf(el) > 0; })
       .sort(function (a, b) { return scoreOf(b) - scoreOf(a); })
       .slice(0, Math.min(PIN_TOP, cap));
@@ -315,28 +320,34 @@
     var shown = pinned.concat(byActive.slice(0, cap - pinned.length));
     var shownSet = new Set(shown);
     all.forEach(function (el) { el.classList.toggle('az-hidden', !shownSet.has(el)); });
-
-    // Urutan slot: berdasarkan urutan masuk (stabil), bukan urutan aktivitas.
-    shown.sort(function (a, b) { return info(a).seq - info(b).seq; });
-
-    var rows = Math.max(1, Math.ceil(shown.length / perRow));
-    shown.forEach(function (el, idx) {
-      var row = Math.floor(idx / perRow);
-      var col = idx % perRow;
-      var inRow = Math.min(perRow, shown.length - row * perRow);
-      var x = (W - inRow * slotW) / 2 + col * slotW;
-      el.style.setProperty('--ax', x.toFixed(1) + 'px');
-      el.style.setProperty('--ay', (PAD_BOTTOM + row * ROW_H) + 'px');
-      el.style.setProperty('--aw', slotW.toFixed(1) + 'px');
-    });
-
-    if (rows !== lastRows) {
-      lastRows = rows;
-      var h = Math.max(96, rows * ROW_H + PAD_BOTTOM + 6);
+    var h = zoneHeight(shown.length);
+    if (h !== lastRows) {
+      lastRows = h;
       zone.style.setProperty('height', h + 'px', 'important');
       zone.style.setProperty('min-height', h + 'px', 'important');
       zone.style.setProperty('flex', '0 0 ' + h + 'px', 'important');
     }
+    var sc = scaleFor(shown.length);
+    shown.forEach(function (el) {
+      var m = info(el);
+      if (m.x === undefined) {
+        m.x = Math.random() * Math.max(1, W - AV_W);
+        m.y = Math.random() * Math.max(1, h - AV_H) * 0.7;
+        m.tx = m.x; m.ty = m.y;
+      }
+      m.x = Math.max(0, Math.min(W - AV_W, m.x));
+      m.y = Math.max(0, Math.min(h - AV_H, m.y));
+      el.style.setProperty('--ascale', sc);
+      paint(el, m);
+    });
+  }
+  function paint(el, m) {
+    var W = zone ? zone.clientWidth : 360;
+    m.x = Math.max(0, Math.min(Math.max(0, W - AV_W), m.x));
+    m.y = Math.max(0, Math.min(Math.max(0, (lastRows || 220) - AV_H), m.y));
+    el.style.setProperty('--ax', m.x.toFixed(1) + 'px');
+    el.style.setProperty('--ay', (PAD + m.y).toFixed(1) + 'px');
+    el.style.zIndex = String(100 - Math.round(m.y)); // yang di depan menimpa
   }
 
   function schedule() { if (!raf) raf = requestAnimationFrame(layout); }
@@ -361,10 +372,18 @@
 
   // ── Mesin keadaan gerakan ──────────────────────────────────────────────
   // idle (napas/kedip) -> jalan -> lari -> lompat -> melambai -> menari.
-  // Avatar tetap di slotnya (nama/poin tidak tumpuk) tapi badannya hidup:
-  // jalan santai, sesekali lari ke ujung slot, sesekali lompat sendiri,
-  // melambai saat baru muncul, menari saat jawaban benar.
+  // Avatar bebas berkeliaran ke tujuan acak di zona, lari dan lompat
+  // sesukanya, melambai saat baru muncul, menari saat jawaban benar.
   var STATES = ['az-idle', 'az-walk', 'az-run', 'az-jump', 'az-wave', 'az-dance'];
+  function pickTarget(el, m) {
+    var W = zone ? zone.clientWidth : 360;
+    var H = lastRows || 220;
+    // Tujuan acak di mana saja di zona, agak condong ke bawah (lantai).
+    m.tx = Math.random() * Math.max(1, W - AV_W);
+    m.ty = Math.pow(Math.random(), 1.4) * Math.max(1, H - AV_H);
+    if (m.x !== undefined && Math.abs(m.tx - m.x) < 70)
+      m.tx = m.tx < W / 2 ? W - AV_W - Math.random() * 60 : Math.random() * 60;
+  }
   function setState(el, state, durMs) {
     if (!el) return;
     STATES.forEach(function (c) { el.classList.remove(c); });
@@ -372,13 +391,7 @@
     var m = info(el);
     m.state = state;
     m.stateUntil = durMs ? Date.now() + durMs : 0;
-    if (state === 'walk' || state === 'run') {
-      var slotW = parseFloat(el.style.getPropertyValue('--aw')) || SLOT_MIN;
-      var maxOff = Math.max(0, slotW / 2 - 14);
-      m.walkTarget = (Math.random() * 2 - 1) * maxOff;
-      if (Math.abs(m.walkTarget - (m.walkX || 0)) < maxOff * 0.7)
-        m.walkTarget = m.walkTarget >= 0 ? -maxOff : maxOff; // lari/jalan yang jauh sekalian
-    }
+    if (state === 'walk' || state === 'run') pickTarget(el, m);
   }
   // Dipakai halaman demo untuk memperlihatkan gerakan bergantian.
   window.__azSetState = setState;
@@ -387,31 +400,53 @@
   function wander() {
     if (!zone || !enabled) return;
     var now = Date.now();
-    zone.querySelectorAll('.mini-avatar:not(.az-hidden)').forEach(function (el) {
+    var els = Array.prototype.slice.call(
+      zone.querySelectorAll('.mini-avatar:not(.az-hidden)'));
+    // Pemisahan ringan: dorong pelan avatar yang terlalu berdekatan supaya
+    // nama/poin tidak tumpuk persis. Bukan slot, cuma jangan nempel.
+    for (var i = 0; i < els.length; i++) {
+      var a = info(els[i]);
+      if (a.x === undefined) continue;
+      for (var j = i + 1; j < els.length; j++) {
+        var b = info(els[j]);
+        if (b.x === undefined) continue;
+        var dx = b.x - a.x, dy = b.y - a.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 > 0.01 && d2 < 42 * 42) {
+          var d = Math.sqrt(d2), push = (42 - d) / d * 0.9;
+          a.x -= dx * push; a.y -= dy * push * 0.6;
+          b.x += dx * push; b.y += dy * push * 0.6;
+        }
+      }
+    }
+    els.forEach(function (el) {
       var m = info(el);
-      if (m.walkX === undefined) { m.walkX = 0; m.walkTarget = 0; m.state = 'idle'; m.stateUntil = now + 400 + Math.random() * 1400; }
+      if (m.x === undefined) { layout(); return; }
+      if (!m.state) { m.state = 'idle'; m.stateUntil = now + 300 + Math.random() * 1200; }
       if (m.state === 'walk' || m.state === 'run') {
-        var dx = m.walkTarget - m.walkX;
-        var speed = m.state === 'run' ? 4.6 : 1.7; // px per 120ms
-        if (Math.abs(dx) < 2) { setState(el, 'idle', 500 + Math.random() * 2000); return; }
-        var step = Math.sign(dx) * Math.min(Math.abs(dx), speed);
-        m.walkX += step;
-        el.style.setProperty('--walk', m.walkX.toFixed(1) + 'px');
-        el.classList.toggle('az-face-left', step < 0);
+        var dx = m.tx - m.x, dy = m.ty - m.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var speed = m.state === 'run' ? 7.5 : 2.6; // px per 90ms
+        if (dist < 4) { setState(el, 'idle', 400 + Math.random() * 1800); paint(el, m); return; }
+        var step = Math.min(dist, speed);
+        m.x += dx / dist * step;
+        m.y += dy / dist * step;
+        if (Math.abs(dx) > 3) el.classList.toggle('az-face-left', dx < 0);
+        paint(el, m);
         return;
       }
-      if (m.stateUntil && now < m.stateUntil) return; // jump/wave/dance/idle berjalan
-      // Pilih gerakan berikutnya: jalan paling sering, lari & lompat sesekali.
+      paint(el, m);
+      if (m.stateUntil && now < m.stateUntil) return;
       var r = Math.random();
-      if (r < 0.52) setState(el, 'walk');
-      else if (r < 0.72) setState(el, 'run');
-      else if (r < 0.86) setState(el, 'jump', 760);
-      else setState(el, 'idle', 700 + Math.random() * 2200);
+      if (r < 0.44) setState(el, 'walk');
+      else if (r < 0.74) setState(el, 'run');
+      else if (r < 0.88) setState(el, 'jump', 760);
+      else setState(el, 'idle', 600 + Math.random() * 2000);
     });
   }
   function startWander() {
     if (walkTimer) return;
-    walkTimer = setInterval(wander, 120);
+    walkTimer = setInterval(wander, 90);
   }
 
   // ── Sakelar avatar penonton ────────────────────────────────────────────

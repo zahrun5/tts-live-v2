@@ -7,7 +7,8 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
-#game-frame { width: 100%; height: 100%; border: none; display: block; }
+.game-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: none; display: block; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.game-frame.active { opacity: 1; pointer-events: auto; }
 #fs-hint {
   position: fixed; inset: 0; background: rgba(0,0,0,0.85);
   display: flex; align-items: center; justify-content: center;
@@ -29,16 +30,20 @@ html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
 
 <div id=fs-hint><span>🎮</span>Ketuk untuk masuk overlay<div style="font-size:.9rem;font-weight:400;opacity:.8">Ketuk 2x di overlay untuk keluar</div></div>
 <div id=switching-banner>🔀 Ganti game...</div>
-<iframe id=game-frame src= allowfullscreen></iframe>
+<iframe id=game-frame-a class=game-frame allowfullscreen></iframe>
+<iframe id=game-frame-b class=game-frame allowfullscreen></iframe>
 
 <script src=/socket.io/socket.io.js></script>
 <script>
 var USERNAME = window.__SHELL_USERNAME__ || '';
-var frame = document.getElementById('game-frame');
+var frames = [document.getElementById('game-frame-a'), document.getElementById('game-frame-b')];
+var activeIdx = -1;
 var hint = document.getElementById('fs-hint');
 var banner = document.getElementById('switching-banner');
 var fsLocked = false;
 var currentGameId = null;
+var EMBED = /[?&]embed=1/.test(location.search);
+if (EMBED) hint.style.display = 'none';
 
 function enterFullscreen() {
   if (!document.fullscreenElement)
@@ -51,8 +56,6 @@ hint.addEventListener('click', function() {
   enterFullscreen();
 });
 
-// Ketuk 2x: masuk/keluar layar penuh, seperti PusLive. Keluar dengan
-// sengaja tidak dikunci masuk lagi; hint muncul lagi buat masuk kembali.
 var lastTap = 0;
 document.addEventListener('touchend', function(e) {
   var now = Date.now();
@@ -61,30 +64,37 @@ document.addEventListener('touchend', function(e) {
 });
 document.addEventListener('dblclick', toggleFullscreen);
 function toggleFullscreen() {
-  // Ketuk ganda hanya untuk KELUAR. Masuk lagi lewat tombol hint,
-  // supaya tidak perlu refresh halaman.
   if (document.fullscreenElement) {
     fsLocked = false;
     document.exitFullscreen().catch(function(){});
-    hint.style.display = 'flex';
+    if (!EMBED) hint.style.display = 'flex';
   }
 }
 
 document.addEventListener('fullscreenchange', function() {
-  if (!document.fullscreenElement) hint.style.display = 'flex';
+  if (!document.fullscreenElement && !EMBED) hint.style.display = 'flex';
 });
 
+// Ganti game tanpa reload halaman: game baru dimuat di iframe cadangan
+// yang tersembunyi, sesudah siap baru ditukar tampil (crossfade).
+// Halaman induk, fullscreen, dan layer lain tidak ikut reload,
+// dan tidak ada kedip kosong/banner tiap ganti ronde.
 function loadGame(gameId, force) {
   if (!gameId) return;
-  // Kalau game sama dan tidak di-force, tetap reload (pakai timestamp agar URL unik)
+  if (gameId === currentGameId && !force && activeIdx >= 0) return;
   currentGameId = gameId;
-  banner.style.display = 'block';
-  // Reset src dulu ke kosong agar iframe benar-benar reload meski URL sama
-  frame.src = '';
-  setTimeout(function() {
-    frame.src = '/overlay-game/' + USERNAME + '/' + gameId + '?t=' + Date.now();
-    frame.onload = function() { banner.style.display = 'none'; };
-  }, 50);
+  var nextIdx = activeIdx === 0 ? 1 : 0;
+  var next = frames[nextIdx];
+  var prev = activeIdx >= 0 ? frames[activeIdx] : null;
+  next.onload = function() {
+    next.classList.add('active');
+    if (prev) {
+      prev.classList.remove('active');
+      setTimeout(function() { prev.src = 'about:blank'; }, 450);
+    }
+    activeIdx = nextIdx;
+  };
+  next.src = '/overlay-game/' + USERNAME + '/' + gameId;
 }
 
 var socket = io({ reconnection: true, reconnectionDelay: 1000 });
@@ -93,21 +103,19 @@ socket.on('connect', function() {
   socket.emit('join-shell', USERNAME);
 });
 
-// shell:init: server kirim gameId aktif saat connect/reconnect
+// shell:init: game aktif saat connect/reconnect. Kalau game-nya sama,
+// loadGame melewatinya, jadi reconnect tidak me-reload apa pun.
 socket.on('shell:init', function(data) {
   if (data && data.gameId) loadGame(data.gameId);
 });
 
-// game:switched: server ganti game → swap iframe
 socket.on('game:switched', function(payload) {
-  if (payload && payload.gameId) {
-    setTimeout(function() { loadGame(payload.gameId); }, 200);
-  }
+  if (payload && payload.gameId) loadGame(payload.gameId);
 });
 
-// force-reload dari server → reload iframe juga
+// force-reload manual dari dashboard: muat ulang iframe game saja.
 socket.on('force-reload', function() {
-  if (currentGameId) loadGame(currentGameId);
+  if (currentGameId) loadGame(currentGameId, true);
 });
 </script>
 </body>

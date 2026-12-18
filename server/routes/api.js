@@ -68,7 +68,6 @@ router.post('/settings', auth, wrap(async (req, res) => {
 
   const room = await roomManager.getRoom(user.username);
   const result = await room.applySettings({ activeGame: user.activeGame, randomGames: user.randomGames, avatarType: user.avatarType });
-  if (result.switched) room.emit('force-reload'); // fallback kalau game:switched terlewat
 
   res.json({ message: 'Pengaturan disimpan', user, ...result });
 }));

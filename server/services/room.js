@@ -890,7 +890,7 @@ class Room {
     if (emoji || (avatarUrl && useProfilePic)) {
       this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
-    this.emit('chat:comment', { player: name, text: msg });
+    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || null });
 
     try {
       await this.voteController.handleVoteComment(msg, name);

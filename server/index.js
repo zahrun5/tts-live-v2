@@ -184,6 +184,22 @@ app.get('/overlay-avatar/:username', async (req, res) => {
   } catch (err) { res.status(500).send('Error'); }
 });
 
+// Halaman chat penonton saja (aset/layer terpisah, latar transparan),
+// gaya chat PusLive. Komentar masuk lewat socket room yang sama.
+app.get('/overlay-chat/:username', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const room = await roomManager.getRoom(req.params.username);
+    if (!room) return res.status(404).send('User tidak ditemukan');
+    let html = fs.readFileSync(path.join(PUBLIC_DIR, 'shared/overlay-chat.html'), 'utf8');
+    const cfg = JSON.stringify({ username: room.username, chatOnly: true })
+      .replace(/</g, '\u003c').replace(/\u2028/g, '\u2028').replace(/\u2029/g, '\u2029');
+    const injection = '<script>window.TTS_LIVE_V2_CONFIG = ' + cfg + ';</script>\n';
+    html = html.includes('</head>') ? html.replace('</head>', () => injection + '</head>') : injection + html;
+    res.type('html').send(html);
+  } catch (err) { res.status(500).send('Error'); }
+});
+
 // Game V1 masih manggil ini buat state awal; di V2 state dikirim lewat socket,
 // jadi jawab kosong (bukan HTML SPA) biar nggak bikin error parse.
 app.get('/api/grid', (req, res) => res.json({}));
@@ -218,6 +234,18 @@ io.on('connection', (socket) => {
       room.sendFullState(socket, { avatarOnly: true });
     } catch (err) {
       console.error('[Socket] join-avatar gagal:', err.message);
+    }
+  });
+
+  // Halaman chat saja: gabung room avatar (chat:comment diteruskan ke
+  // sana oleh room.emit), tanpa state game.
+  socket.on('join-chat', async (username) => {
+    try {
+      const room = await roomManager.getRoom(username);
+      if (!room) return;
+      socket.join(room.avatarRoomName);
+    } catch (err) {
+      console.error('[Socket] join-chat gagal:', err.message);
     }
   });
 

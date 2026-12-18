@@ -106,7 +106,7 @@
   function join() { socket.emit('join-overlay', cfg.username); }
   socket.on('connect', join);
   if (socket.connected) join();
-  socket.on('force-reload', function () { window.location.reload(); });
+  socket.on('force-reload', function () { var f=false; try { f = window.self !== window.top; } catch(e) { f = true; } if (!f) window.location.reload(); });
 })();
 
 // ---- Papan hasil ronde: tampil sebentar sebelum ganti ronde/game ----

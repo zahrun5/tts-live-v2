@@ -978,6 +978,28 @@ function Dashboard() {
               Buka pratinjau
             </a>
           </div>
+          <label className="mb-2 mt-5 block text-sm font-medium text-gray-300">Chat penonton saja (aset terpisah)</label>
+          <p className="mb-2 text-xs text-gray-400">Halaman chat saja dengan latar transparan, gaya chat PusLive, buat ditambahkan sebagai layer sendiri di aplikasi live. Dibuka langsung di browser tampil putih kosong, itu normal: komentar baru muncul saat penonton live berkomentar. Buat melihat contohnya, buka pratinjau.</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap rounded-xl border border-gray-700 bg-[#111827] px-4 py-3 font-mono text-sm text-amber-300 select-all">
+              https://live.albiontools.fun/overlay-chat/{user?.username}
+            </code>
+            <button
+              type="button"
+              onClick={() => { if (navigator.clipboard) navigator.clipboard.writeText('https://live.albiontools.fun/overlay-chat/' + user?.username); }}
+              className="inline-flex min-h-[48px] items-center rounded-xl bg-amber-500 px-5 py-3 font-bold text-gray-900 transition hover:bg-amber-400"
+            >
+              Salin link
+            </button>
+            <a
+              href={'https://live.albiontools.fun/overlay-chat/' + user?.username + '?demo=1'}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-[48px] items-center rounded-xl border border-gray-600 px-5 py-3 font-bold text-gray-100 transition hover:bg-gray-700"
+            >
+              Buka pratinjau
+            </a>
+          </div>
         </section>
       </main>
     </div>
