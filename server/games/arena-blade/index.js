@@ -12,12 +12,17 @@
 //   1 koin gift                 : +25 poin, +25 HP (1 koin = 5 jawaban)
 //   tiap +25 poin               : tambah 1 bilah (1 -> 8), gergaji penuh
 //                                 petir di 250 poin
-// End game: last blade standing. Fase masuk DINAMIS (usulan mpus,
-// Paman menilai 90 detik tetap "gak dinamis"): minimum 60 detik,
-// maksimum 5 menit. Gerbang tutup lebih awal kalau peserta mencapai 20,
-// atau kalau sesudah minimum tidak ada peserta baru masuk selama 25 detik
-// (hanya kalau peserta sudah >= 4, supaya ronde tidak kosong). Selalu ada
-// peringatan hitung mundur 5 detik sebelum gerbang benar-benar tutup.
+// End game: last blade standing. Fase masuk cukup hitung mundur 5 menit
+// (arahan Paman 2026-12-19: "gausah pake target kayak 20 gituan cukup
+// hitung mundur aja" — tidak ada target peserta, tidak ada tutup karena
+// sepi). Battle jalan terus selama hitung mundur, gerbang tutup saat
+// hitung mundur habis, dengan peringatan bunyi 5 detik terakhir.
+// Pengecualian: kalau peserta cuma 1 orang saat hitung mundur habis,
+// ronde TIDAK diakhiri dan dia tidak dihilangkan — hitung mundur mulai
+// lagi 5 menit menunggu lawan (Paman pernah test komen sendirian, pergi
+// ke dapur, balik-balik usernya sudah hilang karena dijadikan juara
+// sendiri lalu ronde reset). Juara/podium hanya kalau minimal 2 peserta
+// pernah masuk ronde itu.
 // KO sesudah gerbang tutup = eliminasi, dinding arena menyempit dan
 // damage naik bertahap supaya HP raksasa tidak bisa mengulur ronde.
 //
@@ -33,12 +38,8 @@
 'use strict';
 
 // ---------- konfigurasi ----------
-const FASE_MASUK_MIN_MS = 60 * 1000;   // fase masuk minimum sebelum gerbang boleh tutup
-const FASE_MASUK_MAKS_MS = 5 * 60 * 1000; // batas keras fase masuk (5 menit, termasuk peringatan)
-const TARGET_PESERTA = 20;             // peserta mencapai ini -> gerbang tutup lebih awal
-const SEPI_MS = 25 * 1000;             // tidak ada peserta baru selama ini -> tutup (sesudah minimum)
-const MIN_PESERTA_SEPI = 4;            // tutup karena sepi hanya kalau peserta sudah sebanyak ini
-const PERINGATAN_MS = 5 * 1000;        // hitung mundur peringatan sebelum gerbang tutup
+const FASE_MASUK_MS = 5 * 60 * 1000;   // hitung mundur fase masuk: 5 menit, sederhana
+const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir sebelum gerbang tutup
 const PODIUM_MS = 8000;                // lama papan juara tampil
 const MAKS_BERTARUNG_MS = 6 * 60 * 1000; // pengaman anti-molor sesudah gerbang tutup
 const HP_AWAL = 50;
@@ -159,27 +160,22 @@ function newRound() {
   const now = Date.now();
   state = {
     phase: 'masuk', round, soal, players: new Map(), feed: [], antrean: new Set(),
-    startedAt: now, endsAt: now + FASE_MASUK_MAKS_MS, gateAt: 0,
-    lastNewAt: now, peringatanMulaiAt: 0, tutupPada: 0, alasanTutup: null,
+    startedAt: now, endsAt: now + FASE_MASUK_MS, gateAt: 0,
+    peringatanMulaiAt: 0, tutupPada: 0, alasanTutup: null,
     menyempit: 0, damageMult: 1, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
-  catat('info', `Arena dibuka, battle langsung jalan! Jawab soal buat ikut bertarung, gerbang tutup kalau peserta ${TARGET_PESERTA} atau sepi, maks 5 menit`);
-  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MAKS_MS));
+  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut bertarung, gerbang tutup dalam 5 menit');
+  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MS));
   tickTimer = unref(setInterval(tick, TICK_MS));
   scheduleBroadcast();
 }
 
-// Peserta BARU pertama kali masuk ronde ini (jawaban benar pertama atau
-// gift pertama). Jawaban/gift peserta lama tidak memanggil ini, jadi
-// tidak me-reset timer sepi. Pendatang baru membatalkan peringatan sepi.
+// Peserta BARU pertama kali masuk ronde ini. Hitung mundur fase masuk
+// tidak berubah oleh peserta baru; fungsi ini hanya penanda titik masuk
+// (dan tempat status menunggu lawan berubah jadi battle biasa).
 function catatPesertaBaru() {
-  state.lastNewAt = Date.now();
-  if (state.alasanTutup === 'sepi' && state.tutupPada) {
-    state.peringatanMulaiAt = 0;
-    state.tutupPada = 0;
-    state.alasanTutup = null;
-    state.endsAt = state.startedAt + FASE_MASUK_MAKS_MS;
-    catat('info', 'Ada peserta baru, gerbang belum jadi ditutup!');
+  if (state.players.size === 2) {
+    catat('info', 'Lawan datang! Battle beneran dimulai, gerbang tutup saat hitung mundur habis');
   }
 }
 
@@ -188,42 +184,46 @@ function mulaiPeringatan(alasan, mulaiAt, tutupPada) {
   state.peringatanMulaiAt = mulaiAt;
   state.tutupPada = tutupPada;
   state.endsAt = tutupPada;
-  const sebab = alasan === 'target' ? `peserta sudah ${TARGET_PESERTA}`
-    : alasan === 'sepi' ? 'sudah sepi, tidak ada peserta baru' : 'waktu masuk habis';
-  catat('peringatan', `Gerbang mau tutup (${sebab})! Yang belum masuk, jawab sekarang!`);
+  catat('peringatan', 'Gerbang mau tutup, hitung mundur hampir habis! Yang belum masuk, jawab sekarang!');
   scheduleBroadcast();
 }
 
-// Evaluasi gerbang dinamis. Dipanggil tiap tick selama fase masuk dan
-// oleh timer batas keras. now bisa disuntik test.
+// Hitung mundur habis tapi peserta cuma 1: jangan akhiri ronde, jangan
+// hilangkan dia. Hitung mundur mulai lagi 5 menit menunggu lawan; blade
+// tetap tampil berputar dan dia tetap bisa jawab soal menambah poin/HP.
+function perpanjangMenungguLawan(now) {
+  state.startedAt = now;
+  state.endsAt = now + FASE_MASUK_MS;
+  state.peringatanMulaiAt = 0;
+  state.tutupPada = 0;
+  state.alasanTutup = null;
+  const solo = [...state.players.values()][0];
+  catat('info', `Baru ${solo ? solo.nama : '1 peserta'} sendirian di arena, menunggu lawan... Jawab benar buat ikut battle!`,
+    solo ? { player: solo.nama } : undefined);
+  clearTimeout(faseTimer);
+  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MS));
+  scheduleBroadcast();
+}
+
+// Evaluasi hitung mundur fase masuk. Dipanggil tiap tick selama fase
+// masuk dan oleh timer. now bisa disuntik test.
 function cekGerbang(now) {
   if (!state || state.phase !== 'masuk') return;
   const elapsed = now - state.startedAt;
-  const batasKeras = state.startedAt + FASE_MASUK_MAKS_MS;
-  if (elapsed >= FASE_MASUK_MAKS_MS) { tutupGerbang('maks'); return; }
+  if (elapsed >= FASE_MASUK_MS) {
+    if (state.players.size === 1) { perpanjangMenungguLawan(now); return; }
+    tutupGerbang('maks');
+    return;
+  }
   if (state.tutupPada) {
     if (now >= state.tutupPada) tutupGerbang(state.alasanTutup);
     return;
   }
-  const peserta = state.players.size;
-  if (peserta >= TARGET_PESERTA) {
-    if (elapsed >= FASE_MASUK_MIN_MS) {
-      mulaiPeringatan('target', now, Math.min(now + PERINGATAN_MS, batasKeras));
-    } else if (elapsed >= FASE_MASUK_MIN_MS - PERINGATAN_MS) {
-      // Target tercapai sebelum minimum: tutup tepat di minimum,
-      // peringatan di 5 detik terakhirnya.
-      mulaiPeringatan('target', state.startedAt + FASE_MASUK_MIN_MS - PERINGATAN_MS,
-        state.startedAt + FASE_MASUK_MIN_MS);
-    }
-    return;
-  }
-  if (peserta >= MIN_PESERTA_SEPI && elapsed >= FASE_MASUK_MIN_MS
-      && now - state.lastNewAt >= SEPI_MS) {
-    mulaiPeringatan('sepi', now, Math.min(now + PERINGATAN_MS, batasKeras));
-    return;
-  }
-  if (elapsed >= FASE_MASUK_MAKS_MS - PERINGATAN_MS) {
-    mulaiPeringatan('maks', batasKeras - PERINGATAN_MS, batasKeras);
+  // Peringatan 5 detik terakhir, hanya kalau gerbang memang akan tutup
+  // (peserta >= 2; sendirian hitung mundurnya mulai lagi, bukan tutup).
+  if (state.players.size >= 2 && elapsed >= FASE_MASUK_MS - PERINGATAN_MS) {
+    mulaiPeringatan('maks', state.startedAt + FASE_MASUK_MS - PERINGATAN_MS,
+      state.startedAt + FASE_MASUK_MS);
   }
 }
 
@@ -242,9 +242,7 @@ function tutupGerbang(alasan) {
   state.phase = 'bertarung';
   state.gateAt = Date.now();
   state.endsAt = state.gateAt + MAKS_BERTARUNG_MS;
-  const sebabTutup = state.alasanTutup === 'target' ? `peserta mencapai ${TARGET_PESERTA}`
-    : state.alasanTutup === 'sepi' ? 'sudah sepi' : 'waktu masuk habis';
-  catat('gerbang', `Gerbang ditutup (${sebabTutup})! KO = eliminasi, arena mulai menyempit!`);
+  catat('gerbang', 'Gerbang ditutup, hitung mundur habis! KO = eliminasi, arena mulai menyempit!');
   faseTimer = unref(setTimeout(() => {
     const sisa = hidup().sort((a, b) => b.hp - a.hp);
     if (sisa.length) selesaiRonde(sisa[0], 'waktu');
@@ -255,6 +253,8 @@ function tutupGerbang(alasan) {
 
 function selesaiRonde(juara, alasan) {
   if (!state || state.phase === 'podium' || state.phase === 'done') return;
+  // Juara/podium hanya kalau minimal 2 peserta pernah masuk ronde ini.
+  if (state.players.size < 2) return;
   clearTimeout(faseTimer); faseTimer = null;
   state.phase = 'podium';
   state.endReason = alasan;
@@ -555,12 +555,10 @@ module.exports = {
       endsAt: state.endsAt,
       faseMasuk: {
         peserta: state.players.size,
-        target: TARGET_PESERTA,
-        minDetik: FASE_MASUK_MIN_MS / 1000,
-        maksDetik: FASE_MASUK_MAKS_MS / 1000,
-        maksTutupPada: state.startedAt + FASE_MASUK_MAKS_MS,
+        durasiDetik: FASE_MASUK_MS / 1000,
+        tutupPada: state.startedAt + FASE_MASUK_MS,
+        menungguLawan: state.phase === 'masuk' && state.players.size === 1,
         peringatan: !!state.tutupPada,
-        tutupPada: state.tutupPada || null,
         alasanTutup: state.alasanTutup
       },
       serverTime: now,

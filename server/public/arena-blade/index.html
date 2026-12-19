@@ -258,16 +258,15 @@ function statusTick(){
  const s=stateTerakhir;if(!s)return;
  const sisa=Math.max(0,Math.round((s.endsAt-(Date.now()+selisihJam))/1000));
  if(s.phase==='masuk'){
-  const fm=s.faseMasuk||{peserta:s.totalPlayers||0,target:20};
+  const fm=s.faseMasuk||{peserta:s.totalPlayers||0};
+  const mm=Math.floor(sisa/60),ss=String(sisa%60).padStart(2,'0');
   if(fm.peringatan){
-   const sebab=fm.alasanTutup==='target'?'peserta sudah '+fm.target
-    :fm.alasanTutup==='sepi'?'sudah sepi':'waktu masuk habis';
-   statusEl.textContent='⚠️ Battle jalan terus, gerbang tutup dalam '+sisa+' detik ('+sebab+') · '+fm.peserta+'/'+fm.target+' peserta · yang belum masuk jawab sekarang!';
+   statusEl.textContent='⚠️ Battle jalan terus, gerbang tutup dalam '+sisa+' detik · '+fm.peserta+' peserta · yang belum masuk jawab sekarang!';
    if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
+  }else if(fm.menungguLawan){
+   statusEl.textContent='⏳ Menunggu lawan · baru 1 peserta · jawab benar buat ikut battle! · hitung mundur '+mm+':'+ss;
   }else{
-   const maksSisa=Math.max(0,Math.round(((fm.maksTutupPada||s.endsAt)-(Date.now()+selisihJam))/1000));
-   const mm=Math.floor(maksSisa/60),ss=String(maksSisa%60).padStart(2,'0');
-   statusEl.textContent='⚔️ Battle sudah jalan · '+fm.peserta+'/'+fm.target+' peserta · penonton baru masih bisa masuk, jawab benar! · gerbang tutup maks '+mm+':'+ss+' lagi';
+   statusEl.textContent='⚔️ Battle sudah jalan · '+fm.peserta+' peserta · penonton baru masih bisa masuk, jawab benar! · gerbang tutup dalam '+mm+':'+ss;
   }
  }else if(s.phase==='bertarung'){
   statusEl.textContent='⚔️ Last blade standing · sisa '+(s.alive||0)+' blade · damage ×'+s.damageMult;
