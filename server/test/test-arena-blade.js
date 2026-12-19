@@ -390,9 +390,8 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(html.includes('/cache-img/'));
   assert.ok(html.includes('alt="Rose"'));
   assert.ok(html.includes('alt="Finger Heart"'));
-  // Hitung mundur sisa-1 tampil besar di arena.
-  assert.ok(html.includes('id="hitungSisaSatu"'));
-  assert.ok(html.includes('angkaSisa'));
+  // Hitung mundur sisa-1: angka saja, digambar di canvas arena.
+  assert.ok(html.includes('sisaTampil'));
   assert.ok(!html.includes('Sisa 1 pemain!'));
   assert.ok(!html.includes('Ronde berakhir dalam hitungan'));
   assert.ok(html.includes('hitungSisaSatu'));
@@ -498,6 +497,10 @@ test('overlay ringan: cache gambar, pop gabungan, feed dipakai ulang, bunyi diba
   assert.ok(html.includes('popAktif'), 'pop digabung per pemain');
   assert.ok(html.includes('jadwalRenderFeed'), 'feed dibatasi + baris dipakai ulang');
   assert.ok(html.includes('terakhirBunyi'), 'bunyi gift dibatasi rate-nya');
-  assert.ok(html.includes('kunciUk') && html.includes('kunciRing'), 'gaya bola dipisah, angka saja tidak repaint semua');
+  // Arena satu canvas: tidak ada DOM/SVG per bola lagi.
+  assert.ok(html.includes('id="kanvas"'), 'arena digambar di satu canvas');
+  assert.ok(!html.includes('buatBlade') && !html.includes('class="ring"'), 'tidak ada elemen DOM per bola');
+  assert.ok(html.includes('ambilSpriteRing') && html.includes('ambilSpriteDisc'), 'ring + foto jadi sprite offscreen');
+  assert.ok(html.includes('Math.min(window.devicePixelRatio||1,1.5)'), 'DPR canvas dibatasi 1.5');
   assert.ok(!html.includes('filter:drop-shadow'), 'tidak ada filter drop-shadow yang repaint');
 });

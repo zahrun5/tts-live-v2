@@ -593,7 +593,8 @@ module.exports = {
         y: Math.round((p.y / ARENA_H) * 1000) / 10,
         mati: p.mati
       })),
-      feed: state.feed,
+      // waktu tidak dipakai overlay, jangan ikut disiarkan 10x/detik
+      feed: state.feed.map(({ waktu, ...f }) => f),
       juara: state.juara,
       podium: state.podium,
       endReason: state.endReason
