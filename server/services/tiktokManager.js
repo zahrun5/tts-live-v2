@@ -63,7 +63,7 @@ function attachHandlers(username, room, session) {
     const text = data.comment || data.content;
     if (!text) return;
     const info = extractPlayerInfo(data);
-    room.handleChat({ player: info.name, profileUrl: info.profileUrl, text });
+    room.handleChat({ player: info.name, profileUrl: info.profileUrl, text, platform: 'tiktok' });
   });
 
   conn.on(WebcastEvent.LIKE, (data) => {

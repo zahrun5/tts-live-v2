@@ -29,6 +29,8 @@
     object-fit: cover; background: #ffb070; }
   .chat-msg .emoji { width: 36px; height: 36px; flex: none; font-size: 30px;
     line-height: 36px; text-align: center; }
+  .chat-msg .platform { width: 26px; height: 26px; flex: none; display: block; }
+  .chat-msg .platform svg { width: 26px; height: 26px; display: block; }
   .chat-msg .n { color: #fbbf24; font-weight: 800; margin-right: 6px; }
   @keyframes chatpop {
     from { transform: translateY(12px); opacity: 0; }
@@ -47,10 +49,43 @@
   var MAKS = 14;          // seperti chat PusLive: tampil 14 terakhir
   var UMUR_MS = 30000;    // komentar hilang perlahan sesudah 30 detik
 
+
+  // Logo platform asal komentar, digambar sendiri sebagai SVG sederhana
+  // (bukan aset resmi) supaya penonton tahu ini multi stream. Urutan tiap
+  // komentar: logo platform, foto profil, lalu nama + komentar.
+  function logoPlatform(platform) {
+    var svg = null;
+    if (platform === 'tiktok') {
+      svg = '<svg viewBox="0 0 24 24" role="img" aria-label="TikTok">' +
+        '<rect width="24" height="24" rx="6" fill="#000"/>' +
+        '<g fill="none" stroke="#25f4ee" stroke-width="2.4" stroke-linecap="round" transform="translate(-1,0.8)">' +
+        '<path d="M15.5 4v10.2M15.5 4c.4 2.1 1.8 3.3 3.8 3.6"/></g>' +
+        '<circle cx="10.8" cy="17" r="3.1" fill="#25f4ee"/>' +
+        '<g fill="none" stroke="#fe2c55" stroke-width="2.4" stroke-linecap="round" transform="translate(1,-0.8)">' +
+        '<path d="M15.5 4v10.2M15.5 4c.4 2.1 1.8 3.3 3.8 3.6"/></g>' +
+        '<circle cx="12.8" cy="15.4" r="3.1" fill="#fe2c55"/>' +
+        '<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">' +
+        '<path d="M15.5 4v10.2M15.5 4c.4 2.1 1.8 3.3 3.8 3.6"/></g>' +
+        '<circle cx="11.8" cy="16.2" r="3.1" fill="#fff"/></svg>';
+    } else if (platform === 'youtube') {
+      svg = '<svg viewBox="0 0 24 24" role="img" aria-label="YouTube">' +
+        '<rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#f00"/>' +
+        '<polygon points="10,8.6 10,15.4 16.2,12" fill="#fff"/></svg>';
+    }
+    if (!svg) return null;
+    var span = document.createElement('span');
+    span.className = 'platform';
+    span.innerHTML = svg;
+    return span;
+  }
+
   function addMsg(data) {
     if (!data || !data.player || !data.text) return;
     var d = document.createElement('div');
     d.className = 'chat-msg';
+
+    var logo = logoPlatform(data.platform);
+    if (logo) d.appendChild(logo);
 
     if (data.profileUrl) {
       var img = document.createElement('img');
@@ -101,15 +136,20 @@
       'color:#f9fafb;font-weight:700;font-size:15px';
     document.body.appendChild(label);
     var contoh = [
-      ['Rara', 'Halo, baru gabung!'], ['Bimo', 'Gas terus Mang'],
-      ['Sinta', 'Soalnya seru banget'], ['Dimas', 'Aku tahu jawabannya'],
-      ['Amel', 'Semangat semuanya'], ['Rizky', 'Hampir ketebak tadi'],
-      ['Nindy', 'Live-nya rame ya'], ['SultanR', 'Lanjut ronde berikutnya']
+      ['Rara', 'Halo, baru gabung!', 'tiktok'], ['Bimo', 'Gas terus Mang', 'youtube'],
+      ['Sinta', 'Soalnya seru banget', 'youtube'], ['Dimas', 'Aku tahu jawabannya', 'tiktok'],
+      ['Amel', 'Semangat semuanya', 'tiktok'], ['Rizky', 'Hampir ketebak tadi', 'youtube'],
+      ['Nindy', 'Live-nya rame ya', 'youtube'], ['SultanR', 'Lanjut ronde berikutnya', 'tiktok']
     ];
     var i = 0;
     function contohBerikut() {
       var c = contoh[i++ % contoh.length];
-      addMsg({ player: c[0], text: c[1] });
+      var foto = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' +
+        '<circle cx="18" cy="18" r="18" fill="#f59e0b"/>' +
+        '<text x="18" y="24" font-size="17" font-family="sans-serif" font-weight="bold" ' +
+        'fill="#fff" text-anchor="middle">' + c[0].charAt(0) + '</text></svg>');
+      addMsg({ player: c[0], text: c[1], platform: c[2], profileUrl: foto });
     }
     contohBerikut(); contohBerikut(); contohBerikut();
     setInterval(contohBerikut, 2200);

@@ -66,10 +66,10 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
     r.emit = (e, pl) => keluar.push([e, pl]);
     let spawn = 0; r.emitAvatarSpawn = () => { spawn++; };
     const cache = '/cache-img/0123456789abcdef0123456789abcdef';
-    await r.handleChat({ player: 'Rara', text: 'pertama', profileUrl: cache });
+    await r.handleChat({ player: 'Rara', text: 'pertama', profileUrl: cache, platform: 'tiktok' });
     await r.handleChat({ player: 'Rara', text: 'kedua', profileUrl: cache });
     await r.handleChat({ player: 'Rara', text: 'ketiga tanpa foto di event', profileUrl: '' });
-    await r.handleChat({ player: 'Bimo', text: 'http pertama', profileUrl: 'https://p16-sign.tiktokcdn.com/foto.jpg' });
+    await r.handleChat({ player: 'Bimo', text: 'http pertama', profileUrl: 'https://p16-sign.tiktokcdn.com/foto.jpg', platform: 'youtube' });
     await r.handleChat({ player: 'Bimo', text: 'http kedua', profileUrl: 'https://p16-sign.tiktokcdn.com/foto.jpg' });
     const chat = keluar.filter(x => x[0] === 'chat:comment').map(x => x[1]);
     ok(chat.length === 5 && chat[0].profileUrl === cache && chat[1].profileUrl === cache,
@@ -79,6 +79,12 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
       'foto http juga tetap terkirim di komentar berikutnya');
     ok(chat.every(c => !!c.emoji), 'emoji avatar selalu ikut terkirim');
     ok(spawn === 2, 'avatar:spawn hanya saat penonton baru, bukan tiap komentar');
+    ok(chat[0].platform === 'tiktok' && chat[3].platform === 'youtube',
+      'platform asal ikut terkirim: TikTok dan YouTube buat logo multi stream');
+    ok(chat[1].platform === null, 'tanpa platform tidak ada logo (bukan logo palsu)');
+    await r.handleChat({ player: 'Cici', text: 'platform asing', profileUrl: '', platform: 'facebook' });
+    const asing = keluar.filter(x => x[0] === 'chat:comment').map(x => x[1]).pop();
+    ok(asing.platform === null, 'platform tak dikenal jadi null, tidak ditampilkan logonya');
     for (const a of Object.values(r.sessionAvatars)) clearTimeout(a.timer);
   }
 

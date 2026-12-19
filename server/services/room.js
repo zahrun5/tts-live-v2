@@ -887,17 +887,21 @@ class Room {
 
   // Setara alur CHAT di tiktok-connector.js V1: bubble komentar -> vote ->
   // parse -> validasi jawaban. Dipakai TikTok asli maupun tombol test dashboard.
-  async handleChat({ player, text, profileUrl }) {
+  async handleChat({ player, text, profileUrl, platform }) {
     const name = cleanPlayerName(player);
     profileUrl = cleanProfileUrl(profileUrl);
     const msg = (text || '').toString().slice(0, 120);
     if (!msg) return;
+    // Platform asal komentar buat logo di chat overlay (multi stream).
+    // Hanya dua yang dikenal; selain itu null, overlay tidak menampilkan
+    // logo apa pun daripada logo palsu.
+    const platformAsal = platform === 'tiktok' || platform === 'youtube' ? platform : null;
 
     const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(name, profileUrl) || {};
     if (isNew || profileBaru) {
       this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
-    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || profileUrl || null });
+    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || profileUrl || null, platform: platformAsal });
 
     try {
       await this.voteController.handleVoteComment(msg, name);

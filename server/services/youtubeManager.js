@@ -57,7 +57,7 @@ exports.startLive = async (username, target) => {
     if (sessions.get(username) !== session) return;
     const text = cleanComment(c.comment);
     if (!text) return;
-    room.handleChat({ player: cleanName(c.nickname || c.username), profileUrl: c.profilePictureUrl, text })
+    room.handleChat({ player: cleanName(c.nickname || c.username), profileUrl: c.profilePictureUrl, text, platform: 'youtube' })
       .catch((err) => console.error('[YouTube] handleChat error:', err.message));
   });
 
