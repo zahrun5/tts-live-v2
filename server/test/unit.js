@@ -88,6 +88,113 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
     for (const a of Object.values(r.sessionAvatars)) clearTimeout(a.timer);
   }
 
+  // ───────────── multi stream: TikTok + YouTube barengan ─────────────
+  console.log('\n[multi stream barengan]');
+  {
+    const { Room } = require('../services/room');
+    const r = Object.create(Room.prototype);
+    r.username = 'tes'; r.sessionAvatars = {}; r.avatarType = 'emoji';
+    r.avatarSettings = { enabled: true }; r.isGeneratingNext = false;
+    r.livePlatforms = {
+      tiktok: { active: false, username: null, error: null, updatedAt: null },
+      youtube: { active: false, username: null, error: null, updatedAt: null }
+    };
+    r.liveStatus = { active: false, username: null, error: null, updatedAt: null, platforms: r.livePlatforms };
+    let ghostStart = 0, ghostStop = 0, resetAvatar = 0;
+    r.emit = () => {};
+    r.startGhostBot = () => { ghostStart++; };
+    r.stopGhostBot = () => { ghostStop++; };
+    r.resetSessionAvatars = () => { resetAvatar++; };
+    r.saveState = () => {};
+    r.setLiveStatus(true, 'mamang', null, 'tiktok');
+    r.setLiveStatus(true, '@mamang', null, 'youtube');
+    ok(r.liveStatus.active && r.livePlatforms.tiktok.active && r.livePlatforms.youtube.active,
+      'TikTok dan YouTube aktif barengan, status tidak saling menimpa');
+    ok(resetAvatar === 1, 'avatar sesi hanya direset saat platform pertama tersambung');
+    r.setLiveStatus(false, '@mamang', null, 'youtube');
+    ok(r.liveStatus.active && r.livePlatforms.tiktok.active && ghostStop === 0,
+      'memutus YouTube tidak memutus TikTok dan ghost bot tetap jalan');
+    r.setLiveStatus(false, 'mamang', null, 'tiktok');
+    ok(!r.liveStatus.active && ghostStop === 1, 'semua platform putus -> status live mati');
+
+    // Nama sama dari dua platform: sesi, foto, dan jawaban terpisah.
+    r.voteController = { handleVoteComment: async () => {} };
+    r.activeGame = { parseComment: async (t) => ({ arenaAnswer: Number(t) }) };
+    const keluar = []; const jawaban = []; let spawn = 0;
+    r.emit = (e, pl) => keluar.push([e, pl]);
+    r.emitAvatarSpawn = () => { spawn++; };
+    r.handleAnswer = async (pl) => { jawaban.push(pl); return { ok: true }; };
+    await r.handleChat({ player: 'Lia', text: '5', profileUrl: 'https://p16.tiktokcdn.com/lia-tt.jpg', platform: 'tiktok' });
+    await r.handleChat({ player: 'Lia', text: '7', profileUrl: 'https://yt3.ggpht.com/lia-yt.jpg', platform: 'youtube' });
+    const chat = keluar.filter(x => x[0] === 'chat:comment').map(x => x[1]);
+    ok(Object.keys(r.sessionAvatars).length === 2 && spawn === 2,
+      'nama sama beda platform jadi dua sesi avatar');
+    ok(chat[0].profileUrl.includes('lia-tt') && chat[1].profileUrl.includes('lia-yt')
+      && chat[0].key !== chat[1].key && chat[0].player === 'Lia' && chat[1].player === 'Lia',
+      'foto tidak tertukar dan nama tampil tetap bersih');
+    ok(jawaban.length === 2 && jawaban[0].playerKey === 'tiktok:Lia'
+      && jawaban[1].playerKey === 'youtube:Lia',
+      'jawaban dua platform masuk game dengan kunci terpisah');
+    for (const a of Object.values(r.sessionAvatars)) clearTimeout(a.timer);
+  }
+  {
+    // Dua manager mock jalan bersamaan: sambung/putus satu tidak mengganggu lain.
+    const { EventEmitter } = require('events');
+    const chatMasuk = []; const statusRoom = [];
+    const roomPalsu = {
+      liveTarget: null, youtubeTarget: null,
+      handleChat: async (c) => { chatMasuk.push(c); },
+      handleLike: async () => {},
+      setLiveStatus: (aktif, user, err, plat) => statusRoom.push([plat, aktif]),
+      setLiveTarget: function (t) { this.liveTarget = t; },
+      setYoutubeTarget: function (t) { this.youtubeTarget = t; }
+    };
+    stub('../services/roomManager', { getRoom: async () => roomPalsu, peekRoom: () => roomPalsu });
+    stub('../services/giftTrigger', { handleGiftEvent: async () => ({ handled: false }) });
+    stub('../services/imageCache', { daftarkan: () => {}, urlLokal: (u) => u });
+    class ConnTT extends EventEmitter {
+      constructor(u) { super(); this.u = u; ConnTT.terakhir = this; }
+      async connect() { return {}; }
+      disconnect() {}
+    }
+    stub('tiktok-live-connector', {
+      TikTokLiveConnection: ConnTT,
+      WebcastEvent: { CHAT: 'chat', LIKE: 'like', GIFT: 'gift', STREAM_END: 'streamEnd' },
+      ControlEvent: { ERROR: 'error', DISCONNECTED: 'disconnected' }
+    });
+    class ConnYT extends EventEmitter {
+      constructor(t) { super(); this.t = t; ConnYT.terakhir = this; }
+      async connect() { setImmediate(() => this.emit('connected', { liveId: 'abc' })); }
+      disconnect() { this.emit('disconnected', { reason: 'manual' }); }
+    }
+    stub('../services/youtubeConnector', {
+      YouTubeConnector: ConnYT,
+      parseTarget: (t) => { if (!t) throw new Error('kosong'); return { handle: t }; }
+    });
+    delete require.cache[require.resolve('../services/tiktokManager')];
+    delete require.cache[require.resolve('../services/youtubeManager')];
+    const tt = require('../services/tiktokManager');
+    const yt = require('../services/youtubeManager');
+    await tt.startLive('mamang', 'mamangharun');
+    await yt.startLive('mamang', '@mamang');
+    ok(tt.getStatus('mamang') && yt.getStatus('mamang'),
+      'manager TikTok dan YouTube tersambung bersamaan');
+    ConnTT.terakhir.emit('chat', { comment: 'halo dari tt', user: { nickname: 'Lia', profilePictureUrl: 'https://p16.tiktokcdn.com/a.jpg' } });
+    ConnYT.terakhir.emit('comment', { nickname: '@Lia', comment: 'halo dari yt', profilePictureUrl: 'https://yt3.ggpht.com/b.jpg' });
+    await new Promise(r => setTimeout(r, 20));
+    ok(chatMasuk.length === 2 && chatMasuk[0].platform === 'tiktok' && chatMasuk[1].platform === 'youtube',
+      'chat dua platform masuk bersamaan dengan penanda platformnya');
+    yt.stopLive('mamang');
+    ok(!yt.getStatus('mamang') && tt.getStatus('mamang') && roomPalsu.youtubeTarget === null
+      && roomPalsu.liveTarget === 'mamangharun',
+      'memutus YouTube tidak memutus TikTok');
+    ConnTT.terakhir.emit('chat', { comment: 'tt masih jalan', user: { nickname: 'Lia' } });
+    await new Promise(r => setTimeout(r, 20));
+    ok(chatMasuk.length === 3, 'chat TikTok tetap masuk sesudah YouTube diputus');
+    tt.stopLive('mamang');
+    ok(!tt.getStatus('mamang') && roomPalsu.liveTarget === null, 'memutus TikTok bersih');
+  }
+
   // ───────────────────── safe.js (browser helper) ─────────────────────
   console.log('\n[public/shared/safe.js]');
   const vm = require('vm');

@@ -64,9 +64,9 @@ exports.restoreLiveRooms = async () => {
     if (!USERNAME_RE.test(name)) continue;
     try {
       const state = JSON.parse(fs.readFileSync(path.join(roomsDir, name, 'room-state.json'), 'utf8'));
-      if (!state.liveTarget) continue;
+      if (!state.liveTarget && !state.youtubeTarget) continue;
       found++;
-      console.log(`[Room] ${name} punya target live @${state.liveTarget}, bangunkan room untuk auto-reconnect`);
+      console.log(`[Room] ${name} punya target live (TikTok @${state.liveTarget || '-'}, YouTube ${state.youtubeTarget || '-'}), bangunkan room untuk auto-reconnect`);
       await exports.getRoom(name);
     } catch (e) {
       if (e.code !== 'ENOENT') console.error(`[Room] restoreLiveRooms ${name} gagal:`, e.message);

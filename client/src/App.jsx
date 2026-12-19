@@ -354,7 +354,7 @@ function Dashboard() {
       const action = isConnected ? 'stop' : 'start';
       const res = await axios.post('/api/sys/tiktok/toggle', { action, tiktokUsername });
       setIsConnected(res.data.isConnected);
-      if (res.data.isConnected) setIsYoutubeConnected(false); // TikTok & YouTube eksklusif
+      if (typeof res.data.isYoutubeConnected === 'boolean') setIsYoutubeConnected(res.data.isYoutubeConnected);
       setStatusMsg({ text: res.data.message, type: 'success' });
       if (user) await refreshActiveSoal(user.username);
     } catch (err) {
@@ -368,8 +368,8 @@ function Dashboard() {
       const action = isYoutubeConnected ? 'stop' : 'start';
       const res = await axios.post('/api/sys/youtube/toggle', { action, youtubeTarget });
       setIsYoutubeConnected(res.data.isYoutubeConnected);
+      if (typeof res.data.isConnected === 'boolean') setIsConnected(res.data.isConnected);
       if (res.data.isYoutubeConnected) {
-        setIsConnected(false); // TikTok & YouTube eksklusif
         try { localStorage.setItem('youtubeTarget', youtubeTarget); } catch (e) { /* abaikan */ }
       }
       setStatusMsg({ text: res.data.message, type: 'success' });
@@ -452,7 +452,11 @@ function Dashboard() {
   }
 
   const paket = user?.plan || user?.package || user?.subscriptionPlan || null;
-  const statusLive = isConnected ? 'Tersambung TikTok' : isYoutubeConnected ? 'Tersambung YouTube' : 'Belum tersambung';
+  const statusLive = isConnected && isYoutubeConnected
+    ? 'Multi stream: TikTok + YouTube'
+    : isConnected ? 'Tersambung TikTok'
+    : isYoutubeConnected ? 'Tersambung YouTube'
+    : 'Belum tersambung';
   const gameAktifLabel = allGames.find(g => g.id === (activeSoal || activeGame))?.label || activeSoal || activeGame;
 
   const kartuGame = (game) => {
@@ -551,7 +555,13 @@ function Dashboard() {
           {/* Kolom kiri: koneksi & test */}
           <div className="space-y-6 lg:col-span-1">
             <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
-              <h2 className="mb-4 text-base font-bold">Koneksi TikTok</h2>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold">Koneksi TikTok</h2>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${isConnected ? 'bg-emerald-500/15 text-emerald-300' : 'bg-gray-700/60 text-gray-400'}`}>
+                  <span className={`h-2 w-2 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-gray-500'}`}></span>
+                  {isConnected ? 'Tersambung' : 'Belum tersambung'}
+                </span>
+              </div>
               <label className="mb-2 block text-sm font-medium text-gray-300">Username TikTok Target</label>
               <input
                 type="text"
@@ -595,7 +605,7 @@ function Dashboard() {
                   onClick={toggleConnection}
                   className={`min-h-[48px] flex-1 rounded-xl py-2.5 font-bold transition ${isConnected ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-amber-500 text-gray-900 hover:bg-amber-400'}`}
                 >
-                  {isConnected ? 'Putus Koneksi' : 'Sambungkan'}
+                  {isConnected ? 'Putus TikTok' : 'Sambungkan TikTok'}
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -609,7 +619,13 @@ function Dashboard() {
             </section>
 
             <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">
-              <h2 className="mb-4 text-base font-bold">Koneksi YouTube</h2>
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold">Koneksi YouTube</h2>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${isYoutubeConnected ? 'bg-emerald-500/15 text-emerald-300' : 'bg-gray-700/60 text-gray-400'}`}>
+                  <span className={`h-2 w-2 rounded-full ${isYoutubeConnected ? 'bg-emerald-400' : 'bg-gray-500'}`}></span>
+                  {isYoutubeConnected ? 'Tersambung' : 'Belum tersambung'}
+                </span>
+              </div>
               <label className="mb-2 block text-sm font-medium text-gray-300">Link Live / @handle YouTube</label>
               <input
                 type="text"
@@ -618,7 +634,7 @@ function Dashboard() {
                 className="min-h-[48px] w-full rounded-xl border border-gray-600 bg-[#111827] px-4 py-3 text-gray-50 placeholder-gray-500 focus:border-amber-500 focus:outline-none"
                 placeholder="https://youtube.com/live/... atau @channel"
               />
-              <p className="mb-4 mt-2 text-xs text-gray-400">Live harus sudah berjalan. Menyambung YouTube otomatis memutus TikTok.</p>
+              <p className="mb-4 mt-2 text-xs text-gray-400">Live harus sudah berjalan. TikTok dan YouTube bisa tersambung barengan (multi stream); memutus salah satu tidak memutus yang lain.</p>
               <button
                 onClick={toggleYoutube}
                 className={`min-h-[48px] w-full rounded-xl py-2.5 font-bold transition ${isYoutubeConnected ? 'bg-red-600 text-white hover:bg-red-500' : 'bg-amber-500 text-gray-900 hover:bg-amber-400'}`}

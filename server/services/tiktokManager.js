@@ -116,7 +116,8 @@ function attachHandlers(username, room, session) {
         session.userIdCache = { id: user._id, pada: Date.now() };
       }
       const result = await giftTrigger.handleGiftEvent({
-        room, userId: session.userIdCache.id, giftName, giftCoins: coins, sender, giftPictureUrl,
+        room, userId: session.userIdCache.id, giftName, giftCoins: coins, sender,
+        senderKey: `tiktok:${sender}`, giftPictureUrl,
         profileUrl: extractPlayerInfo(data).profileUrl
       });
       if (result.handled) {
@@ -139,7 +140,7 @@ function attachHandlers(username, room, session) {
 
   const onDown = (reason) => {
     if (sessions.get(username) !== session) return; // sesi lama, abaikan
-    room.setLiveStatus(false, session.tiktokUsername);
+    room.setLiveStatus(false, session.tiktokUsername, null, 'tiktok');
     if (session.intentional) return;
     if (reason === 'stream_end') { sessions.delete(username); room.setLiveTarget(null); return; }
     scheduleReconnect(username, room, session);
@@ -165,7 +166,7 @@ function scheduleReconnect(username, room, session) {
       attachHandlers(username, room, session);
       await session.conn.connect();
       session.retries = 0;
-      room.setLiveStatus(true, session.tiktokUsername);
+      room.setLiveStatus(true, session.tiktokUsername, null, 'tiktok');
       console.log(`[TikTok] ${username} tersambung lagi ke @${session.tiktokUsername}`);
     } catch (err) {
       console.log(`[TikTok] ${username} reconnect gagal: ${String(err.message).slice(0, 100)}`);
@@ -191,7 +192,7 @@ exports.startLive = async (username, tiktokUsername) => {
   if (!room) throw new Error('User tidak ditemukan');
   restoring.delete(username); // koneksi manual membatalkan loop restore yang sedang jalan
   const old = teardown(username);
-  if (old) room.setLiveStatus(false, old.tiktokUsername);
+  if (old) room.setLiveStatus(false, old.tiktokUsername, null, 'tiktok');
 
   const session = { conn: buildConnection(tiktokUsername), tiktokUsername, intentional: false, retries: 0, timer: null };
   attachHandlers(username, room, session);
@@ -200,7 +201,7 @@ exports.startLive = async (username, tiktokUsername) => {
     await session.conn.connect();
   } catch (err) {
     console.log(`[TikTok] ${username} connect ke @${tiktokUsername} gagal: ${String(err.message).slice(0, 100)}`);
-    room.setLiveStatus(false, tiktokUsername, err.message);
+    room.setLiveStatus(false, tiktokUsername, err.message, 'tiktok');
     if (err.message && err.message.includes('processInitialData')) {
       throw new Error('Gagal melacak Live. Pastikan username benar dan sedang LIVE.');
     }
@@ -209,7 +210,7 @@ exports.startLive = async (username, tiktokUsername) => {
 
   sessions.set(username, session);
   room.setLiveTarget(tiktokUsername); // simpan ke disk: server restart pun akan sambung lagi
-  room.setLiveStatus(true, tiktokUsername);
+  room.setLiveStatus(true, tiktokUsername, null, 'tiktok');
   console.log(`[TikTok] ${username} terhubung ke live @${tiktokUsername}`);
   return true;
 };
@@ -262,7 +263,7 @@ exports.stopLive = (username) => {
   const room = roomManager.peekRoom(username);
   if (room) {
     room.setLiveTarget(null);
-    if (session) room.setLiveStatus(false, session.tiktokUsername);
+    if (session) room.setLiveStatus(false, session.tiktokUsername, null, 'tiktok');
   }
 };
 

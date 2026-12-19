@@ -1,14 +1,15 @@
 // services/youtubeManager.js
 // Satu koneksi YouTube Live per user (tanpa API key, pakai youtubeConnector).
 // Jalurnya sama dengan TikTok: komentar -> room.handleChat. Super Chat diabaikan dulu.
-// Catatan: TikTok dan YouTube dibuat eksklusif (menyambung salah satu otomatis
-// memutus yang lain), supaya status live di room tidak saling tabrakan.
+// TikTok dan YouTube bisa tersambung BARENGAN (multi stream): menyambung
+// atau memutus YouTube tidak menyentuh koneksi TikTok, begitu juga sebaliknya.
+// Status live di room disimpan per platform.
 const roomManager = require('./roomManager');
-const tiktokManager = require('./tiktokManager');
 const { YouTubeConnector, parseTarget } = require('./youtubeConnector');
 const { cleanPlayerName } = require('./sanitize');
 
 const sessions = new Map(); // username -> { connector, target, intentional }
+const restoring = new Map(); // username -> token (loop auto-reconnect setelah restart)
 const CONNECT_TIMEOUT_MS = 25000;
 
 // Emoji custom YouTube datang sebagai ":nama-emoji:". Buang supaya tidak
@@ -43,11 +44,9 @@ exports.startLive = async (username, target) => {
   const room = await roomManager.getRoom(username);
   if (!room) throw new Error('User tidak ditemukan');
 
-  // Eksklusif dengan TikTok
-  tiktokManager.stopLive(username);
-
+  restoring.delete(username); // koneksi manual membatalkan loop restore
   const old = teardown(username);
-  if (old) room.setLiveStatus(false, 'YouTube');
+  if (old) room.setLiveStatus(false, old.target, null, 'youtube');
 
   const connector = new YouTubeConnector(target); // lempar error kalau format target salah
   const session = { connector, target, intentional: false };
@@ -63,13 +62,13 @@ exports.startLive = async (username, target) => {
 
   connector.on('connected', ({ liveId }) => {
     if (sessions.get(username) !== session) return;
-    room.setLiveStatus(true, 'YouTube');
+    room.setLiveStatus(true, target, null, 'youtube');
     console.log(`[YouTube] ${username} terhubung ke live ${liveId}`);
   });
 
   connector.on('disconnected', ({ reason }) => {
     if (sessions.get(username) !== session || session.intentional) return;
-    room.setLiveStatus(false, 'YouTube');
+    room.setLiveStatus(false, target, null, 'youtube');
     console.log(`[YouTube] ${username} terputus (${reason}), konektor mencoba sambung lagi`);
   });
 
@@ -98,19 +97,58 @@ exports.startLive = async (username, target) => {
     session.intentional = true;
     if (sessions.get(username) === session) sessions.delete(username);
     try { connector.disconnect(); } catch (e) { /* abaikan */ }
-    room.setLiveStatus(false, 'YouTube', err.message);
+    room.setLiveStatus(false, target, err.message, 'youtube');
     throw new Error('Gagal tersambung ke live YouTube. Pastikan live sedang berjalan dan target benar.');
   });
 
+  room.setYoutubeTarget(target); // simpan: server restart pun disambung ulang
   return true;
 };
 
+// Dipanggil dari dashboard (tombol Putus YouTube): pilihan sengaja user,
+// target dihapus dan TikTok tidak ikut terputus.
 exports.stopLive = (username) => {
+  restoring.delete(username);
   const session = teardown(username);
-  if (session) {
-    const room = roomManager.peekRoom(username);
-    if (room) room.setLiveStatus(false, 'YouTube');
+  const room = roomManager.peekRoom(username);
+  if (room) {
+    room.setYoutubeTarget(null);
+    if (session) room.setLiveStatus(false, session.target, null, 'youtube');
   }
+};
+
+// Dipanggil Room saat start (setelah server restart) kalau target YouTube
+// tersimpan. Retry sabar sampai ~15 menit; gagalnya YouTube tidak mengganggu
+// TikTok yang mungkin sudah tersambung.
+const RESTORE_DELAYS = [5000, 10000, 20000, 30000];
+const RESTORE_MAX_MS = 15 * 60 * 1000;
+
+exports.restoreLive = async (username, target) => {
+  if (sessions.has(username) || restoring.has(username)) return false;
+  const room = roomManager.peekRoom(username) || await roomManager.getRoom(username);
+  if (!room) return false;
+  const token = {};
+  restoring.set(username, token);
+  const startedAt = Date.now();
+  let attempt = 0;
+  const stillWanted = () =>
+    restoring.get(username) === token && room.youtubeTarget === target && !sessions.has(username);
+  while (stillWanted() && Date.now() - startedAt < RESTORE_MAX_MS) {
+    try {
+      await exports.startLive(username, target);
+      console.log(`[YouTube] ${username} auto-reconnect sukses (percobaan ${attempt + 1})`);
+      return true;
+    } catch (err) {
+      console.log(`[YouTube] ${username} auto-reconnect #${attempt + 1} gagal: ${String(err.message).slice(0, 100)}`);
+    }
+    if (!sessions.has(username) && room.youtubeTarget === target) restoring.set(username, token);
+    else break;
+    const delay = RESTORE_DELAYS[Math.min(attempt, RESTORE_DELAYS.length - 1)];
+    attempt += 1;
+    await new Promise(r => setTimeout(r, delay));
+  }
+  if (restoring.get(username) === token) restoring.delete(username);
+  return false;
 };
 
 exports.getStatus = (username) => sessions.has(username) && !sessions.get(username).intentional;

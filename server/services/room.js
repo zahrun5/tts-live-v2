@@ -189,11 +189,23 @@ class Room {
     this.leaderboard = {};
     this.unlockedLevels = { 2: false, 3: false };
     this.sessionAvatars = {};
-    this.liveStatus = { active: false, username: null, error: null, updatedAt: null };
+    // Status live per platform: TikTok dan YouTube bisa tersambung BARENGAN
+    // (multi stream), jadi statusnya tidak boleh saling menimpa. liveStatus
+    // adalah gabungannya buat overlay/dashboard lama: active kalau salah
+    // satu platform aktif, plus rincian per platform di .platforms.
+    this.livePlatforms = {
+      tiktok: { active: false, username: null, error: null, updatedAt: null },
+      youtube: { active: false, username: null, error: null, updatedAt: null }
+    };
+    this.liveStatus = { active: false, username: null, error: null, updatedAt: null, platforms: this.livePlatforms };
     // Akun TikTok yang HARUSNYA tersambung. Beda dari liveStatus (kondisi saat ini):
     // liveTarget cuma dikosongkan kalau user menekan Putuskan / live-nya memang selesai,
     // jadi tetap tersimpan di room-state.json walau server restart atau koneksi putus.
     this.liveTarget = null;
+    // Target YouTube yang harusnya tersambung (sama seperti liveTarget TikTok):
+    // cuma dikosongkan kalau user menekan Putus YouTube, jadi setelah server
+    // restart YouTube ikut disambung ulang sendiri.
+    this.youtubeTarget = null;
     this.isGeneratingNext = false;
     this.summaryActive = false;
     this.roundStats = { scores: {}, answers: [] };
@@ -239,6 +251,7 @@ class Room {
 
     const saved = this.loadSaved();
     this.liveTarget = saved.liveTarget || saved.liveUsername || null;
+    this.youtubeTarget = saved.youtubeTarget || null;
     this.leaderboard = saved.leaderboard || {};
     this.initialized = new Set(saved.initialized || []);
     // Bank baru dibersihkan: state ronde lama ikut terhapus, jadi tanda
@@ -284,6 +297,10 @@ class Room {
       const target = this.liveTarget;
       setImmediate(() => this.autoReconnectTikTok(target));
     }
+    if (this.youtubeTarget) {
+      const target = this.youtubeTarget;
+      setImmediate(() => this.autoReconnectYouTube(target));
+    }
   }
 
   // Dipanggil tiktokManager: set/hapus target koneksi dan simpan ke disk.
@@ -292,6 +309,24 @@ class Room {
     if (this.liveTarget === next) return;
     this.liveTarget = next;
     this.saveState();
+  }
+
+  // Dipanggil youtubeManager: set/hapus target YouTube dan simpan ke disk.
+  setYoutubeTarget(target) {
+    const next = target || null;
+    if (this.youtubeTarget === next) return;
+    this.youtubeTarget = next;
+    this.saveState();
+  }
+
+  async autoReconnectYouTube(target) {
+    try {
+      const youtubeManager = require('./youtubeManager');
+      console.log(`[Room ${this.username}] auto-reconnect ke YouTube ${target}...`);
+      await youtubeManager.restoreLive(this.username, target);
+    } catch (err) {
+      console.log(`[Room ${this.username}] ⚠️ auto-reconnect YouTube error: ${err.message}`);
+    }
   }
 
   async autoReconnectTikTok(tiktokUsername) {
@@ -381,7 +416,8 @@ class Room {
         initialized: [...this.initialized],
         // Target live yang harus disambung ulang setelah restart (bukan status
         // sesaat -- lihat komentar liveTarget di constructor).
-        liveTarget: this.liveTarget
+        liveTarget: this.liveTarget,
+        youtubeTarget: this.youtubeTarget
       }, null, 2), 'utf8');
     } catch (e) {
       console.error(`[Room ${this.username}] gagal simpan room-state.json:`, e.message);
@@ -439,7 +475,10 @@ class Room {
   }
 
   avatarSyncPayload() {
-    return Object.entries(this.sessionAvatars).map(([player, d]) => ({ player, emoji: d.emoji, profileUrl: d.profileUrl, avatarType: this.avatarType }));
+    return Object.entries(this.sessionAvatars).map(([key, d]) => ({
+      player: d.name || key, key, platform: d.platform || null,
+      emoji: d.emoji, profileUrl: d.profileUrl, avatarType: this.avatarType
+    }));
   }
 
   // ---------- leaderboard & level ----------
@@ -511,7 +550,10 @@ class Room {
 
   // Bentuk payload event 'round:summary'. Return null kalau nggak ada yang perlu ditampilkan.
   buildRoundSummary() {
-    const emojiOf = (p) => (this.sessionAvatars[p] && this.sessionAvatars[p].emoji) || '';
+    const emojiOf = (p) => {
+      const d = Object.values(this.sessionAvatars).find((a) => a.name === p);
+      return (d && d.emoji) || '';
+    };
 
     const top = Object.entries(this.roundStats.scores)
       .filter(([, pts]) => pts > 0)
@@ -521,7 +563,7 @@ class Room {
 
     // Skor total: cuma pemain yang masih aktif (punya avatar sesi), skor di data tetap utuh.
     const total = Object.entries(this.leaderboard)
-      .filter(([player]) => this.sessionAvatars[player])
+      .filter(([player]) => Object.values(this.sessionAvatars).some((a) => a.name === player))
       .sort((a, b) => b[1] - a[1])
       .slice(0, 5)
       .map(([player, score]) => ({ player, score, emoji: emojiOf(player) }));
@@ -539,30 +581,43 @@ class Room {
 
   // ---------- avatar ----------
 
-  removeAvatar(player) {
-    if (!this.sessionAvatars[player]) return;
-    clearTimeout(this.sessionAvatars[player].timer);
-    delete this.sessionAvatars[player];
-    this.emit('avatar:remove', { player });
-    try { this.io.to(this.avatarRoomName).emit('avatar:remove', { player }); } catch (e) {}
+  removeAvatar(key) {
+    const d = this.sessionAvatars[key];
+    if (!d) return;
+    clearTimeout(d.timer);
+    delete this.sessionAvatars[key];
+    const payload = { player: d.name || key, key, platform: d.platform || null };
+    this.emit('avatar:remove', payload);
+    try { this.io.to(this.avatarRoomName).emit('avatar:remove', payload); } catch (e) {}
   }
 
-  assignAvatarIfNeeded(player, profileUrl) {
+  // Kunci sesi dipisah per platform: penonton bernama sama dari TikTok dan
+  // YouTube adalah dua orang berbeda, foto/avatarnya tidak boleh tertukar.
+  // Nama tampil tetap bersih (tanpa embel-embel platform).
+  assignAvatarIfNeeded(player, profileUrl, platform) {
     const name = player || 'Anonim';
-    const existing = this.sessionAvatars[name];
+    const plat = platform === 'tiktok' || platform === 'youtube' ? platform : null;
+    let key = plat ? `${plat}:${name}` : name;
+    if (!plat) {
+      // Komentar tanpa penanda platform (mis. tombol test dashboard) ikut
+      // sesi nama yang sama yang sudah ada, jangan bikin avatar dobel.
+      const ada = Object.entries(this.sessionAvatars).find(([, d]) => d.name === name);
+      if (ada) key = ada[0];
+    }
+    const existing = this.sessionAvatars[key];
     if (existing) {
       clearTimeout(existing.timer);
       existing.lastActive = Date.now();
       const profileBaru = !!(profileUrl && !existing.profileUrl);
       if (profileBaru) existing.profileUrl = profileUrl;
-      existing.timer = setTimeout(() => this.removeAvatar(name), AVATAR_TIMEOUT);
+      existing.timer = setTimeout(() => this.removeAvatar(key), AVATAR_TIMEOUT);
       if (existing.timer.unref) existing.timer.unref();
       // WAJIB tetap kembalikan emoji + foto yang tersimpan: pemanggil
       // (handleChat) memakai nilai ini untuk chat:comment. Dulu di sini
       // return null, jadi hanya komentar PERTAMA tiap penonton yang
       // berfoto; komentar berikutnya profileUrl-nya null dan overlay-chat
       // menampilkan emoji cadangan (kepala kucing) terus.
-      return { emoji: existing.emoji, avatarUrl: existing.profileUrl || profileUrl || '', useProfilePic: this.avatarType === 'tiktok', isNew: false, profileBaru };
+      return { emoji: existing.emoji, avatarUrl: existing.profileUrl || profileUrl || '', useProfilePic: this.avatarType === 'tiktok', isNew: false, profileBaru, key, platform: plat, name };
     }
     if (Object.keys(this.sessionAvatars).length >= MAX_AVATARS) {
       const oldest = Object.entries(this.sessionAvatars).sort((a, b) => a[1].lastActive - b[1].lastActive)[0];
@@ -572,10 +627,10 @@ class Room {
     const available = AVATAR_POOL.filter(e => !used.has(e));
     const pool = available.length > 0 ? available : AVATAR_POOL;
     const emoji = pool[Math.floor(Math.random() * pool.length)];
-    const timer = setTimeout(() => this.removeAvatar(name), AVATAR_TIMEOUT);
+    const timer = setTimeout(() => this.removeAvatar(key), AVATAR_TIMEOUT);
     if (timer.unref) timer.unref();
-    this.sessionAvatars[name] = { emoji, profileUrl, lastActive: Date.now(), timer };
-    return { emoji, avatarUrl: profileUrl, useProfilePic: this.avatarType === 'tiktok', isNew: true, profileBaru: !!profileUrl };
+    this.sessionAvatars[key] = { emoji, profileUrl, name, platform: plat, lastActive: Date.now(), timer };
+    return { emoji, avatarUrl: profileUrl, useProfilePic: this.avatarType === 'tiktok', isNew: true, profileBaru: !!profileUrl, key, platform: plat, name };
   }
 
   resetSessionAvatars() {
@@ -585,22 +640,37 @@ class Room {
     try { this.io.to(this.avatarRoomName).emit('avatar:reset'); } catch (e) {}
   }
 
-  // ---------- status live TikTok ----------
+  // ---------- status live per platform (TikTok + YouTube barengan) ----------
 
-  setLiveStatus(active, tiktokUsername, error) {
-    const isNewSession = !!active && !this.liveStatus.active;
-    this.liveStatus = { active: !!active, username: tiktokUsername || null, error: error || null, updatedAt: Date.now() };
+  // platform: 'tiktok' (bawaan, pemanggil lama) atau 'youtube'. Memutus satu
+  // platform tidak mengubah status platform lain; ghost bot dan avatar sesi
+  // hanya berhenti/direset mengikuti gabungannya.
+  setLiveStatus(active, username, error, platform) {
+    const plat = platform === 'youtube' ? 'youtube' : 'tiktok';
+    const wasActive = this.liveStatus.active;
+    this.livePlatforms[plat] = {
+      active: !!active,
+      username: username || this.livePlatforms[plat].username || null,
+      error: error || null,
+      updatedAt: Date.now()
+    };
+    const anyActive = this.livePlatforms.tiktok.active || this.livePlatforms.youtube.active;
+    this.liveStatus = {
+      active: anyActive,
+      username: this.livePlatforms.tiktok.username || this.livePlatforms.youtube.username || null,
+      error: error || null,
+      updatedAt: Date.now(),
+      platforms: this.livePlatforms
+    };
     this.emit('live:status', this.liveStatus);
-    this.emit('status', { connected: !!active });
-    if (isNewSession) this.resetSessionAvatars();
-    // Ghost bot: start saat live, stop saat disconnect
-    if (!!active) {
+    this.emit('status', { connected: anyActive });
+    if (anyActive && !wasActive) this.resetSessionAvatars();
+    // Ghost bot: jalan selama ada platform yang live, berhenti kalau semua putus
+    if (anyActive) {
       this.startGhostBot();
     } else {
       this.stopGhostBot();
     }
-    // Persist username ke room-state.json supaya auto-reconnect setelah restart
-    // server bisa nemuin target live yang terakhir.
     this.saveState();
   }
 
@@ -897,14 +967,14 @@ class Room {
     // logo apa pun daripada logo palsu.
     const platformAsal = platform === 'tiktok' || platform === 'youtube' ? platform : null;
 
-    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(name, profileUrl) || {};
+    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru, key } = this.assignAvatarIfNeeded(name, profileUrl, platformAsal) || {};
     if (isNew || profileBaru) {
-      this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+      this.emitAvatarSpawn({ player: name, key, platform: platformAsal, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
-    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || profileUrl || null, platform: platformAsal });
+    this.emit('chat:comment', { player: name, key, text: msg, emoji, profileUrl: avatarUrl || profileUrl || null, platform: platformAsal });
 
     try {
-      await this.voteController.handleVoteComment(msg, name);
+      await this.voteController.handleVoteComment(msg, key || name);
     } catch (err) {
       console.error(`[Room ${this.username}] vote error:`, err.message);
     }
@@ -912,7 +982,7 @@ class Room {
     if (this.isGeneratingNext) return;
     try {
       const parsed = await this.activeGame.parseComment(msg);
-      if (parsed) await this.handleAnswer({ ...parsed, player: name, profileUrl });
+      if (parsed) await this.handleAnswer({ ...parsed, player: name, playerKey: key, platform: platformAsal, profileUrl: avatarUrl || profileUrl });
     } catch (err) {
       console.error(`[Room ${this.username}] parse/answer error:`, err.message);
     }
@@ -1016,14 +1086,14 @@ class Room {
       });
     }
 
-    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(player, payload.profileUrl) || {};
+    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru, key } = this.assignAvatarIfNeeded(player, payload.profileUrl, payload.platform) || {};
     if (isNew || profileBaru) {
-      this.emitAvatarSpawn({ player, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+      this.emitAvatarSpawn({ player, key, platform: payload.platform || null, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
 
     this.emit('update', game.buildStatePayload());
     this.emit('leaderboard:update', this.buildLeaderboardPayload()); this.emit('scores:update', this.buildFullScorePayload());
-    this.emit('answer:correct', { player, points: result.points || 0, ...(result.meta || {}) });
+    this.emit('answer:correct', { player, key, platform: payload.platform || null, points: result.points || 0, ...(result.meta || {}) });
 
     if (game.isComplete()) this.handleRoundCompleted();
     return result;
@@ -1039,12 +1109,12 @@ class Room {
     if (!this.activeGame || !this.activeGame.handleLike) return;
 
     try {
-      const result = this.activeGame.handleLike({ player: name, count: likeCount, profileUrl });
+      const result = this.activeGame.handleLike({ player: name, playerKey: `tiktok:${name}`, platform: 'tiktok', count: likeCount, profileUrl });
       if (result && result.ok) {
         this.recordRoundScore(name, result.points || 0); // tap: masuk skor ronde, bukan daftar jawaban
-        const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(name, profileUrl) || {};
+        const { emoji, avatarUrl, useProfilePic, isNew, profileBaru, key } = this.assignAvatarIfNeeded(name, profileUrl, 'tiktok') || {};
         if (isNew || profileBaru) {
-          this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
+          this.emitAvatarSpawn({ player: name, key, platform: 'tiktok', emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
         }
         if (this.activeGame.isComplete()) this.handleRoundCompleted();
       }

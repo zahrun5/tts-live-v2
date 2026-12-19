@@ -91,12 +91,12 @@ async function applyMapping(room, mapping) {
  * langsung trigger next_question (override mapping by name).
  * Return seperti applyMapping.
  */
-async function handleGiftEvent({ room, userId, giftName, giftCoins, sender, profileUrl, giftPictureUrl }) {
+async function handleGiftEvent({ room, userId, giftName, giftCoins, sender, senderKey, profileUrl, giftPictureUrl }) {
   // Rule 0: game yang punya efek gift sendiri (mis. Arena Blade) menangani
   // gift-nya sendiri. Mapping biasa dan aturan coin threshold dilewati,
   // supaya gift besar tidak memicu next_question di tengah arena.
   if (room && room.activeGame && typeof room.activeGame.handleGift === 'function') {
-    const r = room.activeGame.handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl });
+    const r = room.activeGame.handleGift({ sender, senderKey, giftName, giftCoins, profileUrl, giftPictureUrl });
     if (r && r.handled) {
       // Tidak emit 'gift:triggered' di jalur game: tidak ada pendengarnya
       // di overlay/dashboard, dan saat gift datang bersamaan emit per gift

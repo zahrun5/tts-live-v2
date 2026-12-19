@@ -93,12 +93,12 @@ router.post('/tiktok/toggle', auth, requireActiveSubscription('free'), wrap(asyn
     if (!user.tiktokUsername) {
       return res.status(400).json({ error: 'Isi username TikTok target terlebih dahulu' });
     }
-    youtubeManager.stopLive(user.username); // TikTok & YouTube eksklusif
+    // Multi stream: menyambung TikTok tidak memutus YouTube.
     await tiktokManager.startLive(user.username, user.tiktokUsername);
-    return res.json({ message: 'Terhubung ke TikTok Live!', isConnected: true });
+    return res.json({ message: 'Terhubung ke TikTok Live!', isConnected: true, isYoutubeConnected: youtubeManager.getStatus(user.username) });
   }
   tiktokManager.stopLive(user.username);
-  res.json({ message: 'Terputus dari TikTok', isConnected: false });
+  res.json({ message: 'Terputus dari TikTok', isConnected: false, isYoutubeConnected: youtubeManager.getStatus(user.username) });
 }));
 
 router.post('/tiktok/test-connect', auth, requireActiveSubscription('free'), wrap(async (req, res) => {
@@ -106,7 +106,6 @@ router.post('/tiktok/test-connect', auth, requireActiveSubscription('free'), wra
   if (!name || !TIKTOK_RE.test(name)) return res.status(400).json({ error: 'Username tidak valid' });
   const user = await currentUser(req);
   if (!user) return res.status(401).json({ error: 'User tidak ditemukan' });
-  youtubeManager.stopLive(user.username); // TikTok & YouTube eksklusif
   await tiktokManager.startLive(user.username, name);
   res.json({ message: 'Berhasil terhubung ke @' + name + '! Chat real-time akan muncul di overlay.' });
 }));
@@ -125,11 +124,11 @@ router.post('/youtube/toggle', auth, requireActiveSubscription('free'), async (r
         return res.status(400).json({ error: 'Format target YouTube tidak dikenali. Pakai link live, ID live, atau @handle.' });
       }
       await youtubeManager.startLive(user.username, target);
-      return res.json({ message: 'Terhubung ke YouTube Live!', isYoutubeConnected: true });
+      return res.json({ message: 'Terhubung ke YouTube Live!', isYoutubeConnected: true, isConnected: tiktokManager.getStatus(user.username) });
     }
 
     youtubeManager.stopLive(user.username);
-    res.json({ message: 'Terputus dari YouTube', isYoutubeConnected: false });
+    res.json({ message: 'Terputus dari YouTube', isYoutubeConnected: false, isConnected: tiktokManager.getStatus(user.username) });
   } catch (err) {
     console.error('[API] youtube toggle error:', err.message);
     res.status(400).json({ error: err.message || 'Gagal tersambung ke YouTube' });

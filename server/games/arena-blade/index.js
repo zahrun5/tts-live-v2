@@ -587,11 +587,14 @@ module.exports = {
     return null;
   },
 
-  handleAnswer({ arenaAnswer, player, profileUrl }) {
+  handleAnswer({ arenaAnswer, player, playerKey, profileUrl }) {
     if (!state || state.phase === 'podium' || state.phase === 'done') return { ok: false, msg: 'Ronde belum jalan' };
     const nama = player ? String(player) : '';
     if (!nama) return { ok: false, msg: 'Pemain tidak valid' };
-    let p = state.players.get(nama);
+    // Kunci per platform (multi stream): nama sama dari TikTok dan YouTube
+    // dua bola berbeda; nama tampil tetap bersih.
+    const kunci = playerKey ? String(playerKey) : nama;
+    let p = state.players.get(kunci);
     if (p && profileUrl && !p.profileUrl) p.profileUrl = profileUrl;
     if (typeof arenaAnswer !== 'number') return { ok: false, msg: 'Bukan jawaban' };
 
@@ -608,7 +611,7 @@ module.exports = {
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { ok: false, msg: 'Arena penuh' };
       p = buatPemain(nama, profileUrl);
-      state.players.set(nama, p);
+      state.players.set(kunci, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena! ${BILAH_AWAL} bilah`, { player: nama });
     } else if (p.mati) {
@@ -628,12 +631,13 @@ module.exports = {
   // Semua gift sama: +10 bilah per koin, dibatasi maks +500 bilah.
   // giftPictureUrl: gambar gift asli dari CDN TikTok (event gift),
   // diteruskan ke pop + feed overlay; hanya https yang diterima.
-  handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl }) {
+  handleGift({ sender, senderKey, giftName, giftCoins, profileUrl, giftPictureUrl }) {
     const nama = sender ? String(sender) : '';
     if (!nama || !state || state.phase === 'podium' || state.phase === 'done') {
       return { handled: false, reason: 'arena-tidak-jalan' };
     }
-    let p = state.players.get(nama);
+    const kunci = senderKey ? String(senderKey) : nama;
+    let p = state.players.get(kunci);
     if (p && p.mati) {
       hidupLagi(p, profileUrl);
       catatPesertaBaru(false);
@@ -642,7 +646,7 @@ module.exports = {
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { handled: false, reason: 'arena-penuh' };
       p = buatPemain(nama, profileUrl);
-      state.players.set(nama, p);
+      state.players.set(kunci, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena lewat gift! ${BILAH_AWAL} bilah`, { player: nama });
     }

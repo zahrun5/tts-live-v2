@@ -745,3 +745,27 @@ test('overlay: scene juara + mulai layar penuh, soal ganti di tempat, tema ronde
   assert.ok(html.includes('polaSekarang') && html.includes('s.pola'),
     'pola lantai mengikuti ronde dari server');
 });
+
+test('multi stream: nama sama dari TikTok dan YouTube jadi dua bola terpisah', () => {
+  game.init();
+  const jawab = (playerKey, foto) => {
+    const { items } = game.getAdminAnswers();
+    const soal = items.find((i) => i.label.startsWith('Soal'));
+    const parsed = game.parseComment(soal.answer);
+    return game.handleAnswer({ ...parsed, player: 'Lia', playerKey, profileUrl: foto });
+  };
+  jawab('tiktok:Lia', 'https://p16.tiktokcdn.com/lia-tt.jpg');
+  jawab('youtube:Lia', 'https://yt3.ggpht.com/lia-yt.jpg');
+  const map = game._pemainUntukTest();
+  assert.equal(map.size, 2, 'dua peserta walau namanya sama');
+  assert.equal(map.get('tiktok:Lia').nama, 'Lia');
+  assert.equal(map.get('youtube:Lia').nama, 'Lia');
+  assert.ok(map.get('tiktok:Lia').profileUrl.includes('lia-tt'));
+  assert.ok(map.get('youtube:Lia').profileUrl.includes('lia-yt'));
+  // Gift TikTok menambah bola TikTok saja, bola YouTube tidak ikut naik.
+  const sebelumYT = map.get('youtube:Lia').bilah;
+  const r = game.handleGift({ sender: 'Lia', senderKey: 'tiktok:Lia', giftName: 'Rose', giftCoins: 1 });
+  assert.ok(r.handled);
+  assert.equal(map.get('youtube:Lia').bilah, sebelumYT);
+  assert.ok(map.get('tiktok:Lia').bilah > sebelumYT);
+});
