@@ -91,3 +91,79 @@ test('gerbang tutup: pendatang antre, KO eliminasi, sisa satu juara + podium', (
   assert.equal(s.podium[0].player, 'Sinta');
   assert.deepEqual(skor[0], ['Sinta', 100]);
 });
+
+test('fase masuk dinamis: minimum 60 detik walau sudah sepi', () => {
+  game.init();
+  ['A1', 'A2', 'A3', 'A4'].forEach(jawabBenar);
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekGerbang(t0 + 30000); // sepi 30 detik tapi belum minimum
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'masuk');
+  assert.equal(s.faseMasuk.peringatan, false);
+});
+
+test('fase masuk dinamis: target 20 sebelum minimum tutup tepat di 60 detik', () => {
+  game.init();
+  for (let i = 0; i < 20; i++) jawabBenar('T' + i);
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekGerbang(t0 + 54000);
+  assert.equal(game.buildStatePayload().faseMasuk.peringatan, false);
+  game._cekGerbang(t0 + 56000); // peringatan 5 detik terakhir minimum
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'masuk');
+  assert.equal(s.faseMasuk.peringatan, true);
+  assert.equal(s.faseMasuk.alasanTutup, 'target');
+  assert.equal(s.faseMasuk.tutupPada, t0 + 60000);
+  game._cekGerbang(t0 + 60000);
+  assert.equal(game.buildStatePayload().phase, 'bertarung');
+});
+
+test('fase masuk dinamis: target 20 sesudah minimum, peringatan 5 detik lalu tutup', () => {
+  game.init();
+  for (let i = 0; i < 20; i++) jawabBenar('U' + i);
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekGerbang(t0 + 90000);
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'masuk');
+  assert.equal(s.faseMasuk.alasanTutup, 'target');
+  assert.equal(s.faseMasuk.tutupPada, t0 + 95000);
+  game._cekGerbang(t0 + 95000);
+  assert.equal(game.buildStatePayload().phase, 'bertarung');
+});
+
+test('fase masuk dinamis: sepi 25 detik sesudah minimum tutup, peserta baru membatalkan', () => {
+  game.init();
+  ['B1', 'B2', 'B3', 'B4'].forEach(jawabBenar);
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekGerbang(t0 + 61000); // sepi sejak awal, sudah lewat minimum
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'masuk');
+  assert.equal(s.faseMasuk.peringatan, true);
+  assert.equal(s.faseMasuk.alasanTutup, 'sepi');
+  jawabBenar('PendatangBaru'); // peserta baru membatalkan peringatan sepi
+  s = game.buildStatePayload();
+  assert.equal(s.faseMasuk.peringatan, false);
+  assert.equal(s.phase, 'masuk');
+  // sepi lagi sesudah itu: peringatan baru, lalu tutup
+  game._cekGerbang(t0 + 120000);
+  assert.equal(game.buildStatePayload().faseMasuk.alasanTutup, 'sepi');
+  game._cekGerbang(t0 + 125000);
+  assert.equal(game.buildStatePayload().phase, 'bertarung');
+});
+
+test('fase masuk dinamis: peserta di bawah 4 tidak tutup karena sepi, tutup keras 5 menit', () => {
+  game.init();
+  ['C1', 'C2', 'C3'].forEach(jawabBenar);
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekGerbang(t0 + 120000);
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'masuk');
+  assert.equal(s.faseMasuk.peringatan, false);
+  game._cekGerbang(t0 + 296000); // peringatan batas keras
+  s = game.buildStatePayload();
+  assert.equal(s.faseMasuk.peringatan, true);
+  assert.equal(s.faseMasuk.alasanTutup, 'maks');
+  assert.equal(s.faseMasuk.tutupPada, t0 + 300000);
+  game._cekGerbang(t0 + 300000);
+  assert.equal(game.buildStatePayload().phase, 'bertarung');
+});

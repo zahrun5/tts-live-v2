@@ -258,8 +258,17 @@ function statusTick(){
  const s=stateTerakhir;if(!s)return;
  const sisa=Math.max(0,Math.round((s.endsAt-(Date.now()+selisihJam))/1000));
  if(s.phase==='masuk'){
-  statusEl.textContent='⏳ Fase masuk '+sisa+' detik · jawab benar buat masuk · '+(s.alive||0)+' blade';
-  if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
+  const fm=s.faseMasuk||{peserta:s.totalPlayers||0,target:20};
+  if(fm.peringatan){
+   const sebab=fm.alasanTutup==='target'?'peserta sudah '+fm.target
+    :fm.alasanTutup==='sepi'?'sudah sepi':'waktu masuk habis';
+   statusEl.textContent='⚠️ Gerbang tutup dalam '+sisa+' detik ('+sebab+') · '+fm.peserta+'/'+fm.target+' peserta · jawab sekarang!';
+   if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
+  }else{
+   const maksSisa=Math.max(0,Math.round(((fm.maksTutupPada||s.endsAt)-(Date.now()+selisihJam))/1000));
+   const mm=Math.floor(maksSisa/60),ss=String(maksSisa%60).padStart(2,'0');
+   statusEl.textContent='⏳ Fase masuk · '+fm.peserta+'/'+fm.target+' peserta · jawab benar buat masuk · gerbang tutup maks '+mm+':'+ss+' lagi';
+  }
  }else if(s.phase==='bertarung'){
   statusEl.textContent='⚔️ Last blade standing · sisa '+(s.alive||0)+' blade · damage ×'+s.damageMult;
  }else if(s.phase==='podium'){

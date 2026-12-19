@@ -12,9 +12,14 @@
 //   1 koin gift                 : +25 poin, +25 HP (1 koin = 5 jawaban)
 //   tiap +25 poin               : tambah 1 bilah (1 -> 8), gergaji penuh
 //                                 petir di 250 poin
-// End game: last blade standing. Fase masuk 90 detik, gerbang ditutup,
-// KO sesudah itu eliminasi, dinding arena menyempit dan damage naik
-// bertahap supaya HP raksasa tidak bisa mengulur ronde selamanya.
+// End game: last blade standing. Fase masuk DINAMIS (usulan mpus,
+// Paman menilai 90 detik tetap "gak dinamis"): minimum 60 detik,
+// maksimum 5 menit. Gerbang tutup lebih awal kalau peserta mencapai 20,
+// atau kalau sesudah minimum tidak ada peserta baru masuk selama 25 detik
+// (hanya kalau peserta sudah >= 4, supaya ronde tidak kosong). Selalu ada
+// peringatan hitung mundur 5 detik sebelum gerbang benar-benar tutup.
+// KO sesudah gerbang tutup = eliminasi, dinding arena menyempit dan
+// damage naik bertahap supaya HP raksasa tidak bisa mengulur ronde.
 //
 // CATATAN KONTRAK (pola sama seperti Labirin):
 //  - handleAnswer() return { ok:false } untuk jawaban benar biasa, supaya
@@ -28,7 +33,12 @@
 'use strict';
 
 // ---------- konfigurasi ----------
-const FASE_MASUK_MS = 90 * 1000;       // lama fase masuk sebelum gerbang tutup
+const FASE_MASUK_MIN_MS = 60 * 1000;   // fase masuk minimum sebelum gerbang boleh tutup
+const FASE_MASUK_MAKS_MS = 5 * 60 * 1000; // batas keras fase masuk (5 menit, termasuk peringatan)
+const TARGET_PESERTA = 20;             // peserta mencapai ini -> gerbang tutup lebih awal
+const SEPI_MS = 25 * 1000;             // tidak ada peserta baru selama ini -> tutup (sesudah minimum)
+const MIN_PESERTA_SEPI = 4;            // tutup karena sepi hanya kalau peserta sudah sebanyak ini
+const PERINGATAN_MS = 5 * 1000;        // hitung mundur peringatan sebelum gerbang tutup
 const PODIUM_MS = 8000;                // lama papan juara tampil
 const MAKS_BERTARUNG_MS = 6 * 60 * 1000; // pengaman anti-molor sesudah gerbang tutup
 const HP_AWAL = 50;
@@ -149,17 +159,77 @@ function newRound() {
   const now = Date.now();
   state = {
     phase: 'masuk', round, soal, players: new Map(), feed: [], antrean: new Set(),
-    startedAt: now, endsAt: now + FASE_MASUK_MS, gateAt: 0,
+    startedAt: now, endsAt: now + FASE_MASUK_MAKS_MS, gateAt: 0,
+    lastNewAt: now, peringatanMulaiAt: 0, tutupPada: 0, alasanTutup: null,
     menyempit: 0, damageMult: 1, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
-  catat('info', 'Arena dibuka! Jawab soal buat masuk, gerbang tutup dalam 90 detik');
-  faseTimer = unref(setTimeout(tutupGerbang, FASE_MASUK_MS));
+  catat('info', `Arena dibuka! Jawab soal buat masuk, gerbang tutup kalau peserta ${TARGET_PESERTA} atau sepi, maks 5 menit`);
+  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MAKS_MS));
   tickTimer = unref(setInterval(tick, TICK_MS));
   scheduleBroadcast();
 }
 
-function tutupGerbang() {
+// Peserta BARU pertama kali masuk ronde ini (jawaban benar pertama atau
+// gift pertama). Jawaban/gift peserta lama tidak memanggil ini, jadi
+// tidak me-reset timer sepi. Pendatang baru membatalkan peringatan sepi.
+function catatPesertaBaru() {
+  state.lastNewAt = Date.now();
+  if (state.alasanTutup === 'sepi' && state.tutupPada) {
+    state.peringatanMulaiAt = 0;
+    state.tutupPada = 0;
+    state.alasanTutup = null;
+    state.endsAt = state.startedAt + FASE_MASUK_MAKS_MS;
+    catat('info', 'Ada peserta baru, gerbang belum jadi ditutup!');
+  }
+}
+
+function mulaiPeringatan(alasan, mulaiAt, tutupPada) {
+  state.alasanTutup = alasan;
+  state.peringatanMulaiAt = mulaiAt;
+  state.tutupPada = tutupPada;
+  state.endsAt = tutupPada;
+  const sebab = alasan === 'target' ? `peserta sudah ${TARGET_PESERTA}`
+    : alasan === 'sepi' ? 'sudah sepi, tidak ada peserta baru' : 'waktu masuk habis';
+  catat('peringatan', `Gerbang mau tutup (${sebab})! Yang belum masuk, jawab sekarang!`);
+  scheduleBroadcast();
+}
+
+// Evaluasi gerbang dinamis. Dipanggil tiap tick selama fase masuk dan
+// oleh timer batas keras. now bisa disuntik test.
+function cekGerbang(now) {
   if (!state || state.phase !== 'masuk') return;
+  const elapsed = now - state.startedAt;
+  const batasKeras = state.startedAt + FASE_MASUK_MAKS_MS;
+  if (elapsed >= FASE_MASUK_MAKS_MS) { tutupGerbang('maks'); return; }
+  if (state.tutupPada) {
+    if (now >= state.tutupPada) tutupGerbang(state.alasanTutup);
+    return;
+  }
+  const peserta = state.players.size;
+  if (peserta >= TARGET_PESERTA) {
+    if (elapsed >= FASE_MASUK_MIN_MS) {
+      mulaiPeringatan('target', now, Math.min(now + PERINGATAN_MS, batasKeras));
+    } else if (elapsed >= FASE_MASUK_MIN_MS - PERINGATAN_MS) {
+      // Target tercapai sebelum minimum: tutup tepat di minimum,
+      // peringatan di 5 detik terakhirnya.
+      mulaiPeringatan('target', state.startedAt + FASE_MASUK_MIN_MS - PERINGATAN_MS,
+        state.startedAt + FASE_MASUK_MIN_MS);
+    }
+    return;
+  }
+  if (peserta >= MIN_PESERTA_SEPI && elapsed >= FASE_MASUK_MIN_MS
+      && now - state.lastNewAt >= SEPI_MS) {
+    mulaiPeringatan('sepi', now, Math.min(now + PERINGATAN_MS, batasKeras));
+    return;
+  }
+  if (elapsed >= FASE_MASUK_MAKS_MS - PERINGATAN_MS) {
+    mulaiPeringatan('maks', batasKeras - PERINGATAN_MS, batasKeras);
+  }
+}
+
+function tutupGerbang(alasan) {
+  if (!state || state.phase !== 'masuk') return;
+  state.alasanTutup = alasan || state.alasanTutup || 'maks';
   const h = hidup();
   if (h.length === 0) {
     // Tidak ada yang masuk: ronde selesai, rotasi lanjut ke game lain.
@@ -172,7 +242,9 @@ function tutupGerbang() {
   state.phase = 'bertarung';
   state.gateAt = Date.now();
   state.endsAt = state.gateAt + MAKS_BERTARUNG_MS;
-  catat('gerbang', 'Gerbang ditutup! KO = eliminasi, arena mulai menyempit!');
+  const sebabTutup = state.alasanTutup === 'target' ? `peserta mencapai ${TARGET_PESERTA}`
+    : state.alasanTutup === 'sepi' ? 'sudah sepi' : 'waktu masuk habis';
+  catat('gerbang', `Gerbang ditutup (${sebabTutup})! KO = eliminasi, arena mulai menyempit!`);
   faseTimer = unref(setTimeout(() => {
     const sisa = hidup().sort((a, b) => b.hp - a.hp);
     if (sisa.length) selesaiRonde(sisa[0], 'waktu');
@@ -243,6 +315,7 @@ function ledakan(pelaku, radius, damage, label) {
 function tick() {
   if (!state || (state.phase !== 'masuk' && state.phase !== 'bertarung')) return;
   const now = Date.now();
+  if (state.phase === 'masuk') cekGerbang(now);
   const dt = TICK_MS / 1000;
   const h = hidup();
 
@@ -379,6 +452,7 @@ module.exports = {
       if (state.players.size >= MAKS_PEMAIN) return { ok: false, msg: 'Arena penuh' };
       p = buatPemain(nama, profileUrl);
       state.players.set(nama, p);
+      catatPesertaBaru();
       catat('masuk', `${nama} masuk arena! HP ${HP_AWAL}`, { player: nama });
     } else if (p.mati) {
       // KO di fase masuk: jawab benar = masuk lagi, poin tetap.
@@ -411,6 +485,7 @@ module.exports = {
       if (state.players.size >= MAKS_PEMAIN) return { handled: false, reason: 'arena-penuh' };
       p = buatPemain(nama, profileUrl);
       state.players.set(nama, p);
+      catatPesertaBaru();
       catat('masuk', `${nama} masuk arena lewat gift! HP ${HP_AWAL}`, { player: nama });
     } else if (p.mati) {
       const pos = posisiSpawn();
@@ -473,7 +548,18 @@ module.exports = {
     return {
       phase: state.phase,
       round: state.round,
+      startedAt: state.startedAt,
       endsAt: state.endsAt,
+      faseMasuk: {
+        peserta: state.players.size,
+        target: TARGET_PESERTA,
+        minDetik: FASE_MASUK_MIN_MS / 1000,
+        maksDetik: FASE_MASUK_MAKS_MS / 1000,
+        maksTutupPada: state.startedAt + FASE_MASUK_MAKS_MS,
+        peringatan: !!state.tutupPada,
+        tutupPada: state.tutupPada || null,
+        alasanTutup: state.alasanTutup
+      },
       serverTime: now,
       menyempit: Math.round(state.menyempit * 10) / 10,
       damageMult: state.damageMult,
@@ -515,5 +601,6 @@ module.exports = {
 
   // dipakai test
   _tutupGerbang: tutupGerbang,
+  _cekGerbang: cekGerbang,
   _tierPoin: tierPoin
 };
