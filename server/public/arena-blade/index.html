@@ -243,6 +243,9 @@ function ambilSpriteDisc(img,dmg){
    const w=foto.naturalWidth*skala,h=foto.naturalHeight*skala;
    c.drawImage(foto,(128-w)/2,(128-h)/2,w,h);c.restore();
   };
+  // Gagal muat (upstream cache sesaat 502): buang sprite sesudah jeda
+  // supaya dicoba lagi, jangan terkunci tanpa foto selamanya.
+  foto.onerror=()=>setTimeout(()=>spriteDisc.delete(kunci),15000);
   foto.src=img; // dari cache lokal STB /cache-img, header immutable
  }
  spriteDisc.set(kunci,spr);

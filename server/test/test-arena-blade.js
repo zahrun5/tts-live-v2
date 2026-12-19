@@ -177,36 +177,47 @@ test('dua-duanya mati bersamaan: tidak ada yang hidup lagi karena bonus', async 
   assert.equal(game.buildStatePayload().alive, 0);
 });
 
-test('ronde 10 menit: menyusut di menit 5 tanpa pengali damage, masuk kapan saja', () => {
+test('ronde 3 menit: penuh menit pertama, menyusut 2 menit terakhir sampai kecil banget', () => {
   game.init();
   for (let i = 0; i < 20; i++) jawabBenar('T' + i);
   const t0 = game.buildStatePayload().startedAt;
   let s = game.buildStatePayload();
   assert.equal(s.phase, 'main');
-  assert.equal(s.endsAt, t0 + 600000);
-  assert.equal(s.faseRonde.menyusutPada, t0 + 300000);
+  assert.equal(s.endsAt, t0 + 180000);
+  assert.equal(s.faseRonde.menyusutPada, t0 + 60000);
+  assert.equal(s.faseRonde.durasiDetik, 180);
   assert.equal(s.faseRonde.bisaMasuk, true);
   assert.equal(s.damageMult, undefined);
-  game._cekRonde(t0 + 299000);
+  game._cekRonde(t0 + 59000);
   s = game.buildStatePayload();
   assert.equal(s.sudahMenyusut, false);
   assert.equal(s.menyempit, 0);
-  game._cekRonde(t0 + 300000);
+  game._cekRonde(t0 + 60000);
   s = game.buildStatePayload();
   assert.equal(s.sudahMenyusut, true);
   assert.ok(s.feed.some((f) => f.jenis === 'gerbang' && f.teks.includes('menyusut')));
-  game._cekRonde(t0 + 400000);
-  assert.equal(game.buildStatePayload().menyempit, 22);
-  // Pendatang baru sesudah menyusut tetap masuk mulai 5 bilah.
+  // Tengah penyusutan (menit 2): inset separuh jalan, 17,5 per sisi.
+  game._cekRonde(t0 + 120000);
+  assert.equal(game.buildStatePayload().menyempit, 17.5);
+  // Peringatan hanya 5 detik terakhir.
+  game._cekRonde(t0 + 174000);
+  assert.equal(game.buildStatePayload().faseRonde.peringatanAkhir, false);
+  game._cekRonde(t0 + 176000);
+  assert.equal(game.buildStatePayload().faseRonde.peringatanAkhir, true);
+  // Hampir akhir: arena sudah kecil banget, pendatang baru tetap masuk
+  // mulai 5 bilah dan spawn DI DALAM area main yang menyempit.
+  game._cekRonde(t0 + 179000);
+  const sempit = game.buildStatePayload().menyempit;
+  assert.ok(sempit > 34 && sempit <= 35, `menyempit akhir ${sempit}`);
   jawabBenar('PendatangTelat');
   assert.equal(pemain('PendatangTelat').bilah, 5);
   assert.equal(pemain('PendatangTelat').mati, false);
-  // Peringatan hanya 5 detik terakhir, menit 10 ada juara + podium bilah.
-  game._cekRonde(t0 + 594000);
-  assert.equal(game.buildStatePayload().faseRonde.peringatanAkhir, false);
-  game._cekRonde(t0 + 596000);
-  assert.equal(game.buildStatePayload().faseRonde.peringatanAkhir, true);
-  game._cekRonde(t0 + 600000);
+  const telat = game._pemainUntukTest().get('PendatangTelat');
+  assert.ok(telat.x >= sempit && telat.x <= 100 - sempit, `spawn x ${telat.x} di luar area ${sempit}`);
+  assert.ok(telat.y >= sempit * 0.72 && telat.y <= 72 - sempit * 0.72, `spawn y ${telat.y} di luar area`);
+  // Menit 3: juara + podium bilah, penyusutan sampai penuh 35.
+  game._cekRonde(t0 + 180000);
+  assert.equal(game.buildStatePayload().menyempit, 35);
   s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
   assert.ok(s.juara);
@@ -227,7 +238,7 @@ test('juara bilah terbanyak yang masih hidup, leaderboard 100/60/30', () => {
   game._cekKO(map.get('Rara'), map.get('Sinta')); // Sinta 40 + 3 bonus
   assert.equal(pemain('Sinta').bilah, 43);
   const t0 = game.buildStatePayload().startedAt;
-  game._cekRonde(t0 + 600000);
+  game._cekRonde(t0 + 180000);
   const s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
   assert.equal(s.juara, 'Sinta');
@@ -235,7 +246,7 @@ test('juara bilah terbanyak yang masih hidup, leaderboard 100/60/30', () => {
   assert.deepEqual(skor, [['Sinta', 100], ['Dimas', 60]]);
 });
 
-test('semua mati sebelum menit 10: menunggu pendatang, juara dari yang hidup', () => {
+test('semua mati sebelum menit 3: menunggu pendatang, juara dari yang hidup', () => {
   game.init();
   jawabBenar('A'); jawabBenar('B');
   const map = game._pemainUntukTest();
@@ -248,13 +259,13 @@ test('semua mati sebelum menit 10: menunggu pendatang, juara dari yang hidup', (
   jawabBenar('Penyelamat');
   assert.equal(pemain('Penyelamat').mati, false);
   const t0 = s.startedAt;
-  game._cekRonde(t0 + 600000);
+  game._cekRonde(t0 + 180000);
   s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
   assert.equal(s.juara, 'Penyelamat');
 });
 
-test('menit 10 tidak ada yang hidup: juara bilah terbanyak semua peserta', () => {
+test('menit 3 tidak ada yang hidup: juara bilah terbanyak semua peserta', () => {
   game.init();
   jawabBenar('A'); jawabBenar('B');
   const map = game._pemainUntukTest();
@@ -266,13 +277,13 @@ test('menit 10 tidak ada yang hidup: juara bilah terbanyak semua peserta', () =>
   game._cekKO(map.get('A'), map.get('B'));
   game._cekKO(map.get('B'), map.get('A'));
   const t0 = game.buildStatePayload().startedAt;
-  game._cekRonde(t0 + 600000);
+  game._cekRonde(t0 + 180000);
   const s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
   assert.equal(s.juara, 'A');
 });
 
-test('peserta sendirian: sebelum menit 5 menunggu, sesudah menyusut hitung mundur 10 detik lalu juara', () => {
+test('peserta sendirian: sebelum menit 1 menunggu, sesudah menyusut hitung mundur 10 detik lalu juara', () => {
   game.init();
   const skor = [];
   game.setBroadcaster(() => {}, () => {}, (player, points) => skor.push([player, points]));
@@ -280,23 +291,23 @@ test('peserta sendirian: sebelum menit 5 menunggu, sesudah menyusut hitung mundu
   const t0 = game.buildStatePayload().startedAt;
   assert.equal(game.buildStatePayload().faseRonde.menungguLawan, true);
   // Sebelum arena menyusut tidak ada hitung mundur akhir.
-  game._cekRonde(t0 + 299000);
+  game._cekRonde(t0 + 59000);
   assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, false);
   assert.equal(game.buildStatePayload().phase, 'main');
-  // Menit 5 arena menyusut, sisa 1 pemain: hitung mundur 10 detik mulai.
-  game._cekRonde(t0 + 300000);
+  // Menit 1 arena menyusut, sisa 1 pemain: hitung mundur 10 detik mulai.
+  game._cekRonde(t0 + 60000);
   let s = game.buildStatePayload();
   assert.equal(s.hitungSisaSatu.aktif, true);
   assert.equal(s.hitungSisaSatu.pemain, 'MamangTest');
-  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 310000);
+  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 70000);
   assert.ok(s.feed.some((f) => f.jenis === 'sisa-satu'));
   // Belum habis: masih main, blade tidak hilang.
-  game._cekRonde(t0 + 309000);
+  game._cekRonde(t0 + 69000);
   s = game.buildStatePayload();
   assert.equal(s.phase, 'main');
   assert.equal(s.alive, 1);
   // 10 detik habis tanpa yang gabung: ronde berakhir, dia juara + podium.
-  game._cekRonde(t0 + 310000);
+  game._cekRonde(t0 + 70000);
   s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
   assert.equal(s.juara, 'MamangTest');
@@ -313,10 +324,10 @@ test('sisa 1 sesudah menyusut: ada yang gabung hitung mundur batal, tinggal 1 la
   map.get('Korban').bilah = 0;
   game._cekKO(map.get('Korban'), map.get('Veteran'));
   const t0 = game.buildStatePayload().startedAt;
-  // Sebelum menit 5 sisa 1 tidak memicu hitung mundur.
-  game._cekRonde(t0 + 120000);
+  // Sebelum menit 1 sisa 1 tidak memicu hitung mundur.
+  game._cekRonde(t0 + 30000);
   assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, false);
-  game._cekRonde(t0 + 300000);
+  game._cekRonde(t0 + 60000);
   assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, true);
   // Yang mati hidup lagi lewat jawab benar: hitung mundur batal juga.
   jawabBenar('Korban');
@@ -329,10 +340,10 @@ test('sisa 1 sesudah menyusut: ada yang gabung hitung mundur batal, tinggal 1 la
   // Korban mati lagi, tinggal 1 lagi: hitung mundur mulai lagi dari awal.
   map.get('Korban').bilah = 0;
   game._cekKO(map.get('Korban'), map.get('Veteran'));
-  game._cekRonde(t0 + 320000);
+  game._cekRonde(t0 + 80000);
   s = game.buildStatePayload();
   assert.equal(s.hitungSisaSatu.aktif, true);
-  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 330000);
+  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 90000);
   // Kali ini peserta baru gabung lewat gift: batal juga.
   game.handleGift({ sender: 'PenyelamatGift', giftName: 'Rose', giftCoins: 1 });
   s = game.buildStatePayload();
@@ -353,10 +364,10 @@ test('gambar gift asli diteruskan ke pop dan feed, URL tidak aman dibuang', () =
   assert.ok(!game.buildStatePayload().feed.some((f) => f.giftImg && f.giftImg.startsWith('javascript:')));
 });
 
-test('tidak ada peserta sampai menit 10: ronde selesai kosong', () => {
+test('tidak ada peserta sampai menit 3: ronde selesai kosong', () => {
   game.init();
   const t0 = game.buildStatePayload().startedAt;
-  game._cekRonde(t0 + 600000);
+  game._cekRonde(t0 + 180000);
   const s = game.buildStatePayload();
   assert.equal(s.phase, 'done');
   assert.equal(s.endReason, 'kosong');
@@ -426,7 +437,7 @@ test('fase podium disiarkan berulang, pop-up juara tidak bergantung satu paket',
   }, () => {}, () => {});
   jawabBenar('Sinta'); jawabBenar('Dimas');
   const t0 = game.buildStatePayload().startedAt;
-  game._cekRonde(t0 + 600000);
+  game._cekRonde(t0 + 180000);
   assert.equal(game.buildStatePayload().phase, 'podium');
   await new Promise((res) => setTimeout(res, 1300));
   assert.ok(siaranPodium >= 3, `siaran podium cuma ${siaranPodium}x`);
@@ -535,4 +546,22 @@ test('gerakan rata: buffer interpolasi klien, snapshot ber-seq, pengali bertahap
   assert.ok(src.includes('BROADCAST_MS = 67'), 'broadcast ~15x/detik buat buffer interpolasi');
   assert.ok(src.includes('pengaliAktual'), 'pengali adaptif digeser bertahap, tidak melompat');
   assert.ok(src.includes('broadcastTerakhir'), 'jadwal broadcast sejajar, tidak bergoyang 100-150ms');
+});
+
+test('foto profil: path cache lokal lolos sanitize dan sampai ke bola', () => {
+  const { cleanProfileUrl } = require('../services/sanitize');
+  const lokal = '/cache-img/198bd9e54171ca6aafef18320f2a458e';
+  // Regresi: tiktokManager menukar URL foto jadi /cache-img/..., lalu
+  // Room.handleChat membersihkannya lagi. Dulu dibuang karena bukan
+  // http(s), jadi pemain dari chat tidak pernah berfoto di bola.
+  assert.equal(cleanProfileUrl(lokal), lokal);
+  assert.equal(cleanProfileUrl('/cache-img/evil'), '');
+  assert.equal(cleanProfileUrl('/cache-img/../secret'), '');
+  game.init();
+  const { items } = game.getAdminAnswers();
+  const soal = items.find((i) => i.label.startsWith('Soal'));
+  game.handleAnswer({ ...game.parseComment(soal.answer), player: 'Berfoto', profileUrl: cleanProfileUrl(lokal) });
+  assert.equal(pemain('Berfoto').img, lokal);
+  game.handleGift({ sender: 'GiftBerfoto', giftName: 'Rose', giftCoins: 1, profileUrl: lokal });
+  assert.equal(pemain('GiftBerfoto').img, lokal);
 });

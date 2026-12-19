@@ -1,4 +1,4 @@
-// Arena Blade Matematika — versi bilah saja, ronde 10 menit.
+// Arena Blade Matematika — versi bilah saja, ronde 3 menit.
 //
 // Penonton masuk arena dengan menjawab soal matematika (9 soal sekaligus,
 // jawaban tiap kotak beda, yang terjawab langsung diganti). Foto profil
@@ -32,19 +32,19 @@
 //                            mulai 5 bilah seperti pendatang baru;
 //                            gift sesudah mati = hidup lagi 5 bilah +
 //                            bilah gift, sama persis pendatang baru
-// Ronde total 10 menit, masuk KAPAN SAJA selama ronde. Menit 0-5 arena
-// ukuran penuh; di menit 5 arena mulai menyusut (100 detik sampai penuh)
-// supaya bentrok makin sering, tanpa pengali damage. Di menit 10 juara
-// adalah bilah terbanyak di antara peserta yang masih hidup. Kalau semua
-// mati sebelum menit 10, arena kosong menunggu pendatang baru; kalau di
-// menit 10 tidak ada yang hidup, juara bilah terbanyak dari semua peserta
-// ronde itu (usulan pus). Sesudah arena menyusut (menit >= 5), kalau
-// pemain yang hidup tinggal 1, hitung mundur 10 detik tampil jelas di
-// arena: ada peserta baru yang gabung, hitung mundur batal dan ronde
-// lanjut; tidak ada yang gabung, ronde otomatis berakhir dan pemain
-// tunggal itu juara (aturan Paman 2026-12-19, menggantikan perpanjangan
-// menunggu lawan sesudah menit 5). Sebelum menit 5 peserta tunggal tetap
-// menunggu tanpa hitung mundur akhir.
+// Ronde total 3 menit, masuk KAPAN SAJA selama ronde (keputusan Paman
+// 2026-12-19 saat live). Menit 0-1 arena ukuran penuh; menit 1-3 arena
+// menyusut terus sampai kecil banget (sisa lebar main 30% lebar awal,
+// tidak berhenti di tengah) supaya bentrok makin sering, tanpa pengali
+// damage. Di menit 3 juara adalah bilah terbanyak di antara peserta
+// yang masih hidup. Kalau semua mati sebelum menit 3, arena kosong
+// menunggu pendatang baru; kalau di menit 3 tidak ada yang hidup, juara
+// bilah terbanyak dari semua peserta ronde itu (usulan pus). Sesudah
+// penyusutan dimulai (menit >= 1), kalau pemain yang hidup tinggal 1,
+// hitung mundur 10 detik tampil jelas di arena: ada peserta baru yang
+// gabung/hidup lagi, hitung mundur batal dan ronde lanjut; tidak ada
+// yang gabung, ronde otomatis berakhir dan pemain tunggal itu juara.
+// Sebelum menit 1 peserta tunggal tetap menunggu tanpa hitung mundur.
 //
 // CATATAN KONTRAK (pola sama seperti Labirin):
 //  - handleAnswer() return { ok:false } untuk jawaban benar biasa, supaya
@@ -58,9 +58,11 @@
 'use strict';
 
 // ---------- konfigurasi ----------
-const RONDE_MS = 10 * 60 * 1000;       // ronde total 10 menit
-const MENYUSUT_MS = 5 * 60 * 1000;     // arena mulai menyusut di menit 5
-const PERPANJANGAN_MS = 5 * 60 * 1000; // peserta sendirian: perpanjang 5 menit menunggu lawan
+const RONDE_MS = 3 * 60 * 1000;        // ronde total 3 menit
+const MENYUSUT_MS = 1 * 60 * 1000;     // arena mulai menyusut di menit 1
+const DURASI_MENYUSUT_MS = 2 * 60 * 1000; // menyusut terus 2 menit terakhir
+const MENYEMPIT_MAKS = 35;             // inset maks per sisi: sisa lebar main 30%
+const PERPANJANGAN_MS = 3 * 60 * 1000; // peserta sendirian: perpanjang 3 menit menunggu lawan
 const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir ronde
 const PODIUM_MS = 10000;               // lama papan juara tampil
 const PODIUM_BROADCAST_MS = 500;       // selama podium state disiarkan ulang, jangan bergantung satu paket
@@ -172,10 +174,18 @@ function posisiSpawn() {
   // Titik paling kosong dari beberapa kandidat, biar pendatang baru tidak
   // langsung menempel blade veteran.
   const h = hidup();
+  // Spawn/hidup lagi harus di dalam area main saat ini: di fase
+  // menyusut dinding sudah masuk jauh, titik spawn lama bisa di luar.
+  const sx = state ? state.menyempit : 0;
+  const sy = sx * 0.72;
+  const xMin = Math.min(ARENA_W / 2, sx + 7);
+  const xMaks = Math.max(ARENA_W / 2, ARENA_W - sx - 7);
+  const yMin = Math.min(ARENA_H / 2, sy + 7);
+  const yMaks = Math.max(ARENA_H / 2, ARENA_H - sy - 7);
   let best = null;
   for (let i = 0; i < 14; i++) {
-    const x = 14 + Math.random() * (ARENA_W - 28);
-    const y = 12 + Math.random() * (ARENA_H - 24);
+    const x = xMin + Math.random() * Math.max(0, xMaks - xMin);
+    const y = yMin + Math.random() * Math.max(0, yMaks - yMin);
     let minD = Infinity;
     for (const p of h) minD = Math.min(minD, Math.hypot(p.x - x, p.y - y));
     if (!best || minD > best.minD) best = { x, y, minD };
@@ -242,7 +252,7 @@ function newRound() {
     menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null,
     pengaliAktual: pengaliCepat(0)
   };
-  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
+  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 3 menit');
   faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
   tickTimer = unref(setInterval(tick, TICK_MS));
   scheduleBroadcast();
@@ -264,7 +274,7 @@ function catatPesertaBaru(baru = true) {
 }
 
 // Peserta cuma 1 orang saat ronde habis: jangan akhiri ronde, jangan
-// hilangkan dia. Ronde diperpanjang 5 menit lagi menunggu lawan; blade
+// hilangkan dia. Ronde diperpanjang 3 menit lagi menunggu lawan; blade
 // tetap tampil berputar dan dia tetap bisa jawab soal menambah bilah.
 function perpanjangMenungguLawan(now) {
   state.endsAt = now + PERPANJANGAN_MS;
@@ -277,8 +287,8 @@ function perpanjangMenungguLawan(now) {
   scheduleBroadcast();
 }
 
-// Evaluasi jalannya ronde: mulai menyusut di menit 5, peringatan 5 detik
-// terakhir, dan akhir ronde di menit 10. Dipanggil tiap tick dan oleh
+// Evaluasi jalannya ronde: mulai menyusut di menit 1, peringatan 5 detik
+// terakhir, dan akhir ronde di menit 3. Dipanggil tiap tick dan oleh
 // timer. now bisa disuntik test.
 function cekRonde(now) {
   if (!state || state.phase !== 'main') return;
@@ -288,8 +298,11 @@ function cekRonde(now) {
     scheduleBroadcast();
   }
   if (state.sudahMenyusut) {
-    const t = (now - state.menyusutPada) / 1000;
-    state.menyempit = Math.min(22, t * 0.22);
+    // Menyusut halus terus selama 2 menit terakhir sampai inset 35
+    // per sisi (sisa lebar main 30, tinggi sisa 30% juga karena sy
+    // = 0,72*sx). Bola terbesar diameternya ~21 satuan, masih muat.
+    const f = Math.min(1, (now - state.menyusutPada) / DURASI_MENYUSUT_MS);
+    state.menyempit = MENYEMPIT_MAKS * f;
   }
   // Sisa 1 pemain sesudah arena menyusut: hitung mundur 10 detik yang
   // tampil jelas di overlay. Ada peserta baru gabung -> batal (di

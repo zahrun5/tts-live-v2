@@ -21,6 +21,11 @@ function cleanPlayerName(value, fallback = 'Anonim') {
 function cleanProfileUrl(value) {
   if (!value || typeof value !== 'string') return '';
   const url = value.trim();
+  // Path cache gambar lokal STB (/cache-img/<hash>) diteruskan apa
+  // adanya. Tanpa ini foto profil yang sudah ditukar tiktokManager ke
+  // cache lokal dibuang di Room.handleChat karena bukan http(s),
+  // jadi bola arena pemain dari chat tidak pernah berfoto.
+  if (/^\/cache-img\/[a-f0-9]{32}$/.test(url)) return url;
   if (url.length > MAX_URL_LEN) return '';
   if (!/^https?:\/\//i.test(url)) return '';
   if (/["'<>`\s\\]/.test(url)) return '';

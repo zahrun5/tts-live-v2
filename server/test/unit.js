@@ -47,6 +47,8 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
   ok(cleanPlayerName('x'.repeat(200)).length === 40, 'nama: dibatasi 40 karakter');
   ok(cleanPlayerName('') === 'Anonim' && cleanPlayerName(null, 'TikTokUser') === 'TikTokUser', 'nama kosong -> fallback');
   ok(cleanProfileUrl('https://p16.tiktokcdn.com/a.jpg') !== '', 'URL https valid lolos');
+  ok(cleanProfileUrl('/cache-img/198bd9e54171ca6aafef18320f2a458e') !== '', 'path cache lokal lolos');
+  ok(cleanProfileUrl('/cache-img/../secret') === '', 'path cache palsu ditolak');
   ok(cleanProfileUrl('javascript:alert(1)') === '', 'URL javascript: ditolak');
   ok(cleanProfileUrl('https://x.com/a" onerror="alert(1)') === '', 'URL dengan kutip (breakout atribut) ditolak');
   ok(cleanProfileUrl('https://x.com/<script>') === '', 'URL dengan < ditolak');
