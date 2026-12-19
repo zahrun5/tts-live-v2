@@ -1,30 +1,36 @@
-// Arena Blade Matematika — ronde 10 menit, juara poin tertinggi.
+// Arena Blade Matematika — versi bilah saja, ronde 10 menit.
 //
 // Penonton masuk arena dengan menjawab soal matematika (9 soal sekaligus,
 // jawaban tiap kotak beda, yang terjawab langsung diganti). Foto profil
-// penonton jadi bola, bilah pisau mengelilinginya dan berputar; angka HP
-// di tengah diam. Blade bergerak dan bertabrakan sendiri (fisika di server,
-// disiarkan ke overlay), HP berkurang tiap bentrok.
+// penonton jadi bola, bilah pisau mengelilinginya dan berputar; angka di
+// tengah adalah JUMLAH BILAH dan diam (tidak ikut berputar). Blade
+// bergerak dan bertabrakan sendiri (fisika di server, disiarkan ke
+// overlay).
 //
-// Ekonomi (keputusan Paman 2026-12-19):
-//   jawaban pertama masuk arena : HP 50, poin 20
-//   jawaban benar berikutnya    : +5 poin, +5 HP
-//   1 koin gift                 : +25 poin, +25 HP (1 koin = 5 jawaban)
-//   tiap +25 poin               : tambah 1 bilah (1 -> 8), gergaji penuh
-//                                 petir di 250 poin
-//   bonus eksekusi              : +25 poin, +25 HP per korban yang mati
-//                                 olehmu (bentrok, Boom, petir, meteor)
-// End game (pilihan Paman 2026-12-19, menggantikan last blade standing):
-// ronde total 10 menit dan penonton bisa masuk KAPAN SAJA selama ronde,
-// karena soal matematika jalan terus dan penonton datang silih berganti.
-// Menit 0-5 arena ukuran penuh; di menit 5 arena mulai menyusut dan
-// damage naik bertahap sampai x3. Yang tereliminasi keluar ronde itu dan
-// tidak bisa masuk lagi; pendatang baru selalu mulai HP 50, poin 20,
-// 1 bilah, jadi yang bertahan lama dan banyak mengeksekusi (bonus
-// eksekusi) tidak gampang dikalahkan pendatang baru. Di menit 10 juara
-// adalah poin tertinggi di antara peserta yang masih hidup. Kalau semua
+// SATU angka saja (keputusan Paman 2026-12-19, menggantikan HP + poin +
+// tukar A-E yang terlalu rumit buat penonton random): jumlah bilah.
+// Bilah adalah nyawa, kekuatan, dan skor sekaligus — sekali lihat
+// langsung paham:
+//   masuk jawab benar      : mulai 5 bilah
+//   jawab benar lagi       : +1 bilah
+//   gift                   : +5 bilah per koin (Rose 1 koin +5,
+//                            Heart 5 koin +25), semua gift sama,
+//                            tidak ada efek khusus; gain dibatasi
+//                            setara maks 99 koin per gift (usulan pus)
+//   damage tabrakan        : bertingkat dari jumlah bilah penyerang
+//                            1-4 bilah damage 1, 5-9 damage 2,
+//                            10-19 damage 3, 20-34 damage 4,
+//                            35+ damage 5. Tabrakan dua-duanya kena
+//                            damage lawan bersamaan.
+//   bonus eksekusi         : +3 bilah per korban yang mati olehmu
+//   bilah habis (<= 0)     : mati, keluar ronde, tidak bisa masuk lagi
+//                            ronde yang sama
+// Ronde total 10 menit, masuk KAPAN SAJA selama ronde. Menit 0-5 arena
+// ukuran penuh; di menit 5 arena mulai menyusut (100 detik sampai penuh)
+// supaya bentrok makin sering, tanpa pengali damage. Di menit 10 juara
+// adalah bilah terbanyak di antara peserta yang masih hidup. Kalau semua
 // mati sebelum menit 10, arena kosong menunggu pendatang baru; kalau di
-// menit 10 tidak ada yang hidup, juara poin tertinggi dari semua peserta
+// menit 10 tidak ada yang hidup, juara bilah terbanyak dari semua peserta
 // ronde itu (usulan pus). Peserta sendirian sampai menit 10 tidak
 // dijuara-juarakan dan tidak dihilangkan: ronde diperpanjang 5 menit
 // lagi menunggu lawan (Paman pernah test komen sendirian, pergi ke
@@ -34,7 +40,7 @@
 //  - handleAnswer() return { ok:false } untuk jawaban benar biasa, supaya
 //    room tidak membanjiri socket + leaderboard tiap jawaban. State
 //    disiarkan lewat broadcaster (di-throttle). Poin leaderboard diberikan
-//    sekali di akhir ronde lewat callback addScore (juara + podium poin).
+//    sekali di akhir ronde lewat callback addScore (juara + podium).
 //  - Gift TIDAK lewat mapping gift trigger biasa: giftTrigger mendelegasikan
 //    ke handleGift() game aktif kalau ada, jadi gift besar tidak memicu
 //    next_question di tengah arena.
@@ -47,42 +53,44 @@ const MENYUSUT_MS = 5 * 60 * 1000;     // arena mulai menyusut di menit 5
 const PERPANJANGAN_MS = 5 * 60 * 1000; // peserta sendirian: perpanjang 5 menit menunggu lawan
 const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir ronde
 const PODIUM_MS = 8000;                // lama papan juara tampil
-const BONUS_EKSEKUSI = 25;             // +25 poin & +25 HP per eksekusi
-const HP_AWAL = 50;
-const POIN_AWAL = 20;
-const POIN_BENAR = 5;
-const POIN_PER_KOIN = 25;
-const HP_MAKS = 999;
-const DAMAGE = [5, 8, 11, 14, 17, 20, 23, 26, 30]; // per jumlah bilah, terakhir gergaji penuh
-const NAMA_TIER = ['1 bilah', '2 bilah', '3 bilah', '4 bilah', '5 bilah', '6 bilah', '7 bilah', '8 bilah', 'gergaji petir'];
-const TUKAR = { a: 25, b: 50, c: 40, d: 25, e: 75 }; // harga tukar HP per huruf
-const SISA_HP_MIN = 10;                // tukar HP tidak boleh membunuh diri sendiri
+const BILAH_AWAL = 5;                  // masuk arena mulai 5 bilah
+const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
+const BILAH_PER_KOIN = 5;              // gift +5 bilah per koin
+const MAKS_KOIN_GIFT = 99;             // batas gain per gift (usulan pus)
+const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
 const TICK_MS = 50;                    // fisika 20x/detik
 const BROADCAST_MS = 100;              // siaran state maks 10x/detik
 const MAKS_PEMAIN = 200;
-const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium poin
+const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
 
-const tierPoin = (poin) => (poin >= 250 ? 8 : Math.min(7, Math.max(0, Math.floor((poin - POIN_AWAL) / 25))));
-const tier = (p) => Math.max(tierPoin(p.poin), p.bonusTier || 0);
+// Damage tabrakan bertingkat dari jumlah bilah penyerang: makin banyak
+// bilah makin sakit, tapi penyerang tetap ikut kena damage lawan.
+function damageBilah(bilah) {
+  if (bilah >= 35) return 5;
+  if (bilah >= 20) return 4;
+  if (bilah >= 10) return 3;
+  if (bilah >= 5) return 2;
+  return 1;
+}
 
-// Ukuran bola terutama mengikuti HP saat ini (HP menipis = mengecil jelas),
+// Ukuran bola mengikuti jumlah bilah (bilah menipis = mengecil jelas),
 // tumbuh melandai dengan batas, semua mengecil kalau peserta banyak.
-// Satuan: piksel pada lebar arena acuan 480px, sama seperti simulasi.
+// Satuan: piksel pada lebar arena acuan 480px, sama seperti overlay.
 function ukuran(p, jumlahHidup) {
   const f = Math.max(0.7, Math.min(1, Math.sqrt(10 / Math.max(10, jumlahHidup))));
-  return (27 + 40 * (1 - Math.exp(-Math.max(0, p.hp) / 95)) + 4 * (1 - Math.exp(-p.poin / 300))) * f;
+  return (26 + 38 * (1 - Math.exp(-Math.max(0, p.bilah) / 30))) * f;
 }
 const radiusSatuan = (p, jumlahHidup) => (ukuran(p, jumlahHidup) * 1.6) / 2 / 4.8;
 
 // Kecepatan gerak adaptif: pas peserta sedikit blade bergerak lebih cepat
 // supaya gampang ketemu dan kena, pas ramai kembali normal biar tidak
 // terlalu rusuh. Pengali diterapkan di tick saja, vx/vy dasar peserta
-// tidak diubah permanen, dan menumpuk dengan turbo seperti biasa.
+// tidak diubah permanen.
 function pengaliCepat(jumlahHidup) {
-  if (jumlahHidup <= 4) return 1.5;
-  if (jumlahHidup <= 8) return 1.3;
+  if (jumlahHidup <= 4) return 1.6;
+  if (jumlahHidup <= 8) return 1.35;
   if (jumlahHidup <= 12) return 1.15;
   return 1;
 }
@@ -151,21 +159,20 @@ function posisiSpawn() {
 function buatPemain(nama, profileUrl) {
   const pos = posisiSpawn();
   const sudut = Math.random() * Math.PI * 2;
-  const cepat = 7 + Math.random() * 5; // satuan/detik
+  const cepat = 9 + Math.random() * 6; // satuan/detik, dikencangkan dari 7-12
   return {
-    nama, profileUrl: profileUrl || '', hp: HP_AWAL, poin: POIN_AWAL, bonusTier: 0,
+    nama, profileUrl: profileUrl || '', bilah: BILAH_AWAL,
     x: pos.x, y: pos.y, vx: Math.cos(sudut) * cepat, vy: Math.sin(sudut) * cepat,
-    cdUntil: 0, shieldUntil: 0, turboUntil: 0, mati: false, joinedAt: Date.now()
+    cdUntil: 0, mati: false, joinedAt: Date.now()
   };
 }
 
-function tambah(p, poin, hp, teksPop) {
-  const sebelum = tier(p);
-  p.poin += poin;
-  p.hp = Math.min(HP_MAKS, p.hp + hp);
+function tambahBilah(p, jumlah, teksPop) {
+  const damageSebelum = damageBilah(p.bilah);
+  p.bilah += jumlah;
   if (teksPop) catat('pop', teksPop, { player: p.nama });
-  if (tier(p) > sebelum) {
-    catat('upgrade', `${p.nama} naik jadi ${NAMA_TIER[tier(p)]}!`, { player: p.nama });
+  if (damageBilah(p.bilah) > damageSebelum) {
+    catat('upgrade', `${p.nama} damage naik jadi ${damageBilah(p.bilah)} (${p.bilah} bilah)!`, { player: p.nama });
   }
 }
 
@@ -179,7 +186,7 @@ function newRound() {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
     sudahMenyusut: false, peringatanAkhir: false,
-    menyempit: 0, damageMult: 1, bentrokSeq: 0, juara: null, podium: [], endReason: null
+    menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
   faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
@@ -191,13 +198,13 @@ function newRound() {
 // tempat status menunggu lawan berubah jadi battle biasa).
 function catatPesertaBaru() {
   if (state.players.size === 2) {
-    catat('info', 'Lawan datang! Battle beneran dimulai, juara poin tertinggi di akhir ronde');
+    catat('info', 'Lawan datang! Battle beneran dimulai, juara bilah terbanyak di akhir ronde');
   }
 }
 
 // Peserta cuma 1 orang saat ronde habis: jangan akhiri ronde, jangan
 // hilangkan dia. Ronde diperpanjang 5 menit lagi menunggu lawan; blade
-// tetap tampil berputar dan dia tetap bisa jawab soal menambah poin/HP.
+// tetap tampil berputar dan dia tetap bisa jawab soal menambah bilah.
 function perpanjangMenungguLawan(now) {
   state.endsAt = now + PERPANJANGAN_MS;
   state.peringatanAkhir = false;
@@ -216,20 +223,19 @@ function cekRonde(now) {
   if (!state || state.phase !== 'main') return;
   if (!state.sudahMenyusut && now >= state.menyusutPada) {
     state.sudahMenyusut = true;
-    catat('gerbang', 'Arena mulai menyusut! Damage naik bertahap, peserta baru tetap bisa masuk!');
+    catat('gerbang', 'Arena mulai menyusut! Peserta baru tetap bisa masuk!');
     scheduleBroadcast();
   }
   if (state.sudahMenyusut) {
     const t = (now - state.menyusutPada) / 1000;
     state.menyempit = Math.min(22, t * 0.22);
-    state.damageMult = Math.min(3, 1 + Math.floor(t / 30) * 0.5);
   }
   // Peringatan 5 detik terakhir, hanya kalau ronde memang akan selesai
   // (peserta sendirian rondenya diperpanjang, bukan selesai).
   if (!state.peringatanAkhir && state.players.size !== 1
       && now >= state.endsAt - PERINGATAN_MS && now < state.endsAt) {
     state.peringatanAkhir = true;
-    catat('peringatan', 'Ronde mau selesai! Juara poin tertinggi yang masih hidup!');
+    catat('peringatan', 'Ronde mau selesai! Juara bilah terbanyak yang masih hidup!');
     scheduleBroadcast();
   }
   if (now >= state.endsAt) akhiriRonde(now);
@@ -256,14 +262,14 @@ function selesaiRonde(alasan) {
   clearTimeout(faseTimer); faseTimer = null;
   state.phase = 'podium';
   state.endReason = alasan;
-  // Juara = poin tertinggi di antara yang masih hidup. Kalau tidak ada
+  // Juara = bilah terbanyak di antara yang masih hidup. Kalau tidak ada
   // yang hidup di akhir ronde, dari semua peserta ronde itu (usulan pus).
   const pool = hidup().length ? hidup() : [...state.players.values()];
-  const urutPoin = pool.sort((a, b) => b.poin - a.poin);
-  const juara = urutPoin[0];
+  const urutBilah = pool.sort((a, b) => b.bilah - a.bilah);
+  const juara = urutBilah[0];
   state.juara = juara ? juara.nama : null;
-  state.podium = urutPoin.slice(0, 3).map((p) => ({ player: namaPendek(p.nama), poin: p.poin }));
-  catat('juara', `${juara ? juara.nama : '-'} juara poin tertinggi (${juara ? juara.poin : 0} poin)!`,
+  state.podium = urutBilah.slice(0, 3).map((p) => ({ player: namaPendek(p.nama), bilah: Math.max(0, p.bilah) }));
+  catat('juara', `${juara ? juara.nama : '-'} juara bilah terbanyak (${juara ? Math.max(0, juara.bilah) : 0} bilah)!`,
     { player: juara ? juara.nama : '' });
   // Poin leaderboard sekali di akhir: juara 100, podium berikutnya 60/30.
   if (typeof addScoreFn === 'function') {
@@ -283,43 +289,27 @@ function selesaiRonde(alasan) {
 }
 
 function cekKO(p, oleh) {
-  if (p.hp > 0 || p.mati) return;
+  if (p.bilah > 0 || p.mati) return;
   p.mati = true;
-  // Bonus eksekusi: +25 poin & +25 HP per korban, dari sumber apa pun
-  // (bentrok, Boom, petir, meteor), ke pemicu efeknya. Pengeksekusi yang
-  // ikut mati di kejadian yang sama (HP sudah <= 0 atau sudah mati) bonus
-  // poinnya tetap dicatat tapi tidak menghidupkan lagi. Bunuh diri tidak
-  // memberi bonus.
+  // Bonus eksekusi: +3 bilah per korban ke pengeksekusinya. Kalau
+  // pengeksekusi ikut mati di kejadian yang sama (bilah sudah <= 0 atau
+  // sudah mati), tidak ada bonus dan tidak ada yang hidup lagi. Bunuh
+  // diri tidak memberi bonus.
   let bonusTeks = '';
-  if (oleh && oleh !== p) {
-    if (!oleh.mati && oleh.hp > 0) tambah(oleh, BONUS_EKSEKUSI, BONUS_EKSEKUSI, `+${BONUS_EKSEKUSI} eksekusi ⚔️`);
-    else oleh.poin += BONUS_EKSEKUSI;
-    bonusTeks = ` ${oleh.nama} +${BONUS_EKSEKUSI} poin & HP bonus eksekusi!`;
+  if (oleh && oleh !== p && !oleh.mati && oleh.bilah > 0) {
+    tambahBilah(oleh, BONUS_EKSEKUSI, `+${BONUS_EKSEKUSI} eksekusi ⚔️`);
+    bonusTeks = ` ${oleh.nama} +${BONUS_EKSEKUSI} bilah bonus eksekusi!`;
   }
   catat('eliminasi',
-    `${p.nama} tereliminasi${oleh ? ` oleh ${oleh.nama}` : ''}!${bonusTeks} Sisa ${hidup().length} blade hidup`,
+    `${p.nama} bilahnya habis, tereliminasi${oleh ? ` oleh ${oleh.nama}` : ''}!${bonusTeks} Sisa ${hidup().length} blade hidup`,
     { player: p.nama });
   scheduleBroadcast();
 }
 
-function ledakan(pelaku, radius, damage, label) {
-  catat('boom', `${pelaku.nama} ${label}!`, { player: pelaku.nama, x: pelaku.x, y: pelaku.y });
-  for (const o of hidup()) {
-    if (o === pelaku) continue;
-    const d = Math.hypot(o.x - pelaku.x, o.y - pelaku.y);
-    if (d < radius) {
-      if (Date.now() >= o.shieldUntil) o.hp -= damage;
-      o.vx += (o.x > pelaku.x ? 1 : -1) * 6;
-      o.vy += (o.y > pelaku.y ? 1 : -1) * 5;
-      cekKO(o, pelaku);
-    }
-  }
-}
-
 // ---------- fisika ----------
 function tick() {
-  // Battle jalan penuh sepanjang ronde: fisika, bentrok, damage, upgrade
-  // dan gift aktif, peserta baru bisa masuk kapan saja.
+  // Battle jalan penuh sepanjang ronde: fisika, bentrok, dan gift aktif,
+  // peserta baru bisa masuk kapan saja.
   if (!state || state.phase !== 'main') return;
   const now = Date.now();
   cekRonde(now);
@@ -331,9 +321,8 @@ function tick() {
 
   const pengali = pengaliCepat(h.length);
   for (const p of h) {
-    const sp = (now < p.turboUntil ? 1.7 : 1) * pengali;
-    p.x += p.vx * sp * dt;
-    p.y += p.vy * sp * dt;
+    p.x += p.vx * pengali * dt;
+    p.y += p.vy * pengali * dt;
     const r = radiusSatuan(p, h.length);
     if (p.x < sx + r) { p.x = sx + r; p.vx = Math.abs(p.vx); }
     if (p.x > ARENA_W - sx - r) { p.x = ARENA_W - sx - r; p.vx = -Math.abs(p.vx); }
@@ -358,49 +347,18 @@ function tick() {
       if (now >= A.cdUntil && now >= B.cdUntil) {
         A.cdUntil = B.cdUntil = now + 700;
         state.bentrokSeq += 1;
-        if (now >= A.shieldUntil) A.hp -= DAMAGE[tier(B)] * state.damageMult * (now < B.turboUntil ? 2 : 1);
-        if (now >= B.shieldUntil) B.hp -= DAMAGE[tier(A)] * state.damageMult * (now < A.turboUntil ? 2 : 1);
+        // Dua-duanya kena damage lawan bersamaan, dihitung dari bilah
+        // sebelum tabrakan.
+        const kenaA = damageBilah(B.bilah);
+        const kenaB = damageBilah(A.bilah);
+        A.bilah -= kenaA;
+        B.bilah -= kenaB;
         cekKO(A, B);
         cekKO(B, A);
       }
     }
   }
   if (h.length) scheduleBroadcast();
-}
-
-// ---------- tukar HP (huruf A-E) ----------
-function tukarHp(p, huruf) {
-  const harga = TUKAR[huruf];
-  if (!harga) return { ok: false, msg: 'Huruf tidak dikenal' };
-  if (p.hp - harga < SISA_HP_MIN) {
-    catat('info', `${p.nama} HP belum cukup buat tukar ${huruf.toUpperCase()} (${harga} HP)`, { player: p.nama });
-    scheduleBroadcast();
-    return { ok: false, msg: 'HP belum cukup' };
-  }
-  if (huruf === 'a' && tier(p) >= 8) return { ok: false, msg: 'Blade sudah gergaji penuh' };
-  p.hp -= harga;
-  const now = Date.now();
-  if (huruf === 'a') {
-    p.bonusTier = Math.min(8, tier(p) + 1);
-    catat('upgrade', `${p.nama} tukar HP, blade naik jadi ${NAMA_TIER[tier(p)]}!`, { player: p.nama });
-  } else if (huruf === 'b') {
-    ledakan(p, 26, 50, 'tukar HP jadi Boom');
-  } else if (huruf === 'c') {
-    p.shieldUntil = now + 10000;
-    catat('info', `${p.nama} pakai Shield 10 detik`, { player: p.nama });
-  } else if (huruf === 'd') {
-    p.turboUntil = now + 10000;
-    catat('info', `${p.nama} Turbo 10 detik, damage 2x!`, { player: p.nama });
-  } else if (huruf === 'e') {
-    const target = hidup().filter((o) => o !== p).sort((a, b) => b.hp - a.hp)[0];
-    if (target) {
-      catat('boom', `${p.nama} petir menyambar ${target.nama}!`, { player: p.nama, x: target.x, y: target.y });
-      if (now >= target.shieldUntil) target.hp -= 75;
-      cekKO(target, p);
-    }
-  }
-  scheduleBroadcast();
-  return { ok: false, msg: 'Tukar HP jalan' };
 }
 
 // ---------- kontrak game ----------
@@ -417,23 +375,17 @@ module.exports = {
 
   parseComment(text) {
     const s = String(text || '').trim().toLowerCase();
-    if (/^[a-e]$/.test(s)) return { arenaExchange: s };
     const m = s.match(/^=?\s*(-?\d{1,4})$/);
     if (m) return { arenaAnswer: Number(m[1]) };
     return null;
   },
 
-  handleAnswer({ arenaAnswer, arenaExchange, player, profileUrl }) {
+  handleAnswer({ arenaAnswer, player, profileUrl }) {
     if (!state || state.phase === 'podium' || state.phase === 'done') return { ok: false, msg: 'Ronde belum jalan' };
     const nama = player ? String(player) : '';
     if (!nama) return { ok: false, msg: 'Pemain tidak valid' };
     let p = state.players.get(nama);
     if (p && profileUrl && !p.profileUrl) p.profileUrl = profileUrl;
-
-    if (arenaExchange) {
-      if (!p || p.mati) return { ok: false, msg: 'Belum di arena' };
-      return tukarHp(p, arenaExchange);
-    }
     if (typeof arenaAnswer !== 'number') return { ok: false, msg: 'Bukan jawaban' };
 
     const idx = state.soal.findIndex((s) => s.jw === arenaAnswer);
@@ -455,10 +407,10 @@ module.exports = {
       p = buatPemain(nama, profileUrl);
       state.players.set(nama, p);
       catatPesertaBaru();
-      catat('masuk', `${nama} masuk arena! HP ${HP_AWAL}`, { player: nama });
+      catat('masuk', `${nama} masuk arena! ${BILAH_AWAL} bilah`, { player: nama });
     } else {
-      tambah(p, POIN_BENAR, POIN_BENAR, `+${POIN_BENAR}`);
-      catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar!`, { player: nama, soal: idx });
+      tambahBilah(p, BILAH_BENAR, `+${BILAH_BENAR} bilah`);
+      catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar! +1 bilah`, { player: nama, soal: idx });
     }
     scheduleBroadcast();
     return { ok: false, msg: 'Benar' };
@@ -466,6 +418,7 @@ module.exports = {
 
   // Dipanggil giftTrigger (delegasi, bukan mapping biasa) saat gift masuk
   // dan game ini aktif. Return { handled, action, message }.
+  // Semua gift sama: +5 bilah per koin, dibatasi setara maks 99 koin.
   handleGift({ sender, giftName, giftCoins, profileUrl }) {
     const nama = sender ? String(sender) : '';
     if (!nama || !state || state.phase === 'podium' || state.phase === 'done') {
@@ -482,42 +435,14 @@ module.exports = {
       p = buatPemain(nama, profileUrl);
       state.players.set(nama, p);
       catatPesertaBaru();
-      catat('masuk', `${nama} masuk arena lewat gift! HP ${HP_AWAL}`, { player: nama });
+      catat('masuk', `${nama} masuk arena lewat gift! ${BILAH_AWAL} bilah`, { player: nama });
     }
     if (profileUrl && !p.profileUrl) p.profileUrl = profileUrl;
 
-    const g = String(giftName || '').toLowerCase();
     const koin = Math.max(0, Number(giftCoins) || 0);
-    let pesan;
-    if (g.includes('perfume')) {
-      p.bonusTier = 8;
-      p.shieldUntil = Date.now() + 10000;
-      tambah(p, Math.max(0, 250 - p.poin), 100);
-      pesan = `${nama} Perfume! Blade jadi gergaji petir + Shield`;
-    } else if (g.includes('doughnut') || g.includes('donut')) {
-      tambah(p, 30 * POIN_PER_KOIN / 5, 100); // +150 poin, +100 HP
-      pesan = `${nama} Doughnut! Boom besar`;
-      catat('gift', pesan, { player: nama });
-      ledakan(p, 36, 100, 'Boom besar Doughnut');
-      scheduleBroadcast();
-      return { handled: true, action: 'arena_gift', message: pesan };
-    } else if (g.includes('cap')) {
-      tambah(p, 99 * POIN_PER_KOIN / 5, 150);
-      pesan = `${nama} Cap! Meteor ke semua lawan`;
-      catat('gift', pesan, { player: nama });
-      for (const o of hidup()) {
-        if (o === p) continue;
-        if (Date.now() >= o.shieldUntil) o.hp -= 75;
-        cekKO(o, p);
-      }
-      scheduleBroadcast();
-      return { handled: true, action: 'arena_gift', message: pesan };
-    } else {
-      // Rose, Heart, dan gift lain: 1 koin = +25 poin +25 HP.
-      const gain = Math.min(koin, 99) * POIN_PER_KOIN;
-      tambah(p, gain, gain, `+${gain}`);
-      pesan = `${nama} gift ${giftName} (${koin} koin) +${gain} HP & poin`;
-    }
+    const gain = Math.min(koin, MAKS_KOIN_GIFT) * BILAH_PER_KOIN;
+    tambahBilah(p, gain, `+${gain} bilah`);
+    const pesan = `${nama} gift ${giftName} (${koin} koin) +${gain} bilah`;
     catat('gift', pesan, { player: nama });
     scheduleBroadcast();
     return { handled: true, action: 'arena_gift', message: pesan };
@@ -557,7 +482,6 @@ module.exports = {
       menyempit: Math.round(state.menyempit * 10) / 10,
       sudahMenyusut: state.sudahMenyusut,
       menyusutPada: state.menyusutPada,
-      damageMult: state.damageMult,
       bentrokSeq: state.bentrokSeq,
       soal: state.soal.map((s) => s.t),
       totalPlayers: state.players.size,
@@ -565,14 +489,10 @@ module.exports = {
       players: [...state.players.values()].map((p) => ({
         n: namaPendek(p.nama),
         img: p.profileUrl || '',
-        hp: Math.max(0, Math.round(p.hp)),
-        poin: p.poin,
-        tier: tier(p),
+        bilah: Math.max(0, p.bilah),
         x: Math.round(p.x * 10) / 10,
         y: Math.round((p.y / ARENA_H) * 1000) / 10,
-        mati: p.mati,
-        shield: now < p.shieldUntil,
-        turbo: now < p.turboUntil
+        mati: p.mati
       })),
       feed: state.feed,
       juara: state.juara,
@@ -597,6 +517,6 @@ module.exports = {
   _cekRonde: cekRonde,
   _cekKO: cekKO,
   _pemainUntukTest: () => state.players,
-  _tierPoin: tierPoin,
+  _damageBilah: damageBilah,
   _pengaliCepat: pengaliCepat
 };

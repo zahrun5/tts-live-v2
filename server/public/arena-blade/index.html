@@ -16,32 +16,22 @@ body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #status{text-align:center;font-size:14px;font-weight:800;color:#ffd166;margin:2px 0 7px;min-height:20px;text-shadow:0 1px 3px #000}
 #arena{position:relative;height:42dvh;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
-.panel{position:absolute;top:8px;z-index:8;width:92px;padding:2px;font-size:11px;font-weight:700;line-height:1.35;pointer-events:none;color:#dfe6ff;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.9)}
-.panel h3{margin:0 0 5px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;background:linear-gradient(180deg,#ffe9a8,#ffb300);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
-.panel .row{padding:3.5px 0}
-.panel b{color:#fff;font-weight:800}
-.panel .koin{color:#ffd166;font-weight:800}
-.panel .efek{color:#7CFC9A;font-weight:800}
-.panel .efek2{color:#ff9ecb;font-weight:800}
-.panel .huruf{display:inline-block;width:15px;font-size:13px;font-weight:800;text-align:center}
-.ikon{width:16px;height:16px;vertical-align:-3.5px;margin-right:3px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
-#panelGift{left:7px}#panelTukar{right:7px}
 .blade{position:absolute;left:0;top:0;text-align:center;will-change:transform;z-index:3}
 .ring{position:absolute;left:50%;top:0;transform:translateX(-50%);animation:spin .45s linear infinite;pointer-events:none;will-change:transform}
 .ring svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
 .disc{position:relative;margin:0 auto;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 6px rgba(0,0,0,.7)}
 .disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.disc .hpnum{position:relative;z-index:1}
+.disc .bilahnum{position:relative;z-index:1}
 .t0{background:radial-gradient(circle,#9aa3b8,#5b6378)}.t1{background:radial-gradient(circle,#ffd166,#e07b00)}
-.t2{background:radial-gradient(circle,#ff7b7b,#c9184a)}
-.t3{background:radial-gradient(circle,#c77dff,#5a189a)}
-.shield{outline:3px solid #57e6ff;outline-offset:3px}
+.t2{background:radial-gradient(circle,#ffb03a,#e85d04)}
+.t3{background:radial-gradient(circle,#ff7b7b,#c9184a)}
+.t4{background:radial-gradient(circle,#c77dff,#5a189a)}
+#aturan{text-align:center;font-size:13.5px;font-weight:800;color:#eef1ff;margin:0 0 7px;line-height:1.35;text-shadow:0 1px 3px #000}
+#aturan b{color:#ffd166}
 .nama{font-size:11px;font-weight:700;margin-top:2px;text-shadow:0 1px 3px #000;white-space:nowrap}
 .pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
-.boomfx{position:absolute;border:4px solid #ffb300;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:7;animation:boom .65s ease-out forwards}
-@keyframes boom{from{width:20px;height:20px;opacity:1}to{width:190px;height:190px;opacity:0}}
 #dinding{position:absolute;border:3px solid rgba(255,70,90,.85);border-radius:6px;box-shadow:0 0 18px rgba(255,70,90,.55),inset 0 0 24px rgba(255,70,90,.25);pointer-events:none;z-index:2;display:none}
 #juara{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,20,.72);text-align:center;padding:16px}
 #juara .mahkota{font-size:44px;line-height:1}
@@ -68,26 +58,13 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <div class="wrap">
 <h1>⚔️ Arena Blade Matematika</h1>
 <div id="status">Menunggu arena...</div>
+<div id="aturan">Jawab benar <b>+1 bilah</b> · Rose <b>+5 bilah</b> · tabrakan mengurangi bilah · bilah habis mati · bilah terbanyak juara</div>
 <div id="arena">
  <div id="dinding"></div>
- <div class="panel" id="panelGift"><h3>Efek Gift</h3>
-  <div class="row"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-4 0-6-1-8" stroke="#2fbf71" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11 17c-3 0-5-1.6-5.4-4C8.4 13 10.6 14.4 11 17Z" fill="#2fbf71"/><circle cx="12" cy="8" r="5.2" fill="#e63950"/><path d="M8.6 6.2c1.8-2 5-2 6.8 0-1 2.4-3.4 3.4-5.6 2.6-1.4-.5-2-1.4-1.2-2.6Z" fill="#ff7b93"/><circle cx="12" cy="8" r="1.7" fill="#ffd166"/></svg><b>Rose</b> <span class="koin">1</span><br><span class="efek">+25 HP · +1 bilah</span></div>
-  <div class="row"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3C3.5 6 6 3.8 8.7 3.8c1.5 0 2.7.8 3.3 1.9.6-1.1 1.8-1.9 3.3-1.9C18 3.8 20.5 6 20.5 9.3c0 5.7-8.5 11.2-8.5 11.2Z" fill="#ff4d6d"/><ellipse cx="8.2" cy="8" rx="2" ry="1.3" fill="#ffb3c1" transform="rotate(-25 8.2 8)"/></svg><b>Heart</b> <span class="koin">5</span><br><span class="efek">+125</span> · +5 bilah</div>
-  <div class="row"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="2.5" width="5" height="4" rx="1" fill="#ffd166"/><rect x="10.8" y="6.5" width="2.4" height="2.4" fill="#c77dff"/><path d="M7 21.5v-9a3.5 3.5 0 0 1 3.5-3.5h3A3.5 3.5 0 0 1 17 12.5v9Z" fill="#9d4edd"/><path d="M9.4 12h5.2v6.8H9.4Z" fill="#e0aaff"/><circle cx="12" cy="15.4" r="1.6" fill="#fff"/></svg><b>Perfume</b> <span class="koin">20</span><br><span class="efek2">Petir + Shield</span></div>
-  <div class="row"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e0a458"/><path d="M12 3.4a8.6 8.6 0 0 1 8.5 7c-1.7 1-3-.4-4.4.5-1.2.8-1 2.4-2.6 2.6-1.8.2-2-1.8-3.7-1.8-1.5 0-2 1.4-3.5 1.1-1.7-.3-1.6-2-3-2.6A8.6 8.6 0 0 1 12 3.4Z" fill="#ff70a6"/><circle cx="12" cy="12" r="3.1" fill="#121733"/><g stroke-width="1.7" stroke-linecap="round"><path d="M7 7l1.6 1" stroke="#ffd166"/><path d="M16 6.4l1.4 1.2" stroke="#57e6ff"/><path d="M18 14l1.6-.6" stroke="#7CFC9A"/><path d="M6 15.4l1.6.4" stroke="#fff"/></g></svg><b>Doughnut</b> <span class="koin">30</span><br><span class="efek2">Boom besar</span></div>
-  <div class="row"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5C4 9.8 7.6 6 12 6s8 3.8 8 9.5Z" fill="#4361ee"/><path d="M12 6v9.5M7.2 8.2c1.4 2 2 4.4 2 7.3M16.8 8.2c-1.4 2-2 4.4-2 7.3" stroke="#3a0ca3" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="17.6" rx="10" ry="2.6" fill="#f72585"/><circle cx="12" cy="5.6" r="1.7" fill="#ffd166"/></svg><b>Cap</b> <span class="koin">99</span><br><span class="efek2">Meteor semua</span></div>
- </div>
- <div class="panel" id="panelTukar"><h3>Tukar HP</h3>
-  <div class="row"><span class="huruf" style="color:#ffd166">A</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6" fill="none" stroke="#e9eef6" stroke-width="4.6" stroke-dasharray="3.4 2.55"/><circle cx="12" cy="12" r="4.6" fill="#ffd166"/><circle cx="12" cy="12" r="2" fill="#7a4a00"/></svg><b>Blade naik</b><br><span class="koin">25 HP</span></div>
-  <div class="row"><span class="huruf" style="color:#ffb300">B</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 14.6 7l5.6-2-2.4 5.2 5.4 2.2-5.4 2.2 2.4 5.2-5.6-2L12 23.2 9.4 17.8l-5.6 2 2.4-5.2L.8 12.4l5.4-2.2L3.8 5l5.6 2Z" fill="#ffb300"/><circle cx="12" cy="12" r="4.4" fill="#ff6d00"/><circle cx="12" cy="12" r="2.1" fill="#ffe9a8"/></svg><b>Boom</b><br><span class="koin">50 HP</span></div>
-  <div class="row"><span class="huruf" style="color:#57e6ff">C</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4 20 5v6.2c0 5-3.4 8.6-8 10.4C7.4 19.8 4 16.2 4 11.2V5Z" fill="#57e6ff"/><path d="M12 4.8 17.8 6.6v4.6c0 3.8-2.5 6.6-5.8 8.1-3.3-1.5-5.8-4.3-5.8-8.1V6.6Z" fill="#4361ee"/><path d="m8.8 11.6 2.2 2.2 4.2-4.4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Shield 10 dtk</b><br><span class="koin">40 HP</span></div>
-  <div class="row"><span class="huruf" style="color:#ffd60a">D</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 1.8 4.6 13.4h5.6L8.4 22.2l8.8-11.6h-5.6Z" fill="#ffd60a" stroke="#ff9500" stroke-width="1.1" stroke-linejoin="round"/></svg><b>Turbo 10 dtk</b><br><span class="koin">25 HP</span></div>
-  <div class="row"><span class="huruf" style="color:#ff7b93">E</span><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#fff"/><circle cx="12" cy="12" r="7" fill="#e63950"/><circle cx="12" cy="12" r="4.4" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#e63950"/><path d="M12 12 20.5 3.5M17.2 3.8h3.4v3.4" stroke="#ffd166" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Petir tertinggi</b><br><span class="koin">75 HP</span></div>
- </div>
 
  <div id="juara"></div>
 </div>
-<div class="qhead">Jawab angkanya di komentar · ketik A–E buat tukar HP</div>
+<div class="qhead">Jawab angkanya di komentar buat masuk dan nambah bilah</div>
 <div id="grid"></div>
 <div id="feed"></div>
 <button id="bsuara">🔊 Nyalakan efek suara + musik</button>
@@ -102,9 +79,10 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 'use strict';
 const arena=document.getElementById('arena'),feed=document.getElementById('feed'),grid=document.getElementById('grid'),
  statusEl=document.getElementById('status'),dindingEl=document.getElementById('dinding'),juaraEl=document.getElementById('juara');
-const WARNA_RING=['#8a93a8','#e9eef6','#ffe08a','#ffb03a','#ff8a3d','#ff6b4a','#f24d6d','#c77dff','#d09aff'];
-const PUTARAN=['.7s','.55s','.45s','.37s','.3s','.25s','.2s','.16s','.1s'];
-const GLOW=['rgba(160,175,200,','rgba(230,238,250,','rgba(255,215,110,','rgba(255,170,60,','rgba(255,140,60,','rgba(255,110,70,','rgba(255,80,110,','rgba(200,130,255,','rgba(190,100,255,'];
+const WARNA_RING=['#8a93a8','#ffe08a','#ffb03a','#ff6b4a','#d09aff'];
+const PUTARAN=['.55s','.4s','.3s','.22s','.13s'];
+const GLOW=['rgba(160,175,200,','rgba(255,215,110,','rgba(255,170,60,','rgba(255,100,90,','rgba(190,100,255,'];
+const damageBilah=b=>b>=35?5:b>=20?4:b>=10?3:b>=5?2:1;
 function pathGergaji(){const gigi=20,rLuar=49.5,rDalam=35;let d='';
  for(let i=0;i<gigi;i++){const langkah=Math.PI*2/gigi,a0=i*langkah,aTip=a0+langkah*.82,aNotch=a0+langkah*.94,a1=a0+langkah;
   const pt=(a,r)=>(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1);
@@ -116,10 +94,13 @@ function pathBilah(jumlah){const rLuar=49.5,rDalam=30,langkah=Math.PI*2/jumlah;
   const r=fase<lebar?rDalam+(rLuar-rDalam)*Math.pow(fase/lebar,1.55):rDalam;
   d+=(i?'L':'M')+(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)+' ';}
  return d+'Z';}
-const PATH_TIER=[1,2,3,4,5,6,7,8].map(pathBilah).concat(pathGergaji());
-const tumbuh=p=>1-Math.exp(-(p.hp+p.poin*.35)/220);
+const PATH_CACHE={};
+function pathUntukBilah(bilah){const n=Math.max(1,Math.min(16,bilah));
+ if(bilah>=17)return PATH_CACHE.saw||(PATH_CACHE.saw=pathGergaji());
+ return PATH_CACHE[n]||(PATH_CACHE[n]=pathBilah(n));}
+const tumbuh=p=>1-Math.exp(-Math.max(0,p.bilah)/35);
 function ukuran(p,jumlahHidup){const f=Math.max(.7,Math.min(1,Math.sqrt(10/Math.max(10,jumlahHidup))));
- return (27+40*(1-Math.exp(-Math.max(0,p.hp)/95))+4*(1-Math.exp(-p.poin/300)))*f;}
+ return (26+38*(1-Math.exp(-Math.max(0,p.bilah)/30)))*f;}
 
 // ---------- audio ----------
 let AC=null,suaraOn=false,terakhirBentrok=0,musikTimer=null,langkahMusik=0,faseSekarang='main';
@@ -140,9 +121,7 @@ function bunyi(jenis){if(!suaraOn||!AC)return;
   desis(.06,.10,3200+Math.random()*1800);nada(1400+Math.random()*700,.06,'square',.028);}
  else if(jenis==='benar'||jenis==='masuk'){nada(880,.11,'sine',.11);nada(1318,.15,'sine',.11,.06);}
  else if(jenis==='gift'){[659,880,1108,1318,1760].forEach((f,i)=>nada(f,.16,'triangle',.12,i*.06));desis(.25,.03,6000,.05);}
- else if(jenis==='boom'){desis(.55,.30,180);nada(130,.55,'sine',.32,0,32);nada(70,.5,'triangle',.25,0,26);}
  else if(jenis==='upgrade'){[523,659,784,1046].forEach((f,i)=>nada(f,.15,'square',.055,i*.055));desis(.3,.05,4200,.1);}
- else if(jenis==='ko'){nada(420,.35,'sawtooth',.09,0,82);desis(.3,.08,900);}
  else if(jenis==='eliminasi'){nada(392,.16,'sawtooth',.10);nada(311,.16,'sawtooth',.10,.14);nada(233,.34,'sawtooth',.11,.28,116);desis(.4,.07,700,.05);}
  else if(jenis==='hitung'){nada(988,.09,'square',.07);}
  else if(jenis==='gerbang'){[196,196,262].forEach((f,i)=>nada(f,.22,'sawtooth',.11,i*.17));desis(.5,.10,500,.34);nada(98,.5,'sine',.22,.34,49);}
@@ -162,17 +141,17 @@ document.getElementById('bsuara').onclick=function(){
  this.textContent=suaraOn?'🔇 Matikan efek suara + musik':'🔊 Nyalakan efek suara + musik';};
 
 // ---------- render ----------
-const bladeEls=new Map(); // nama -> {el,ring,path,disc,hpEl,namaEl,x,y,tx,ty,kunci,img}
+const bladeEls=new Map(); // nama -> {el,ring,path,disc,bilahEl,namaEl,x,y,tx,ty,kunci,img}
 let soalTerakhir='',feedTerakhir=0,bentrokTerakhir=0,stateTerakhir=null,selisihJam=0,hitungTerakhir=-1;
 const soalEls=[];
 for(let i=0;i<9;i++){const el=document.createElement('div');el.className='soalbox';grid.appendChild(el);soalEls.push(el);}
 
 function buatBlade(p){
  const el=document.createElement('div');el.className='blade';
- el.innerHTML='<div class="ring"><svg viewBox="0 0 100 100"><path stroke="rgba(40,45,60,.55)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="50" r="35" fill="none" stroke="rgba(70,80,100,.65)" stroke-width="2.4"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg></div><div class="disc"><span class="hpnum"></span></div><div class="nama"></div>';
+ el.innerHTML='<div class="ring"><svg viewBox="0 0 100 100"><path stroke="rgba(40,45,60,.55)" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="50" r="35" fill="none" stroke="rgba(70,80,100,.65)" stroke-width="2.4"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg></div><div class="disc"><span class="bilahnum"></span></div><div class="nama"></div>';
  arena.appendChild(el);
  const b={el,ring:el.children[0],path:el.querySelector('path'),disc:el.children[1],
-  hpEl:el.querySelector('.hpnum'),namaEl:el.children[2],x:p.x,y:p.y,tx:p.x,ty:p.y,kunci:'',img:''};
+  bilahEl:el.querySelector('.bilahnum'),namaEl:el.children[2],x:p.x,y:p.y,tx:p.x,ty:p.y,kunci:'',img:''};
  b.namaEl.textContent=p.n;
  bladeEls.set(p.n,b);
  return b;
@@ -180,8 +159,6 @@ function buatBlade(p){
 function popDi(x,y,teks,warna){const p=document.createElement('div');p.className='pop';p.textContent=teks;
  if(warna)p.style.color=warna;p.style.left=x+'%';p.style.top=(y-6)+'%';arena.appendChild(p);
  setTimeout(()=>p.remove(),1400);}
-function boomDi(x,y){const fx=document.createElement('div');fx.className='boomfx';
- fx.style.left=x+'%';fx.style.top=y+'%';arena.appendChild(fx);setTimeout(()=>fx.remove(),700);}
 
 function terimaState(s){
  if(!s||!Array.isArray(s.players))return;
@@ -198,24 +175,25 @@ function terimaState(s){
   if(p.img&&b.img!==p.img){b.img=p.img;const img=document.createElement('img');
    img.alt='';img.onerror=()=>img.remove();img.src=p.img;b.disc.prepend(img);}
   const uk=ukuran(p,hidup),dr=uk*1.6;
-  const kunci=Math.round(uk*2)+'|'+p.tier+'|'+p.hp+'|'+(p.shield?1:0);
+  const kunci=Math.round(uk*2)+'|'+p.bilah;
   if(b.kunci!==kunci){b.kunci=kunci;const g=tumbuh(p);
    b.el.style.width=dr+'px';
    b.ring.style.width=b.ring.style.height=dr+'px';b.ring.style.top=(-(dr-uk)/2)+'px';
-   b.ring.style.animationDuration=PUTARAN[p.tier];
-   b.path.setAttribute('d',PATH_TIER[p.tier]);b.path.setAttribute('fill',WARNA_RING[p.tier]);
+   const dmg=damageBilah(p.bilah);
+   b.ring.style.animationDuration=PUTARAN[dmg-1];
+   b.path.setAttribute('d',pathUntukBilah(p.bilah));b.path.setAttribute('fill',WARNA_RING[dmg-1]);
    b.disc.style.width=b.disc.style.height=uk+'px';
    b.disc.style.fontSize=Math.max(10,uk*.3)+'px';
-   b.disc.style.boxShadow='0 0 '+(8+g*22)+'px '+GLOW[p.tier]+(.3+g*.6)+')';
-   b.disc.className='disc t'+(p.tier>=8?3:p.tier>=3?2:p.tier>=1?1:0)+(p.shield?' shield':'');
-   b.hpEl.textContent=p.hp;
+   b.disc.style.boxShadow='0 0 '+(8+g*22)+'px '+GLOW[dmg-1]+(.3+g*.6)+')';
+   b.disc.className='disc t'+(dmg-1);
+   b.bilahEl.textContent=p.bilah;
    b.namaEl.style.fontSize=(9+3*Math.max(.7,Math.min(1,Math.sqrt(10/Math.max(10,hidup)))))+'px';}
  }
  for(const [nama,b] of bladeEls){if(!terlihat.has(nama)){b.el.remove();bladeEls.delete(nama);}}
 
  const soalKey=(s.soal||[]).join('|');
  if(soalKey!==soalTerakhir){soalTerakhir=soalKey;
-  (s.soal||[]).forEach((t,i)=>{if(soalEls[i])soalEls[i].innerHTML='<small>+5 poin</small>'+t+' = ?';});}
+  (s.soal||[]).forEach((t,i)=>{if(soalEls[i])soalEls[i].innerHTML='<small>+1 bilah</small>'+t+' = ?';});}
 
  if(s.bentrokSeq>bentrokTerakhir){bentrokTerakhir=s.bentrokSeq;bunyi('bentrok');}
 
@@ -227,8 +205,7 @@ function terimaState(s){
    if(f.jenis==='pop'){const b=bladeEls.get(f.player);const eks=f.teks.includes('eksekusi');
     if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined);if(eks)bunyi('upgrade');}
    else{
-    if(['benar','masuk','gift','upgrade','ko','eliminasi','gerbang','juara','boom'].includes(f.jenis))bunyi(f.jenis);
-    if(f.jenis==='boom'&&typeof f.x==='number')boomDi(f.x,f.y/72*100);
+    if(['benar','masuk','gift','upgrade','eliminasi','gerbang','juara'].includes(f.jenis))bunyi(f.jenis);
     if(f.jenis==='benar'&&typeof f.soal==='number'&&soalEls[f.soal]){
      const el=soalEls[f.soal];el.classList.add('kena');setTimeout(()=>el.classList.remove('kena'),650);}
    }
@@ -248,9 +225,9 @@ function terimaState(s){
   juaraEl.innerHTML='';
   const mk=document.createElement('div');mk.className='mahkota';mk.textContent='👑';juaraEl.appendChild(mk);
   const nm=document.createElement('div');nm.className='namaJuara';nm.textContent=s.juara;juaraEl.appendChild(nm);
-  const lb=document.createElement('div');lb.style.cssText='font-weight:800;letter-spacing:2px';lb.textContent='JUARA POIN TERTINGGI';juaraEl.appendChild(lb);
+  const lb=document.createElement('div');lb.style.cssText='font-weight:800;letter-spacing:2px';lb.textContent='JUARA BILAH TERBANYAK';juaraEl.appendChild(lb);
   const pd=document.createElement('div');pd.className='podium';
-  pd.textContent=(s.podium||[]).map((p,i)=>['🥇','🥈','🥉'][i]+' '+p.player+' · '+p.poin+' poin').join('   ');
+  pd.textContent=(s.podium||[]).map((p,i)=>['🥇','🥈','🥉'][i]+' '+p.player+' · '+p.bilah+' bilah').join('   ');
   juaraEl.appendChild(pd);
  }else juaraEl.style.display='none';
 }
@@ -262,20 +239,20 @@ function statusTick(){
  if(s.phase==='main'){
   const fr=s.faseRonde||{};
   if(fr.peringatanAkhir){
-   statusEl.textContent='⚠️ Ronde selesai dalam '+sisa+' detik · juara poin tertinggi yang masih hidup!';
+   statusEl.textContent='⚠️ Ronde selesai dalam '+sisa+' detik · juara bilah terbanyak yang masih hidup!';
    if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
   }else if(fr.menungguLawan){
    statusEl.textContent='⏳ Menunggu lawan · baru 1 peserta · jawab benar buat ikut battle! · ronde '+mmss(sisa);
   }else if((s.alive||0)===0&&(s.totalPlayers||0)>0){
    statusEl.textContent='⚔️ Arena kosong, semua tereliminasi · penonton baru masih bisa masuk, jawab benar! · ronde '+mmss(sisa);
   }else if(fr.sudahMenyusut){
-   statusEl.textContent='⚔️ Arena menyusut · '+(s.alive||0)+' blade hidup · damage ×'+s.damageMult+' · penonton baru masih bisa masuk! · ronde '+mmss(sisa);
+   statusEl.textContent='⚔️ Arena menyusut · '+(s.alive||0)+' blade hidup · penonton baru masih bisa masuk! · ronde '+mmss(sisa);
   }else{
    const susut=Math.max(0,Math.round(((fr.menyusutPada||s.endsAt)-(Date.now()+selisihJam))/1000));
    statusEl.textContent='⚔️ Battle jalan · '+(s.alive||0)+' blade hidup · penonton baru bisa masuk kapan saja! · ronde '+mmss(sisa)+' · menyusut dalam '+mmss(susut);
   }
  }else if(s.phase==='podium'){
-  statusEl.textContent='👑 Ronde selesai, juara poin tertinggi';
+  statusEl.textContent='👑 Ronde selesai, juara bilah terbanyak';
  }
 }
 setInterval(statusTick,250);
