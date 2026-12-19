@@ -292,6 +292,28 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(!html.includes('statusTick'));
   assert.ok(html.includes('+1 bilah'));
   assert.ok(html.includes('JUARA BILAH TERBANYAK'));
+  // Regresi pop-up juara hilang: variabel daftar feed tidak boleh menimpa
+  // elemen #feed, kalau tidak feed.appendChild melempar TypeError dan
+  // render berhenti sebelum pop-up juara digambar.
+  assert.ok(html.includes('const daftarFeed=s.feed'));
+  assert.ok(!html.includes('const feed=s.feed'));
+  assert.ok(html.includes("juaraEl.classList.add('tampil')"));
+});
+
+test('fase podium disiarkan berulang, pop-up juara tidak bergantung satu paket', async () => {
+  game.init();
+  let siaranPodium = 0;
+  game.setBroadcaster(() => {
+    if (game.buildStatePayload().phase === 'podium') siaranPodium += 1;
+  }, () => {}, () => {});
+  jawabBenar('Sinta'); jawabBenar('Dimas');
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekRonde(t0 + 600000);
+  assert.equal(game.buildStatePayload().phase, 'podium');
+  await new Promise((res) => setTimeout(res, 1300));
+  assert.ok(siaranPodium >= 3, `siaran podium cuma ${siaranPodium}x`);
+  assert.equal(game.buildStatePayload().phase, 'podium'); // masih tampil
+  game.init(); // bersihkan timer podium
 });
 
 test('kecepatan dikencangkan dan adaptif: sepi lebih cepat, ramai normal', () => {

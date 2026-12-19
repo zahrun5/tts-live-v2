@@ -52,7 +52,8 @@ const RONDE_MS = 10 * 60 * 1000;       // ronde total 10 menit
 const MENYUSUT_MS = 5 * 60 * 1000;     // arena mulai menyusut di menit 5
 const PERPANJANGAN_MS = 5 * 60 * 1000; // peserta sendirian: perpanjang 5 menit menunggu lawan
 const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir ronde
-const PODIUM_MS = 8000;                // lama papan juara tampil
+const PODIUM_MS = 10000;               // lama papan juara tampil
+const PODIUM_BROADCAST_MS = 500;       // selama podium state disiarkan ulang, jangan bergantung satu paket
 const BILAH_AWAL = 5;                  // masuk arena mulai 5 bilah
 const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
 const BILAH_PER_KOIN = 10;             // gift +10 bilah per koin
@@ -118,6 +119,7 @@ let addScoreFn = null;
 let tickTimer = null;
 let faseTimer = null;
 let podiumTimer = null;
+let podiumBroadcastTimer = null;
 let broadcastTimer = null;
 let eventSeq = 0;
 
@@ -125,7 +127,8 @@ function unref(t) { if (t && t.unref) t.unref(); return t; }
 function clearTimers() {
   clearInterval(tickTimer); clearTimeout(faseTimer);
   clearTimeout(podiumTimer); clearTimeout(broadcastTimer);
-  tickTimer = faseTimer = podiumTimer = broadcastTimer = null;
+  clearInterval(podiumBroadcastTimer);
+  tickTimer = faseTimer = podiumTimer = broadcastTimer = podiumBroadcastTimer = null;
 }
 function scheduleBroadcast() {
   if (!broadcast || broadcastTimer) return;
@@ -279,8 +282,16 @@ function selesaiRonde(alasan) {
     });
   }
   scheduleBroadcast();
+  // Fisika berhenti di fase podium, jadi tanpa ini overlay cuma menerima
+  // satu broadcast juara. Siaran ulang berkala supaya pop-up juara tidak
+  // kelewat gara-gara satu paket hilang / tab baru reconnect.
+  clearInterval(podiumBroadcastTimer);
+  podiumBroadcastTimer = unref(setInterval(() => {
+    if (state && state.phase === 'podium' && broadcast) broadcast();
+  }, PODIUM_BROADCAST_MS));
   podiumTimer = unref(setTimeout(() => {
     podiumTimer = null;
+    clearInterval(podiumBroadcastTimer); podiumBroadcastTimer = null;
     if (!state) return;
     state.phase = 'done';
     if (typeof requestCompletion === 'function') requestCompletion();
