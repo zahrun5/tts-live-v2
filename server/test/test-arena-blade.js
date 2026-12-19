@@ -94,11 +94,11 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)'
   // Gift dari peserta baru: masuk 5 bilah lalu tambah gift-nya.
   game.handleGift({ sender: 'Baru', giftName: 'Rose', giftCoins: 1 });
   assert.equal(pemain('Baru').bilah, 10);
-  // 9 soal, jawaban semua beda.
+  // 12 soal, jawaban semua beda.
   const jawaban = game.getAdminAnswers().items
     .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
-  assert.equal(jawaban.length, 9);
-  assert.equal(new Set(jawaban).size, 9);
+  assert.equal(jawaban.length, 12);
+  assert.equal(new Set(jawaban).size, 12);
 });
 
 test('gift raksasa dibatasi maks +100 bilah, semua gift sama', () => {
@@ -605,7 +605,7 @@ test('overlay: panel rekor menang kanan atas transparan, soal dibesarkan', () =>
     'panel di kanan atas arena');
   assert.ok(html.includes('background:rgba(10,12,28,.55)'), 'latar agak transparan');
   assert.ok(html.includes('renderRekor(s.rekorMenang)'), 'rekor dirender dari payload');
-  assert.ok(html.includes('font-size:clamp(21px,6.4vw,26px)'), 'angka soal dibesarkan 21-26px responsif');
+  assert.ok(html.includes('font-size:clamp(17px,5.2vw,23px)'), 'angka soal besar 17-23px responsif 4 kolom');
 });
 
 test('overlay: tab bawah klasemen real-time gaya GP, bukan log', () => {
@@ -627,4 +627,50 @@ test('overlay: tab bawah klasemen real-time gaya GP, bukan log', () => {
     'baris berisi foto profil, nama, dan jumlah bilah');
   assert.ok(html.includes('jadwalRenderKlasemen(s)'), 'klasemen mengikuti broadcast');
   assert.ok(html.includes('id="rekorMenang"'), 'panel rekor menang kanan atas tetap');
+});
+
+test('antrean soal bergeser: terjawab keluar, bawahnya naik, baru di paling bawah', () => {
+  game.init();
+  const sebelum = game.buildStatePayload().soal;
+  assert.equal(sebelum.length, 12);
+  assert.ok(sebelum.every((s) => typeof s.id === 'number' && typeof s.t === 'string'));
+  assert.equal(new Set(sebelum.map((s) => s.id)).size, 12);
+  // Jawab soal nomor 2 (indeks 1).
+  const { items } = game.getAdminAnswers();
+  const jawaban = items.filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
+  game.handleAnswer({ arenaAnswer: Number(jawaban[1]), player: 'Geser' });
+  const sesudah = game.buildStatePayload().soal;
+  assert.equal(sesudah.length, 12);
+  // Soal 1 tetap, soal 3-12 geser naik satu posisi, soal baru paling bawah.
+  assert.equal(sesudah[0].id, sebelum[0].id);
+  for (let i = 1; i < 11; i++) assert.equal(sesudah[i].id, sebelum[i + 1].id);
+  assert.ok(!sebelum.some((s) => s.id === sesudah[11].id), 'soal baru masuk posisi terakhir');
+  assert.ok(!sesudah.some((s) => s.id === sebelum[1].id), 'soal terjawab keluar antrean');
+  // Jawaban tetap unik, tidak ada duplikat.
+  const jawabanBaru = game.getAdminAnswers().items
+    .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
+  assert.equal(new Set(jawabanBaru).size, 12);
+  // Tema ronde ada di payload buat ganti warna arena tiap ronde.
+  const tema = game.buildStatePayload().tema;
+  assert.ok(Number.isInteger(tema) && tema >= 0 && tema < 4);
+});
+
+test('overlay: scene juara + mulai layar penuh, antrean soal FLIP, tema ronde', () => {
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('#juara{position:fixed;inset:0;z-index:60'),
+    'scene juara menutupi seluruh layar, bukan pop-up di arena');
+  assert.ok(html.includes('fotoJuara') && html.includes('s.juaraImg'),
+    'foto profil besar juara di scene akhir');
+  assert.ok(html.includes('rekorJuara'), 'rekor menang tampil di scene juara');
+  assert.ok(html.includes('id="sceneMulai"') && html.includes('tampilSceneMulai(s)'),
+    'scene mulai ronde layar penuh');
+  assert.ok(html.includes('RONDE ') && html.includes('MULAI!'),
+    'hitung mundur mulai ronde');
+  assert.ok(html.includes('renderSoal(s.soal)') && html.includes('soalEls=new Map()'),
+    'antrean soal dikunci per id');
+  assert.ok(html.includes('getBoundingClientRect') && html.includes("soalbox keluar"),
+    'animasi geser FLIP + soal terjawab melayang keluar');
+  assert.ok(html.includes('body.tema1') && html.includes('body.tema3'),
+    'tema warna arena berganti tiap ronde');
 });

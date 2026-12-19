@@ -1,6 +1,6 @@
 // Arena Blade Matematika — versi bilah saja, ronde 3 menit.
 //
-// Penonton masuk arena dengan menjawab soal matematika (9 soal sekaligus,
+// Penonton masuk arena dengan menjawab soal matematika (12 soal sekaligus, 3 baris x 4,
 // jawaban tiap kotak beda, yang terjawab langsung diganti). Foto profil
 // penonton jadi bola, bilah pisau mengelilinginya dan berputar; angka di
 // tengah adalah JUMLAH BILAH dan diam (tidak ikut berputar). Blade
@@ -84,6 +84,7 @@ const BROADCAST_MS = 67;               // siaran state maks ~15x/detik: snapshot
                                        // buat buffer interpolasi klien, payload tetap ramping
 const MAKS_PEMAIN = 200;
 const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
+const JUMLAH_TEMA = 4;                 // tema warna arena berganti tiap ronde
 
 const fs = require('fs');
 const path = require('path');
@@ -168,6 +169,7 @@ function pengaliCepat(jumlahHidup) {
 }
 
 // ---------- soal matematika ----------
+let soalSeq = 0; // id unik tiap soal, klien menggeser antrean pakai id ini
 function buatSoal(terpakai) {
   let t; let jw; let tries = 0;
   do {
@@ -178,7 +180,7 @@ function buatSoal(terpakai) {
     else { a = 3 + Math.floor(Math.random() * 9); b = 3 + Math.floor(Math.random() * 9); t = `${a} x ${b}`; jw = a * b; }
     tries += 1;
   } while (terpakai.includes(jw) && tries < 60);
-  return { t, jw };
+  return { id: ++soalSeq, t, jw };
 }
 
 // ---------- state ----------
@@ -297,13 +299,14 @@ function newRound() {
   clearTimers();
   round += 1;
   const soal = [];
-  for (let i = 0; i < 9; i++) soal.push(buatSoal(soal.map((s) => s.jw)));
+  for (let i = 0; i < 12; i++) soal.push(buatSoal(soal.map((s) => s.jw)));
   const now = Date.now();
   state = {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
     sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
-    menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null,
+    menyempit: 0, bentrokSeq: 0, juara: null, juaraImg: '', podium: [], endReason: null,
+    tema: (round - 1) % JUMLAH_TEMA,
     pengaliAktual: pengaliCepat(0)
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 3 menit');
@@ -420,7 +423,10 @@ function selesaiRonde(alasan) {
   const urutBilah = pool.sort((a, b) => b.bilah - a.bilah);
   const juara = urutBilah[0];
   state.juara = juara ? juara.nama : null;
-  state.podium = urutBilah.slice(0, 3).map((p) => ({ player: namaPendek(p.nama), bilah: Math.max(0, p.bilah) }));
+  state.juaraImg = juara ? (juara.profileUrl || '') : '';
+  state.podium = urutBilah.slice(0, 3).map((p) => ({
+    player: namaPendek(p.nama), bilah: Math.max(0, p.bilah), img: p.profileUrl || ''
+  }));
   catat('juara', `${juara ? juara.nama : '-'} juara bilah terbanyak (${juara ? Math.max(0, juara.bilah) : 0} bilah)!`,
     { player: juara ? juara.nama : '' });
   // Rekor kemenangan persisten per room: juara ronde +1 menang.
@@ -565,7 +571,11 @@ module.exports = {
     if (idx === -1) return { ok: false, msg: 'Jawaban tidak ada di kotak' };
 
     const soalTerjawab = state.soal[idx];
-    state.soal[idx] = buatSoal(state.soal.filter((_, i) => i !== idx).map((s) => s.jw));
+    // Antrean bergeser: soal terjawab keluar, soal 3-9 (di bawahnya)
+    // geser naik mengisi, soal baru masuk paling bawah. Bukan diganti
+    // di tempat yang sama, supaya layar terus bergerak/berubah.
+    state.soal.splice(idx, 1);
+    state.soal.push(buatSoal(state.soal.map((s) => s.jw)));
 
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { ok: false, msg: 'Arena penuh' };
@@ -579,7 +589,7 @@ module.exports = {
       catat('masuk', `${nama} hidup lagi! ${BILAH_AWAL} bilah`, { player: nama });
     } else {
       tambahBilah(p, BILAH_BENAR, `+${BILAH_BENAR} bilah`);
-      catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar! +1 bilah`, { player: nama, soal: idx });
+      catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar! +1 bilah`, { player: nama, soal: idx, soalId: soalTerjawab.id });
     }
     scheduleBroadcast();
     return { ok: false, msg: 'Benar' };
@@ -665,7 +675,8 @@ module.exports = {
       sudahMenyusut: state.sudahMenyusut,
       menyusutPada: state.menyusutPada,
       bentrokSeq: state.bentrokSeq,
-      soal: state.soal.map((s) => s.t),
+      soal: state.soal.map((s) => ({ id: s.id, t: s.t })),
+      tema: state.tema,
       totalPlayers: state.players.size,
       alive: h.length,
       players: [...state.players.values()].map((p) => ({
@@ -681,6 +692,7 @@ module.exports = {
       // waktu tidak dipakai overlay, jangan ikut disiarkan 10x/detik
       feed: state.feed.map(({ waktu, ...f }) => f),
       juara: state.juara,
+      juaraImg: state.juaraImg || '',
       podium: state.podium,
       rekorMenang: rekorTeratas(),
       endReason: state.endReason

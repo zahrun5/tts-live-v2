@@ -28,18 +28,45 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #rekorMenang .peringkat{color:#ffd166;width:14px;text-align:right}
 #rekorMenang .namaRekor{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:88px}
 #rekorMenang .jumlahRekor{color:#ffd166}
-#juara{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,20,.78);text-align:center;padding:16px}
+/* Tema arena berganti tiap ronde: pola visual tidak persis sama terus */
+body.tema1 .wrap{background:radial-gradient(120% 60% at 50% 0%,#123a2e 0%,#07140f 60%)}
+body.tema1 #arena{border-color:#2f9e6e;background:repeating-linear-gradient(0deg,rgba(120,255,190,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(120,255,190,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#14532d 0%,#0b2e1f 55%,#05170f 100%)}
+body.tema1 .soalbox{background:linear-gradient(180deg,#7CFC9A,#2fbf71);color:#062b18}
+body.tema2 .wrap{background:radial-gradient(120% 60% at 50% 0%,#4a1030 0%,#170612 60%)}
+body.tema2 #arena{border-color:#c94f8a;background:repeating-linear-gradient(0deg,rgba(255,150,200,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,150,200,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#5c1a3d 0%,#33102a 55%,#180714 100%)}
+body.tema2 .soalbox{background:linear-gradient(180deg,#ffb3d9,#ff6fae);color:#3d0a24}
+body.tema3 .wrap{background:radial-gradient(120% 60% at 50% 0%,#3d2a07 0%,#171006 60%)}
+body.tema3 #arena{border-color:#c98a2d;background:repeating-linear-gradient(0deg,rgba(255,205,120,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,205,120,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#5c4212 0%,#33240a 55%,#1a1205 100%)}
+body.tema3 .soalbox{background:linear-gradient(180deg,#ffe08a,#ffb03a);color:#3a2400}
+/* Scene juara layar penuh: menutupi SELURUH game, latar beda jelas
+   dari arena, memecah pola tampilan yang sama berulang tiap ronde */
+#juara{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 30%,#7a4d00 0%,#3d2503 45%,#140c02 100%);text-align:center;padding:20px;overflow:hidden}
+#juara .sinar{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,209,102,.13) 0 8deg,transparent 8deg 18deg);animation:sinarPutar 24s linear infinite;pointer-events:none}
+@keyframes sinarPutar{to{transform:rotate(360deg)}}
+#juara .fotoJuara{position:relative;width:min(34vw,150px);height:min(34vw,150px);border-radius:50%;object-fit:cover;border:5px solid #ffd166;box-shadow:0 0 44px rgba(255,180,40,.75);background:#39437a}
+#juara .rekorJuara{position:relative;margin-top:14px;font-size:14px;font-weight:800;color:#ffe9b0;line-height:1.55}
+#juara .podium img{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:-7px;margin-right:6px;background:#39437a}
+/* Scene mulai ronde layar penuh + hitung mundur */
+#sceneMulai{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 35%,#1d3a8a 0%,#101c4d 50%,#060a24 100%);text-align:center;padding:20px}
+#sceneMulai.tampil{display:flex;animation:juaraMasuk .35s cubic-bezier(.2,1.3,.4,1) both}
+#sceneMulai .judulMulai{font-size:clamp(26px,8vw,40px);font-weight:900;color:#fff;text-shadow:0 3px 14px rgba(80,140,255,.8)}
+#sceneMulai .hitungMulai{font-size:clamp(90px,30vw,150px);font-weight:900;line-height:1.05;color:#ffd166;text-shadow:0 6px 30px rgba(255,170,0,.7)}
+#sceneMulai .subMulai{font-size:16px;font-weight:800;color:#cfe0ff}
 #juara.tampil{animation:juaraMasuk .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes juaraMasuk{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-#juara .mahkota{font-size:44px;line-height:1}
-#juara .namaJuara{font-size:30px;font-weight:800;color:#ffd166;text-shadow:0 2px 10px rgba(255,170,0,.65);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#juara .podium{font-size:16px;font-weight:800;color:#dfe6ff;line-height:1.65;margin-top:8px}
+#juara .mahkota{position:relative;font-size:54px;line-height:1}
+#juara .namaJuara{position:relative;font-size:clamp(30px,9vw,44px);font-weight:800;color:#ffd166;text-shadow:0 2px 10px rgba(255,170,0,.65);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#juara .podium{position:relative;font-size:19px;font-weight:800;color:#dfe6ff;line-height:1.65;margin-top:8px}
 #juara .podium div{white-space:nowrap}
 .qhead{text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffd166;margin:8px 0 6px}
-#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(21px,6.4vw,26px);line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .18s,background .18s}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(17px,5.2vw,23px);letter-spacing:-.4px;line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .45s cubic-bezier(.25,.9,.3,1),background .18s,opacity .3s;will-change:transform}
 .soalbox small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;opacity:.72;text-transform:uppercase}
-.soalbox.kena{background:#2fbf71;color:#062b18;transform:scale(1.06)}
+.soalbox.kena{background:#2fbf71;color:#062b18}
+.soalbox.baru{animation:soalBaru .45s cubic-bezier(.25,.9,.3,1) both}
+@keyframes soalBaru{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+.soalbox.keluar{position:fixed;z-index:20;pointer-events:none;background:#2fbf71;color:#062b18;animation:soalKeluar .5s ease-out both}
+@keyframes soalKeluar{to{opacity:0;transform:translateY(-30px) scale(1.12)}}
 #klasemen{flex:1 1 auto;min-height:86px;overflow:hidden;margin-top:9px;background:linear-gradient(180deg,rgba(28,35,76,.92),rgba(12,16,38,.94));border:1px solid #39437a;border-radius:14px;padding:6px 8px 7px}
 #klasemen .kepalaKlasemen{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#ffd166;line-height:1.25;margin:0 2px 5px}
 #klasemen .kepalaKlasemen .sisaWaktu{color:#eef1ff;letter-spacing:.4px;font-variant-numeric:tabular-nums}
@@ -83,8 +110,9 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <div id="arena">
  <canvas id="kanvas"></canvas>
  <div id="rekorMenang"><div class="judulRekor">👑 Rekor Menang</div><div id="daftarRekor"></div></div>
- <div id="juara"></div>
 </div>
+<div id="juara"></div>
+<div id="sceneMulai"></div>
 <div id="bannerGift"><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="/cache-img/e4a6b3d845c705eadd462c0ffcd983b9" alt="Finger Heart" onerror="this.remove()"><img src="/cache-img/90f44aad4d4be8a281189a42c7626711" alt="Heart" onerror="this.remove()"></div>
 <div class="qhead">Jawab angkanya di komentar buat masuk dan nambah bilah</div>
 <div id="grid"></div>
@@ -169,11 +197,54 @@ document.getElementById('bsuara').onclick=function(){
 
 // ---------- render ----------
 let soalTerakhir='',feedTerakhir=0,bentrokTerakhir=0,stateTerakhir=null,selisihJam=0,hitungTerakhir=-1,dindingCanvas=-1;
-const soalEls=[];
-for(let i=0;i<9;i++){const el=document.createElement('div');el.className='soalbox';
+// Antrean soal bergeser: elemen soal dikunci per id soal dari server.
+// Soal terjawab keluar (clone hijau melayang), soal di bawahnya geser
+// naik ke posisi barunya (FLIP transform), soal baru masuk paling
+// bawah. Layar terus bergerak, tidak diganti diam di tempat yang sama.
+const soalEls=new Map(); // id -> {el,sp}
+function buatElSoal(s){
+ const el=document.createElement('div');el.className='soalbox baru';
  const sm=document.createElement('small');sm.textContent='+1 bilah';
- const sp=document.createElement('span');el.append(sm,sp);
- grid.appendChild(el);soalEls.push({el,sp});}
+ const sp=document.createElement('span');sp.textContent=s.t;el.append(sm,sp);
+ setTimeout(()=>el.classList.remove('baru'),500);
+ return {el,sp};
+}
+function renderSoal(daftar){
+ const soal=(daftar||[]).map(s=>typeof s==='string'?{id:s,t:s}:s);
+ const kunci=soal.map(s=>s.id).join('|');
+ if(kunci===soalTerakhir)return;soalTerakhir=kunci;
+ // Posisi lama tiap soal yang masih ada, buat animasi geser FLIP.
+ const rectLama=new Map();
+ for(const [id,entri] of soalEls)rectLama.set(id,entri.el.getBoundingClientRect());
+ const idBaru=new Set(soal.map(s=>s.id));
+ for(const [id,entri] of [...soalEls]){
+  if(idBaru.has(id))continue;
+  // Soal terjawab: clone hijau melayang keluar dari posisi lamanya.
+  const r=entri.el.getBoundingClientRect();
+  const clone=entri.el.cloneNode(true);clone.className='soalbox keluar';
+  clone.style.left=r.left+'px';clone.style.top=r.top+'px';
+  clone.style.width=r.width+'px';clone.style.height=r.height+'px';
+  document.body.appendChild(clone);setTimeout(()=>clone.remove(),520);
+  entri.el.remove();soalEls.delete(id);
+ }
+ for(const s of soal){
+  let entri=soalEls.get(s.id);
+  if(!entri){entri=buatElSoal(s);soalEls.set(s.id,entri);}
+  if(entri.sp.textContent!==s.t)entri.sp.textContent=s.t;
+  grid.appendChild(entri.el); // urutan DOM = urutan antrean server
+ }
+ // FLIP: balikkan dulu ke posisi lama, lalu lepaskan biar geser halus.
+ for(const s of soal){
+  const entri=soalEls.get(s.id),lama=rectLama.get(s.id);
+  if(!lama)continue;
+  const kini=entri.el.getBoundingClientRect();
+  const dx=lama.left-kini.left,dy=lama.top-kini.top;
+  if(!dx&&!dy)continue;
+  entri.el.style.transition='none';
+  entri.el.style.transform='translate('+dx+'px,'+dy+'px)';
+  requestAnimationFrame(()=>{entri.el.style.transition='';entri.el.style.transform='';});
+ }
+}
 
 // Arena digambar di SATU canvas. Dulu tiap bola = 10 elemen DOM/SVG
 // beranimasi (ring CSS spin + transform + foto + nama + angka + glow),
@@ -427,6 +498,38 @@ function renderRekor(daftar){
   baris.rk.textContent=i+1;baris.nm.textContent=r.player;
   baris.jm.textContent=r.menang+'×';});
 }
+// Scene mulai ronde layar penuh: tiap ronde baru, layar berganti total
+// ke hitung mundur 3-2-1 lalu kembali ke arena. Memecah pola tampilan
+// arena yang sama berulang; jawaban tetap diterima server selama ini.
+const sceneMulaiEl=document.getElementById('sceneMulai');
+let rondeSceneTerakhir=-1,sceneMulaiTimer=null;
+function tampilSceneMulai(s){
+ if(s.phase!=='main'||typeof s.round!=='number')return;
+ if(s.round===rondeSceneTerakhir)return;
+ const pertama=rondeSceneTerakhir===-1;
+ rondeSceneTerakhir=s.round;
+ // Baru membuka overlay di tengah ronde: jangan tutupi permainan.
+ if(pertama&&s.startedAt&&Date.now()+selisihJam-s.startedAt>15000)return;
+ clearInterval(sceneMulaiTimer);
+ let hitung=3;
+ const gambar=()=>{
+  sceneMulaiEl.innerHTML='';
+  const j=document.createElement('div');j.className='judulMulai';
+  j.textContent='⚔️ RONDE '+s.round;sceneMulaiEl.appendChild(j);
+  const n=document.createElement('div');n.className='hitungMulai';
+  n.textContent=hitung>0?hitung:'MULAI!';sceneMulaiEl.appendChild(n);
+  const sub=document.createElement('div');sub.className='subMulai';
+  sub.textContent='Jawab soal buat masuk arena · Gift 1 koin = 5 Blade';
+  sceneMulaiEl.appendChild(sub);
+ };
+ gambar();sceneMulaiEl.classList.add('tampil');bunyi('hitung');
+ sceneMulaiTimer=setInterval(()=>{
+  hitung-=1;
+  if(hitung<-1){clearInterval(sceneMulaiTimer);sceneMulaiTimer=null;
+   sceneMulaiEl.classList.remove('tampil');return;}
+  gambar();bunyi(hitung>0?'hitung':'juara');
+ },750);
+}
 function terimaState(s){
  if(!s||!Array.isArray(s.players))return;
  stateTerakhir=s;
@@ -443,9 +546,11 @@ function terimaState(s){
   b.bilah=p.bilah;b.mati=p.mati;if(p.img)b.img=p.img;
  }
  for(const nama of pemainCanvas.keys()){if(!terlihat.has(nama))pemainCanvas.delete(nama);}
- const soalKey=(s.soal||[]).join('|');
- if(soalKey!==soalTerakhir){soalTerakhir=soalKey;
-  (s.soal||[]).forEach((t,i)=>{if(soalEls[i])soalEls[i].sp.textContent=t;});}
+ renderSoal(s.soal);
+ // Tema warna arena berganti tiap ronde.
+ const tema='tema'+(typeof s.tema==='number'?s.tema:0);
+ if(document.body.className!==tema)document.body.className=tema;
+ tampilSceneMulai(s);
 
  if(s.bentrokSeq>bentrokTerakhir){bentrokTerakhir=s.bentrokSeq;bunyi('bentrok');}
 
@@ -458,8 +563,8 @@ function terimaState(s){
     if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined,f.giftImg,f.player,typeof f.jumlahPop==='number'?f.jumlahPop:undefined);if(eks)bunyi('upgrade');}
    else{
     if(['benar','masuk','gift','upgrade','eliminasi','gerbang','juara','sisa-satu'].includes(f.jenis))bunyi(f.jenis==='sisa-satu'?'gerbang':f.jenis);
-    if(f.jenis==='benar'&&typeof f.soal==='number'&&soalEls[f.soal]){
-     const el=soalEls[f.soal].el;el.classList.add('kena');setTimeout(()=>el.classList.remove('kena'),650);}
+    if(f.jenis==='benar'&&f.soalId!=null&&soalEls.get(f.soalId)){
+     const el=soalEls.get(f.soalId).el;el.classList.add('kena');setTimeout(()=>el.classList.remove('kena'),650);}
    }
   }
  }
@@ -467,15 +572,28 @@ function terimaState(s){
  dindingCanvas=(s.phase==='main'&&s.sudahMenyusut)?s.menyempit:-1;
  if(s.phase==='podium'&&s.juara){
   if(juaraEl.style.display!=='flex'){
+   // Scene juara LAYAR PENUH menutupi seluruh game (bukan pop-up di
+   // dalam arena): latar emas berputar, foto juara besar, podium,
+   // rekor menang. Bertahan selama fase podium server (~10 detik).
    juaraEl.style.display='flex';juaraEl.classList.add('tampil');
    juaraEl.innerHTML='';
+   const sinar=document.createElement('div');sinar.className='sinar';juaraEl.appendChild(sinar);
    const mk=document.createElement('div');mk.className='mahkota';mk.textContent='👑';juaraEl.appendChild(mk);
+   if(s.juaraImg){const foto=document.createElement('img');foto.className='fotoJuara';
+    foto.alt='';foto.src=s.juaraImg;foto.onerror=()=>foto.remove();juaraEl.appendChild(foto);}
    const nm=document.createElement('div');nm.className='namaJuara';nm.textContent=s.juara;juaraEl.appendChild(nm);
-   const lb=document.createElement('div');lb.style.cssText='font-weight:800;letter-spacing:2px';lb.textContent='JUARA BILAH TERBANYAK';juaraEl.appendChild(lb);
+   const lb=document.createElement('div');lb.style.cssText='position:relative;font-weight:800;letter-spacing:2px';lb.textContent='JUARA BILAH TERBANYAK';juaraEl.appendChild(lb);
    const pd=document.createElement('div');pd.className='podium';
    (s.podium||[]).forEach((p,i)=>{const r=document.createElement('div');
-    r.textContent=['🥇','🥈','🥉'][i]+' '+p.player+' · '+p.bilah+' bilah';pd.appendChild(r);});
+    if(p.img){const im=document.createElement('img');im.alt='';im.src=p.img;
+     im.onerror=()=>im.remove();r.appendChild(im);}
+    r.appendChild(document.createTextNode(['🥇','🥈','🥉'][i]+' '+p.player+' · '+p.bilah+' bilah'));
+    pd.appendChild(r);});
    juaraEl.appendChild(pd);
+   const rekor=(s.rekorMenang||[]).slice(0,5);
+   if(rekor.length){const rk=document.createElement('div');rk.className='rekorJuara';
+    rk.textContent='👑 Rekor menang: '+rekor.map(r=>r.player+' '+r.menang+'×').join(' · ');
+    juaraEl.appendChild(rk);}
   }
  }else{juaraEl.style.display='none';juaraEl.classList.remove('tampil');}
 }
