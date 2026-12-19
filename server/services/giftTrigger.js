@@ -91,16 +91,17 @@ async function applyMapping(room, mapping) {
  * langsung trigger next_question (override mapping by name).
  * Return seperti applyMapping.
  */
-async function handleGiftEvent({ room, userId, giftName, giftCoins, sender, profileUrl }) {
+async function handleGiftEvent({ room, userId, giftName, giftCoins, sender, profileUrl, giftPictureUrl }) {
   // Rule 0: game yang punya efek gift sendiri (mis. Arena Blade) menangani
   // gift-nya sendiri. Mapping biasa dan aturan coin threshold dilewati,
   // supaya gift besar tidak memicu next_question di tengah arena.
   if (room && room.activeGame && typeof room.activeGame.handleGift === 'function') {
-    const r = room.activeGame.handleGift({ sender, giftName, giftCoins, profileUrl });
+    const r = room.activeGame.handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl });
     if (r && r.handled) {
       try {
         room.emit('gift:triggered', {
           giftName, giftCoins: giftCoins || 0, sender: sender || 'anonymous',
+          giftPictureUrl: giftPictureUrl || '',
           action: r.action || 'game_gift', value: giftCoins || 0, message: r.message || ''
         });
       } catch (e) { /* noop */ }

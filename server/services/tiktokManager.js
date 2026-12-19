@@ -6,6 +6,17 @@ const User = require('../models/User');
 const giftTrigger = require('./giftTrigger');
 const { cleanPlayerName, cleanProfileUrl } = require('./sanitize');
 
+// Cadangan gift umum per giftId: event gift TikTok kadang datang tanpa
+// giftDetails (nama/koin/gambar kosong), tinggal giftId. Gambar dari CDN
+// TikTok (terverifikasi 200), ditampilkan lewat URL, bukan aset unduhan.
+const GIFT_UMUM = {
+  5655: { name: 'Rose', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp' },
+  5487: { name: 'Finger Heart', coins: 5, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.webp' },
+  5658: { name: 'Perfume', coins: 20, img: '' },
+  5879: { name: 'Doughnut', coins: 30, img: '' },
+  6104: { name: 'Cap', coins: 99, img: '' }
+};
+
 const sessions = new Map(); // username -> { conn, tiktokUsername, intentional, retries, timer }
 const MAX_RETRIES = 10; // reconnect saat koneksi putus di tengah live (delay naik sampai maks 60 dtk)
 const restoring = new Map(); // username -> token (cegah dua loop restore jalan bareng)
@@ -59,7 +70,8 @@ function attachHandlers(username, room, session) {
       // Gift streak (giftType 1): TikTok mengirim 1 event per kali tap selama streak.
       // Proses SEKALI saat streak selesai (repeatEnd), kalau tidak satu streak 10x
       // akan memicu skip/next 10x.
-      if (Number(data.giftType) === 1 && !data.repeatEnd) return;
+      const giftType = Number(data.giftType || (data.giftDetails && data.giftDetails.giftType) || 0);
+      if (giftType === 1 && !data.repeatEnd) return;
       // Dedupe event yang terkirim ganda (reconnect/replay).
       const msgId = data.msgId != null ? String(data.msgId) : '';
       if (msgId) {
@@ -67,20 +79,32 @@ function attachHandlers(username, room, session) {
         seenGifts.set(msgId, Date.now());
         if (seenGifts.size > 500) seenGifts.delete(seenGifts.keys().next().value);
       }
-      const giftName = (data.giftName || data.name || 'unknown').toString().slice(0, 60);
+      const giftName = (data.giftName || (data.giftDetails && data.giftDetails.giftName) || data.name
+        || (GIFT_UMUM[Number(data.giftId)] && GIFT_UMUM[Number(data.giftId)].name) || 'unknown').toString().slice(0, 60);
+      // Gambar gift asli dari CDN TikTok: legacy giftPictureUrl, modern
+      // giftDetails.giftImage.url[], extendedGiftInfo kalau diaktifkan.
+      const cadangan = GIFT_UMUM[Number(data.giftId)] || null;
+      const giftPictureUrl = cleanProfileUrl(
+        data.giftPictureUrl
+        || (data.giftDetails && data.giftDetails.giftImage && data.giftDetails.giftImage.giftPictureUrl)
+        || (data.giftDetails && data.giftDetails.giftImage && data.giftDetails.giftImage.url && data.giftDetails.giftImage.url[0])
+        || (data.extendedGiftInfo && data.extendedGiftInfo.image && data.extendedGiftInfo.image.url_list && data.extendedGiftInfo.image.url_list[0])
+        || (cadangan && cadangan.img)
+        || '');
       // diamondCount / coins: library pakai diamondCount di v2. Streak = harga x jumlah ulang.
-      const unit = Number(data.diamondCount || data.coins || data.giftCoins || 0);
-      const repeat = Number(data.giftType) === 1 ? Math.max(1, Number(data.repeatCount) || 1) : 1;
+      const unit = Number(data.diamondCount || (data.giftDetails && data.giftDetails.diamondCount) || data.coins || data.giftCoins
+        || (cadangan && cadangan.coins) || 0);
+      const repeat = giftType === 1 ? Math.max(1, Number(data.repeatCount) || 1) : 1;
       const coins = unit * repeat;
       const sender = cleanPlayerName((data.user && (data.user.nickname || data.user.uniqueId)) || data.uniqueId, 'anonymous');
       const user = await User.findOne({ username }).select('_id').lean();
       if (!user) return;
       const result = await giftTrigger.handleGiftEvent({
-        room, userId: user._id, giftName, giftCoins: coins, sender,
+        room, userId: user._id, giftName, giftCoins: coins, sender, giftPictureUrl,
         profileUrl: extractPlayerInfo(data).profileUrl
       });
       if (result.handled) {
-        console.log(`[TikTok:Gift] ${sender} -> ${giftName} (${coins} coin) => ${result.action} ${result.value || ''}`);
+        console.log(`[TikTok:Gift] ${sender} -> ${giftName} id=${data.giftId || '-'} (${coins} coin) => ${result.action} ${result.value || ''}`);
       }
     } catch (err) {
       console.error('[TikTok] gift handler error:', err.message);

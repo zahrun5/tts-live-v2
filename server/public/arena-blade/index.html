@@ -14,7 +14,7 @@
 body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff;display:flex;justify-content:center;overflow:hidden}
 .wrap{width:min(520px,100vw);height:100dvh;padding:10px 12px;background:radial-gradient(120% 60% at 50% 0%,#1d2650 0%,#0b0e1a 60%);display:flex;flex-direction:column}
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
-#arena{position:relative;height:47dvh;margin-top:8px;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
+#arena{position:relative;height:44dvh;margin-top:8px;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
 .blade{position:absolute;left:0;top:0;text-align:center;will-change:transform;z-index:3}
 .ring{position:absolute;left:50%;top:0;transform:translateX(-50%);animation:spin .45s linear infinite;pointer-events:none;will-change:transform}
 .ring svg{display:block;width:100%;height:100%;overflow:visible}
@@ -27,7 +27,16 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 .t3{background:radial-gradient(circle,#ff7b7b,#c9184a)}
 .t4{background:radial-gradient(circle,#c77dff,#5a189a)}
 .nama{font-size:11px;font-weight:700;margin-top:2px;text-shadow:0 1px 3px #000;white-space:nowrap}
-.pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9}
+.pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9;display:flex;align-items:center;gap:4px;transform:translateX(-50%)}
+.pop img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
+#bannerGift{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:6px 8px;border-radius:13px;background:linear-gradient(90deg,rgba(255,80,120,.22),rgba(255,170,0,.22),rgba(255,80,120,.22));border:1.5px solid rgba(255,190,80,.65);font-size:16.5px;font-weight:900;text-align:center;text-shadow:0 1px 3px #000}
+#bannerGift img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+#bannerGift b{color:#ffd166}
+#hitungSisaSatu{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;background:radial-gradient(70% 55% at 50% 50%,rgba(90,0,20,.55),transparent 75%)}
+#hitungSisaSatu .judulSisa{font-size:24px;font-weight:900;color:#ff8fa3;text-shadow:0 2px 8px #000}
+#hitungSisaSatu .angkaSisa{font-size:96px;line-height:1;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(255,60,90,.95),0 3px 8px #000;animation:denyut 1s ease-in-out infinite}
+#hitungSisaSatu .ketSisa{font-size:16px;font-weight:800;color:#ffe3e8;text-shadow:0 1px 4px #000;max-width:88%}
+@keyframes denyut{0%,100%{transform:scale(1)}30%{transform:scale(1.14)}}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
 #dinding{position:absolute;border:3px solid rgba(255,70,90,.85);border-radius:6px;box-shadow:0 0 18px rgba(255,70,90,.55),inset 0 0 24px rgba(255,70,90,.25);pointer-events:none;z-index:2;display:none}
 #juara{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,20,.78);text-align:center;padding:16px}
@@ -44,6 +53,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 .soalbox.kena{background:#2fbf71;color:#062b18;transform:scale(1.06)}
 #feed{flex:1 1 auto;min-height:52px;overflow:hidden;margin-top:9px;background:rgba(255,255,255,.05);border:1px solid #2b3468;border-radius:14px;padding:7px 11px;font-size:13px;line-height:1.5}
 #feed b{color:#ffd166}
+#feed img.giftFeed{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:4px}
 #bsuara{border:0;border-radius:12px;padding:10px 6px;font-size:13.5px;font-weight:800;cursor:pointer;background:#39437a;color:#fff;margin-top:8px;font-family:inherit}
 #leaderboard{position:fixed;top:1rem;right:1rem;z-index:100;min-width:170px;max-height:250px;overflow-y:auto;padding:.8rem 1rem;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.2)}
 #leaderboard .label{font-size:.9rem;margin-bottom:.5rem;text-align:center;color:#c084fc;font-weight:700}
@@ -60,8 +70,10 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <div id="arena">
  <div id="dinding"></div>
 
+ <div id="hitungSisaSatu"><div class="judulSisa">⚠️ Sisa 1 pemain!</div><div class="angkaSisa">10</div><div class="ketSisa">Ronde berakhir dalam hitungan ini kalau tidak ada yang gabung — jawab soal atau gift buat batalin!</div></div>
  <div id="juara"></div>
 </div>
+<div id="bannerGift"><span class="giftFallback">🎁</span><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.webp" alt="Finger Heart" onerror="this.remove()"><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp" alt="Heart" onerror="this.remove()"></div>
 <div class="qhead">Jawab angkanya di komentar buat masuk dan nambah bilah</div>
 <div id="grid"></div>
 <div id="feed"></div>
@@ -76,7 +88,8 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <script>
 'use strict';
 const arena=document.getElementById('arena'),feed=document.getElementById('feed'),grid=document.getElementById('grid'),
- dindingEl=document.getElementById('dinding'),juaraEl=document.getElementById('juara');
+ dindingEl=document.getElementById('dinding'),juaraEl=document.getElementById('juara'),
+ sisaEl=document.getElementById('hitungSisaSatu'),angkaSisaEl=sisaEl.querySelector('.angkaSisa');
 const WARNA_RING=['#8a93a8','#ffe08a','#ffb03a','#ff6b4a','#d09aff'];
 const PUTARAN=['.55s','.4s','.3s','.22s','.13s'];
 const GLOW=['rgba(160,175,200,','rgba(255,215,110,','rgba(255,170,60,','rgba(255,100,90,','rgba(190,100,255,'];
@@ -154,7 +167,9 @@ function buatBlade(p){
  bladeEls.set(p.n,b);
  return b;
 }
-function popDi(x,y,teks,warna){const p=document.createElement('div');p.className='pop';p.textContent=teks;
+function popDi(x,y,teks,warna,giftImg){const p=document.createElement('div');p.className='pop';
+ if(giftImg){const img=document.createElement('img');img.alt='';img.onerror=()=>img.remove();img.src=giftImg;p.appendChild(img);}
+ const sp=document.createElement('span');sp.textContent=teks;p.appendChild(sp);
  if(warna)p.style.color=warna;p.style.left=x+'%';p.style.top=(y-6)+'%';arena.appendChild(p);
  setTimeout(()=>p.remove(),1400);}
 
@@ -201,16 +216,19 @@ function terimaState(s){
   feedTerakhir=daftarFeed[0].id;
   for(const f of baru){
    if(f.jenis==='pop'){const b=bladeEls.get(f.player);const eks=f.teks.includes('eksekusi');
-    if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined);if(eks)bunyi('upgrade');}
+    if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined,f.giftImg);if(eks)bunyi('upgrade');}
    else{
-    if(['benar','masuk','gift','upgrade','eliminasi','gerbang','juara'].includes(f.jenis))bunyi(f.jenis);
+    if(['benar','masuk','gift','upgrade','eliminasi','gerbang','juara','sisa-satu'].includes(f.jenis))bunyi(f.jenis==='sisa-satu'?'gerbang':f.jenis);
     if(f.jenis==='benar'&&typeof f.soal==='number'&&soalEls[f.soal]){
      const el=soalEls[f.soal];el.classList.add('kena');setTimeout(()=>el.classList.remove('kena'),650);}
    }
   }
   feed.innerHTML='';
   for(const f of daftarFeed.slice(0,4)){if(f.jenis==='pop')continue;
-   const d=document.createElement('div');d.textContent=f.teks;feed.appendChild(d);}
+   const d=document.createElement('div');
+   if(f.giftImg){const img=document.createElement('img');img.className='giftFeed';img.alt='';
+    img.onerror=()=>img.remove();img.src=f.giftImg;d.appendChild(img);}
+   d.appendChild(document.createTextNode(f.teks));feed.appendChild(d);}
  }
 
  dindingEl.style.display=s.phase==='main'&&s.sudahMenyusut?'block':'none';
@@ -240,6 +258,17 @@ function bunyiHitungAkhir(){
  if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
 }
 setInterval(bunyiHitungAkhir,250);
+
+let sisaTerakhir=-1;
+function tampilHitungSisaSatu(){
+ const s=stateTerakhir;const hs=s&&s.hitungSisaSatu;
+ if(!s||s.phase!=='main'||!hs||!hs.aktif){sisaEl.style.display='none';sisaTerakhir=-1;return;}
+ const sisa=Math.max(0,Math.ceil((hs.berakhirPada-(Date.now()+selisihJam))/1000));
+ sisaEl.style.display='flex';
+ if(sisa!==sisaTerakhir){sisaTerakhir=sisa;angkaSisaEl.textContent=sisa;
+  angkaSisaEl.style.color=sisa<=3?'#ff5d73':'#fff';if(sisa>0)bunyi('hitung');}
+}
+setInterval(tampilHitungSisaSatu,100);
 
 function langkah(){
  const W=arena.clientWidth,H=arena.clientHeight;

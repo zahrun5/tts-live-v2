@@ -49,7 +49,7 @@ test('tangga damage dari jumlah bilah', () => {
   assert.equal(game._damageBilah(200), 5);
 });
 
-test('masuk 5 bilah, benar berikutnya +1, Rose +10, Heart +50', () => {
+test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)', () => {
   game.init();
   jawabBenar('Rara');
   assert.equal(pemain('Rara').bilah, 5);
@@ -57,12 +57,12 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +10, Heart +50', () => {
   assert.equal(pemain('Rara').bilah, 6);
   const r = game.handleGift({ sender: 'Rara', giftName: 'Rose', giftCoins: 1 });
   assert.equal(r.handled, true);
-  assert.equal(pemain('Rara').bilah, 16);
+  assert.equal(pemain('Rara').bilah, 11);
   game.handleGift({ sender: 'Rara', giftName: 'Heart', giftCoins: 5 });
-  assert.equal(pemain('Rara').bilah, 66);
+  assert.equal(pemain('Rara').bilah, 36);
   // Gift dari peserta baru: masuk 5 bilah lalu tambah gift-nya.
   game.handleGift({ sender: 'Baru', giftName: 'Rose', giftCoins: 1 });
-  assert.equal(pemain('Baru').bilah, 15);
+  assert.equal(pemain('Baru').bilah, 10);
   // 9 soal, jawaban semua beda.
   const jawaban = game.getAdminAnswers().items
     .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
@@ -76,7 +76,7 @@ test('gift raksasa dibatasi maks +100 bilah, semua gift sama', () => {
   // Lion 29999 koin: gain dibatasi maks +100 bilah.
   game.handleGift({ sender: 'Sultan', giftName: 'Lion', giftCoins: 29999 });
   assert.equal(pemain('Sultan').bilah, 5 + 100);
-  // Perfume/Cap/Doughnut tidak ada efek khusus lagi, cuma +10 per koin.
+  // Perfume/Cap/Doughnut tidak ada efek khusus lagi, cuma +5 per koin.
   jawabBenar('Biasa');
   game.handleGift({ sender: 'Biasa', giftName: 'Cap', giftCoins: 99 });
   assert.equal(pemain('Biasa').bilah, 5 + 100);
@@ -235,26 +235,87 @@ test('menit 10 tidak ada yang hidup: juara bilah terbanyak semua peserta', () =>
   assert.equal(s.juara, 'A');
 });
 
-test('peserta sendirian: menit 10 diperpanjang 5 menit, tidak hilang', () => {
+test('peserta sendirian: sebelum menit 5 menunggu, sesudah menyusut hitung mundur 10 detik lalu juara', () => {
   game.init();
+  const skor = [];
+  game.setBroadcaster(() => {}, () => {}, (player, points) => skor.push([player, points]));
   jawabBenar('MamangTest');
   const t0 = game.buildStatePayload().startedAt;
   assert.equal(game.buildStatePayload().faseRonde.menungguLawan, true);
-  game._cekRonde(t0 + 596000);
-  assert.equal(game.buildStatePayload().faseRonde.peringatanAkhir, false);
-  game._cekRonde(t0 + 600000);
+  // Sebelum arena menyusut tidak ada hitung mundur akhir.
+  game._cekRonde(t0 + 299000);
+  assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, false);
+  assert.equal(game.buildStatePayload().phase, 'main');
+  // Menit 5 arena menyusut, sisa 1 pemain: hitung mundur 10 detik mulai.
+  game._cekRonde(t0 + 300000);
   let s = game.buildStatePayload();
+  assert.equal(s.hitungSisaSatu.aktif, true);
+  assert.equal(s.hitungSisaSatu.pemain, 'MamangTest');
+  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 310000);
+  assert.ok(s.feed.some((f) => f.jenis === 'sisa-satu'));
+  // Belum habis: masih main, blade tidak hilang.
+  game._cekRonde(t0 + 309000);
+  s = game.buildStatePayload();
   assert.equal(s.phase, 'main');
-  assert.equal(s.juara, null);
   assert.equal(s.alive, 1);
-  assert.equal(s.endsAt, t0 + 900000);
-  jawabBenar('MamangTest');
-  assert.equal(pemain('MamangTest').bilah, 6);
-  jawabBenar('Lawan');
-  game._cekRonde(t0 + 900000);
+  // 10 detik habis tanpa yang gabung: ronde berakhir, dia juara + podium.
+  game._cekRonde(t0 + 310000);
   s = game.buildStatePayload();
   assert.equal(s.phase, 'podium');
-  assert.equal(s.juara, 'MamangTest'); // 6 bilah lawan 5
+  assert.equal(s.juara, 'MamangTest');
+  assert.equal(s.endReason, 'sisa-satu');
+  assert.deepEqual(s.podium.map((x) => x.player), ['MamangTest']);
+  assert.deepEqual(skor, [['MamangTest', 100]]);
+  game.init();
+});
+
+test('sisa 1 sesudah menyusut: ada yang gabung hitung mundur batal, tinggal 1 lagi mulai lagi', () => {
+  game.init();
+  jawabBenar('Veteran'); jawabBenar('Korban');
+  const map = game._pemainUntukTest();
+  map.get('Korban').bilah = 0;
+  game._cekKO(map.get('Korban'), map.get('Veteran'));
+  const t0 = game.buildStatePayload().startedAt;
+  // Sebelum menit 5 sisa 1 tidak memicu hitung mundur.
+  game._cekRonde(t0 + 120000);
+  assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, false);
+  game._cekRonde(t0 + 300000);
+  assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, true);
+  // Yang tereliminasi jawab lagi: tidak masuk, hitung mundur tidak batal.
+  jawabBenar('Korban');
+  assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, true);
+  // Peserta baru gabung lewat jawab benar: batal, ronde lanjut.
+  jawabBenar('Penolong');
+  let s = game.buildStatePayload();
+  assert.equal(s.hitungSisaSatu.aktif, false);
+  assert.equal(s.phase, 'main');
+  assert.equal(s.alive, 2);
+  assert.ok(s.feed.some((f) => f.teks.includes('Hitung mundur batal')));
+  // Penolong mati, tinggal 1 lagi: hitung mundur mulai lagi dari awal.
+  map.get('Penolong').bilah = 0;
+  game._cekKO(map.get('Penolong'), map.get('Veteran'));
+  game._cekRonde(t0 + 320000);
+  s = game.buildStatePayload();
+  assert.equal(s.hitungSisaSatu.aktif, true);
+  assert.equal(s.hitungSisaSatu.berakhirPada, t0 + 330000);
+  // Kali ini peserta baru gabung lewat gift: batal juga.
+  game.handleGift({ sender: 'PenyelamatGift', giftName: 'Rose', giftCoins: 1 });
+  s = game.buildStatePayload();
+  assert.equal(s.hitungSisaSatu.aktif, false);
+  assert.equal(s.alive, 2);
+  game.init();
+});
+
+test('gambar gift asli diteruskan ke pop dan feed, URL tidak aman dibuang', () => {
+  game.init();
+  jawabBenar('Rara');
+  const url = 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/rose~tplv-obj.webp';
+  game.handleGift({ sender: 'Rara', giftName: 'Rose', giftCoins: 1, giftPictureUrl: url });
+  const s = game.buildStatePayload();
+  assert.ok(s.feed.some((f) => f.jenis === 'pop' && f.giftImg === url));
+  assert.ok(s.feed.some((f) => f.jenis === 'gift' && f.giftImg === url));
+  game.handleGift({ sender: 'Rara', giftName: 'Rose', giftCoins: 1, giftPictureUrl: 'javascript:alert(1)' });
+  assert.ok(!game.buildStatePayload().feed.some((f) => f.giftImg && f.giftImg.startsWith('javascript:')));
 });
 
 test('tidak ada peserta sampai menit 10: ronde selesai kosong', () => {
@@ -291,6 +352,22 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(!html.includes('statusEl'));
   assert.ok(!html.includes('statusTick'));
   assert.ok(html.includes('+1 bilah'));
+  // Banner gift di BAWAH arena, DI ATAS soal-soal, gambar gift asli CDN
+  // TikTok (bukan aset unduhan) dengan fallback emoji.
+  const iArena = html.indexOf('id="arena"');
+  const iBanner = html.indexOf('id="bannerGift"');
+  const iGrid = html.indexOf('id="grid"');
+  assert.ok(iArena !== -1 && iBanner > iArena && iGrid > iBanner);
+  assert.ok(html.includes('1 koin = 5 Blade'));
+  assert.ok(html.includes('p16-webcast.tiktokcdn.com'));
+  assert.ok(html.includes('alt="Rose"'));
+  assert.ok(html.includes('alt="Finger Heart"'));
+  // Hitung mundur sisa-1 tampil besar di arena.
+  assert.ok(html.includes('id="hitungSisaSatu"'));
+  assert.ok(html.includes('Sisa 1 pemain!'));
+  assert.ok(html.includes('hitungSisaSatu'));
+  // Pop dan feed gift menampilkan gambar gift asli kalau ada.
+  assert.ok(html.includes('f.giftImg'));
   assert.ok(html.includes('JUARA BILAH TERBANYAK'));
   // Regresi pop-up juara hilang: variabel daftar feed tidak boleh menimpa
   // elemen #feed, kalau tidak feed.appendChild melempar TypeError dan

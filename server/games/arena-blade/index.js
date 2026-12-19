@@ -13,8 +13,8 @@
 // langsung paham:
 //   masuk jawab benar      : mulai 5 bilah
 //   jawab benar lagi       : +1 bilah
-//   gift                   : +10 bilah per koin (Rose 1 koin +10,
-//                            Heart 5 koin +50), semua gift sama,
+//   gift                   : +5 bilah per koin (Rose 1 koin +5,
+//                            Heart 5 koin +25), semua gift sama,
 //                            tidak ada efek khusus; gain dibatasi
 //                            maks +100 bilah per gift (usulan pus)
 //   damage tabrakan        : bertingkat dari jumlah bilah penyerang
@@ -31,10 +31,13 @@
 // adalah bilah terbanyak di antara peserta yang masih hidup. Kalau semua
 // mati sebelum menit 10, arena kosong menunggu pendatang baru; kalau di
 // menit 10 tidak ada yang hidup, juara bilah terbanyak dari semua peserta
-// ronde itu (usulan pus). Peserta sendirian sampai menit 10 tidak
-// dijuara-juarakan dan tidak dihilangkan: ronde diperpanjang 5 menit
-// lagi menunggu lawan (Paman pernah test komen sendirian, pergi ke
-// dapur, balik-balik usernya sudah hilang).
+// ronde itu (usulan pus). Sesudah arena menyusut (menit >= 5), kalau
+// pemain yang hidup tinggal 1, hitung mundur 10 detik tampil jelas di
+// arena: ada peserta baru yang gabung, hitung mundur batal dan ronde
+// lanjut; tidak ada yang gabung, ronde otomatis berakhir dan pemain
+// tunggal itu juara (aturan Paman 2026-12-19, menggantikan perpanjangan
+// menunggu lawan sesudah menit 5). Sebelum menit 5 peserta tunggal tetap
+// menunggu tanpa hitung mundur akhir.
 //
 // CATATAN KONTRAK (pola sama seperti Labirin):
 //  - handleAnswer() return { ok:false } untuk jawaban benar biasa, supaya
@@ -56,7 +59,8 @@ const PODIUM_MS = 10000;               // lama papan juara tampil
 const PODIUM_BROADCAST_MS = 500;       // selama podium state disiarkan ulang, jangan bergantung satu paket
 const BILAH_AWAL = 5;                  // masuk arena mulai 5 bilah
 const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
-const BILAH_PER_KOIN = 10;             // gift +10 bilah per koin
+const BILAH_PER_KOIN = 5;              // gift +5 bilah per koin (1 koin = 5 Blade)
+const SISA_SATU_MS = 10 * 1000;        // hitung mundur akhir saat sisa 1 pemain sesudah menyusut
 const MAKS_BILAH_GIFT = 100;           // batas gain per gift (usulan pus)
 const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
@@ -170,10 +174,10 @@ function buatPemain(nama, profileUrl) {
   };
 }
 
-function tambahBilah(p, jumlah, teksPop) {
+function tambahBilah(p, jumlah, teksPop, extraPop) {
   const damageSebelum = damageBilah(p.bilah);
   p.bilah += jumlah;
-  if (teksPop) catat('pop', teksPop, { player: p.nama });
+  if (teksPop) catat('pop', teksPop, { player: p.nama, ...(extraPop || {}) });
   if (damageBilah(p.bilah) > damageSebelum) {
     catat('upgrade', `${p.nama} damage naik jadi ${damageBilah(p.bilah)} (${p.bilah} bilah)!`, { player: p.nama });
   }
@@ -188,7 +192,7 @@ function newRound() {
   state = {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
-    sudahMenyusut: false, peringatanAkhir: false,
+    sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
     menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
@@ -200,6 +204,13 @@ function newRound() {
 // Peserta BARU pertama kali masuk ronde ini; penanda titik masuk (dan
 // tempat status menunggu lawan berubah jadi battle biasa).
 function catatPesertaBaru() {
+  // Peserta baru yang benar-benar masuk hidup membatalkan hitung mundur
+  // sisa-1 (yang tereliminasi tidak bisa masuk lagi, jadi tidak dihitung).
+  if (state.sisaSatu && hidup().length >= 2) {
+    state.sisaSatu = null;
+    catat('info', 'Ada yang gabung! Hitung mundur batal, battle lanjut!');
+    scheduleBroadcast();
+  }
   if (state.players.size === 2) {
     catat('info', 'Lawan datang! Battle beneran dimulai, juara bilah terbanyak di akhir ronde');
   }
@@ -233,6 +244,27 @@ function cekRonde(now) {
     const t = (now - state.menyusutPada) / 1000;
     state.menyempit = Math.min(22, t * 0.22);
   }
+  // Sisa 1 pemain sesudah arena menyusut: hitung mundur 10 detik yang
+  // tampil jelas di overlay. Ada peserta baru gabung -> batal (di
+  // catatPesertaBaru / di sini kalau hidup kembali >= 2). Habis tanpa
+  // yang gabung -> ronde berakhir, pemain tunggal juara.
+  if (state.sudahMenyusut && now < state.endsAt) {
+    const h = hidup();
+    if (h.length === 1 && !state.sisaSatu) {
+      state.sisaSatu = { pemain: h[0].nama, mulaiPada: now, berakhirPada: now + SISA_SATU_MS };
+      catat('sisa-satu', `Sisa 1 pemain! ${h[0].nama} sendirian, ronde berakhir dalam 10 detik kalau tidak ada yang gabung!`,
+        { player: h[0].nama });
+      scheduleBroadcast();
+    } else if (h.length !== 1 && state.sisaSatu) {
+      state.sisaSatu = null;
+      scheduleBroadcast();
+    }
+    if (state.sisaSatu && now >= state.sisaSatu.berakhirPada) {
+      state.sisaSatu = null;
+      selesaiRonde('sisa-satu');
+      return;
+    }
+  }
   // Peringatan 5 detik terakhir, hanya kalau ronde memang akan selesai
   // (peserta sendirian rondenya diperpanjang, bukan selesai).
   if (!state.peringatanAkhir && state.players.size !== 1
@@ -254,14 +286,17 @@ function akhiriRonde(now) {
     if (typeof requestCompletion === 'function') requestCompletion();
     return;
   }
-  if (state.players.size === 1) { perpanjangMenungguLawan(now); return; }
+  if (state.players.size === 1 && !state.sudahMenyusut) { perpanjangMenungguLawan(now); return; }
+  if (hidup().length === 1) { state.sisaSatu = null; selesaiRonde('sisa-satu'); return; }
   selesaiRonde('waktu');
 }
 
 function selesaiRonde(alasan) {
   if (!state || state.phase === 'podium' || state.phase === 'done') return;
-  // Juara/podium hanya kalau minimal 2 peserta pernah masuk ronde ini.
-  if (state.players.size < 2) return;
+  // Juara/podium minimal 2 peserta, kecuali akhir sisa-1 sesudah menyusut:
+  // pemain tunggal yang tidak ada yang menyusul dalam 10 detik adalah juara.
+  if (state.players.size < 2 && alasan !== 'sisa-satu') return;
+  if (state.players.size === 0) return;
   clearTimeout(faseTimer); faseTimer = null;
   state.phase = 'podium';
   state.endReason = alasan;
@@ -429,8 +464,10 @@ module.exports = {
 
   // Dipanggil giftTrigger (delegasi, bukan mapping biasa) saat gift masuk
   // dan game ini aktif. Return { handled, action, message }.
-  // Semua gift sama: +10 bilah per koin, dibatasi maks +100 bilah.
-  handleGift({ sender, giftName, giftCoins, profileUrl }) {
+  // Semua gift sama: +5 bilah per koin, dibatasi maks +100 bilah.
+  // giftPictureUrl: gambar gift asli dari CDN TikTok (event gift),
+  // diteruskan ke pop + feed overlay; hanya https yang diterima.
+  handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl }) {
     const nama = sender ? String(sender) : '';
     if (!nama || !state || state.phase === 'podium' || state.phase === 'done') {
       return { handled: false, reason: 'arena-tidak-jalan' };
@@ -452,9 +489,13 @@ module.exports = {
 
     const koin = Math.max(0, Number(giftCoins) || 0);
     const gain = Math.min(koin * BILAH_PER_KOIN, MAKS_BILAH_GIFT);
-    tambahBilah(p, gain, `+${gain} bilah`);
+    const giftImg = (typeof giftPictureUrl === 'string'
+      && /^https:\/\//i.test(giftPictureUrl) && giftPictureUrl.length <= 2048
+      && !/["'<>`\s\\]/.test(giftPictureUrl)) ? giftPictureUrl : '';
+    const extraGift = giftImg ? { giftImg, giftName: String(giftName || '') } : {};
+    tambahBilah(p, gain, `+${gain} bilah`, extraGift);
     const pesan = `${nama} gift ${giftName} (${koin} koin) +${gain} bilah`;
-    catat('gift', pesan, { player: nama });
+    catat('gift', pesan, { player: nama, ...extraGift });
     scheduleBroadcast();
     return { handled: true, action: 'arena_gift', message: pesan };
   },
@@ -487,9 +528,14 @@ module.exports = {
         sudahMenyusut: state.sudahMenyusut,
         bisaMasuk: state.phase === 'main',
         menungguLawan: state.phase === 'main' && state.players.size === 1,
+        sisaSatu: !!state.sisaSatu,
         peringatanAkhir: state.peringatanAkhir
       },
       serverTime: now,
+      hitungSisaSatu: state.sisaSatu ? {
+        aktif: true, pemain: namaPendek(state.sisaSatu.pemain),
+        mulaiPada: state.sisaSatu.mulaiPada, berakhirPada: state.sisaSatu.berakhirPada
+      } : { aktif: false },
       menyempit: Math.round(state.menyempit * 10) / 10,
       sudahMenyusut: state.sudahMenyusut,
       menyusutPada: state.menyusutPada,
