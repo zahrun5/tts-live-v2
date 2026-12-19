@@ -368,13 +368,62 @@ test('gambar gift asli diteruskan ke pop dan feed, URL tidak aman dibuang', () =
   assert.ok(!game.buildStatePayload().feed.some((f) => f.giftImg && f.giftImg.startsWith('javascript:')));
 });
 
-test('tidak ada peserta sampai menit 3: ronde selesai kosong', () => {
+test('kosong: ronde menunggu, jam tidak jalan dan arena tidak menyusut', () => {
   game.init();
-  const t0 = game.buildStatePayload().startedAt;
-  game._cekRonde(t0 + 180000);
-  const s = game.buildStatePayload();
-  assert.equal(s.phase, 'done');
-  assert.equal(s.endReason, 'kosong');
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'menunggu');
+  assert.equal(s.startedAt, null);
+  assert.equal(s.endsAt, null);
+  assert.equal(s.menyusutPada, null);
+  assert.equal(s.faseRonde.menungguPemain, true);
+  assert.equal(s.faseRonde.bisaMasuk, true);
+  assert.equal(s.soal.length, 12, 'soal tetap tampil saat menunggu');
+  // Simulasi 2 menit berlalu (bahkan jauh lewat 3 menit): tetap
+  // menunggu, tidak menyusut, tidak selesai, tidak ada siklus scene.
+  const sekarang = Date.now();
+  game._cekRonde(sekarang + 120000);
+  game._cekRonde(sekarang + 600000);
+  s = game.buildStatePayload();
+  assert.equal(s.phase, 'menunggu');
+  assert.equal(s.sudahMenyusut, false);
+  assert.equal(s.menyempit, 0);
+  assert.equal(s.endsAt, null);
+  assert.equal(game.isComplete(), false);
+  // Overlay menampilkan keadaan menunggu yang jelas.
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('id="menungguPemain"'), 'panel menunggu ada di arena');
+  assert.ok(html.includes('Menunggu pemain'), 'tulisan menunggu pemain');
+  assert.ok(html.includes("s.phase==='menunggu'"), 'overlay mengikuti fase menunggu');
+});
+
+test('pemain pertama masuk memulai ronde: jam 3 menit dari awal', () => {
+  game.init();
+  const sebelum = Date.now();
+  jawabBenar('Pertama');
+  let s = game.buildStatePayload();
+  assert.equal(s.phase, 'main');
+  assert.ok(s.startedAt >= sebelum && s.startedAt <= Date.now());
+  assert.equal(s.endsAt, s.startedAt + 180000);
+  assert.equal(s.menyusutPada, s.startedAt + 60000);
+  assert.equal(s.faseRonde.menungguPemain, false);
+  assert.equal(pemain('Pertama').bilah, 5);
+  // Ronde normal: menyusut menit 1-3, sisa satu berlaku sesudahnya.
+  game._cekRonde(s.startedAt + 59000);
+  assert.equal(game.buildStatePayload().menyempit, 0);
+  game._cekRonde(s.startedAt + 120000);
+  s = game.buildStatePayload();
+  assert.equal(s.menyempit, 17.5);
+  assert.equal(s.hitungSisaSatu.aktif, true, 'sisa satu tetap berlaku');
+  game.init();
+  // Lewat gift juga memulai ronde.
+  const r = game.handleGift({ sender: 'GiftPertama', giftName: 'Rose', giftCoins: 1 });
+  assert.equal(r.handled, true);
+  s = game.buildStatePayload();
+  assert.equal(s.phase, 'main');
+  assert.equal(s.endsAt, s.startedAt + 180000);
+  assert.equal(pemain('GiftPertama').bilah, 15);
+  game.init();
 });
 
 test('state dan overlay tidak ada HP/poin/tukar lagi', () => {

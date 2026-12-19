@@ -37,7 +37,11 @@
 //                            gift sesudah mati = hidup lagi 5 bilah +
 //                            bilah gift, sama persis pendatang baru
 // Ronde total 3 menit, masuk KAPAN SAJA selama ronde (keputusan Paman
-// 2026-12-19 saat live). Menit 0-1 arena ukuran penuh; menit 1-3 arena
+// 2026-12-19 saat live). Selama belum ada pemain yang masuk, ronde
+// MENUNGGU: jam tidak jalan, arena ukuran penuh dan tidak menyusut,
+// soal tetap tampil dan bisa dijawab. Pemain pertama yang masuk
+// (jawab benar atau gift) memulai jam 3 menit dari awal. Menit 0-1
+// arena ukuran penuh; menit 1-3 arena
 // menyusut terus sampai kecil banget (sisa lebar main 30% lebar awal,
 // tidak berhenti di tengah) supaya bentrok makin sering, tanpa pengali
 // damage. Di menit 3 juara adalah bilah terbanyak di antara peserta
@@ -300,10 +304,12 @@ function newRound() {
   round += 1;
   const soal = [];
   for (let i = 0; i < 12; i++) soal.push(buatSoal(soal.map((s) => s.jw)));
-  const now = Date.now();
   state = {
-    phase: 'main', round, soal, players: new Map(), feed: [],
-    startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
+    // Menunggu pemain pertama: jam ronde belum jalan, arena tidak
+    // menyusut sendiri. startedAt/endsAt/menyusutPada baru diisi saat
+    // pemain pertama masuk (mulaiRonde).
+    phase: 'menunggu', round, soal, players: new Map(), feed: [],
+    startedAt: null, endsAt: null, menyusutPada: null,
     sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
     menyempit: 0, bentrokSeq: 0, juara: null, juaraImg: '', podium: [], endReason: null,
     tema: (round - 1) % JUMLAH_TEMA,
@@ -312,15 +318,32 @@ function newRound() {
     pola: (round - 1) % JUMLAH_POLA,
     pengaliAktual: pengaliCepat(0)
   };
-  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 3 menit');
-  faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
+  catat('info', 'Menunggu pemain… jawab soal buat masuk arena');
   tickTimer = unref(setInterval(tick, TICK_MS));
+  scheduleBroadcast();
+}
+
+// Pemain pertama masuk: jam ronde 3 menit mulai dari awal sekarang.
+// Overlay melihat phase berubah menunggu -> main dan menampilkan scene
+// mulai ronde 3-2-1. Dipanggil dari jalur masuk jawab benar dan gift.
+function mulaiRonde() {
+  if (!state || state.phase !== 'menunggu') return;
+  const now = Date.now();
+  state.phase = 'main';
+  state.startedAt = now;
+  state.endsAt = now + RONDE_MS;
+  state.menyusutPada = now + MENYUSUT_MS;
+  clearTimeout(faseTimer);
+  faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
+  catat('info', 'Ronde dimulai! Jawab soal buat ikut, bisa masuk kapan saja, ronde 3 menit');
   scheduleBroadcast();
 }
 
 // Peserta BARU pertama kali masuk ronde ini; penanda titik masuk (dan
 // tempat status menunggu lawan berubah jadi battle biasa).
 function catatPesertaBaru(baru = true) {
+  // Pemain pertama yang masuk memulai jam ronde.
+  if (state.phase === 'menunggu') mulaiRonde();
   // Yang benar-benar masuk hidup membatalkan hitung mundur sisa-1,
   // termasuk pemain mati yang hidup lagi.
   if (state.sisaSatu && hidup().length >= 2) {
@@ -399,7 +422,7 @@ function cekRonde(now) {
 function akhiriRonde(now) {
   if (!state || state.phase !== 'main') return;
   if (state.players.size === 0) {
-    // Tidak ada yang masuk: ronde selesai, rotasi lanjut ke game lain.
+    // Tidak tercapai dari menunggu (jam belum jalan), jaga-jaga saja.
     state.phase = 'done';
     state.endReason = 'kosong';
     scheduleBroadcast();
@@ -663,7 +686,8 @@ module.exports = {
         durasiDetik: RONDE_MS / 1000,
         menyusutPada: state.menyusutPada,
         sudahMenyusut: state.sudahMenyusut,
-        bisaMasuk: state.phase === 'main',
+        bisaMasuk: state.phase === 'main' || state.phase === 'menunggu',
+        menungguPemain: state.phase === 'menunggu',
         menungguLawan: state.phase === 'main' && state.players.size === 1,
         sisaSatu: !!state.sisaSatu,
         peringatanAkhir: state.peringatanAkhir
