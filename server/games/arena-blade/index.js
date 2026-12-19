@@ -13,10 +13,10 @@
 // langsung paham:
 //   masuk jawab benar      : mulai 5 bilah
 //   jawab benar lagi       : +1 bilah
-//   gift                   : +5 bilah per koin (Rose 1 koin +5,
-//                            Heart 5 koin +25), semua gift sama,
+//   gift                   : +10 bilah per koin (Rose 1 koin +10,
+//                            Heart 5 koin +50), semua gift sama,
 //                            tidak ada efek khusus; gain dibatasi
-//                            setara maks 99 koin per gift (usulan pus)
+//                            maks +100 bilah per gift (usulan pus)
 //   damage tabrakan        : bertingkat dari jumlah bilah penyerang
 //                            1-4 bilah damage 1, 5-9 damage 2,
 //                            10-19 damage 3, 20-34 damage 4,
@@ -55,8 +55,8 @@ const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir rond
 const PODIUM_MS = 8000;                // lama papan juara tampil
 const BILAH_AWAL = 5;                  // masuk arena mulai 5 bilah
 const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
-const BILAH_PER_KOIN = 5;              // gift +5 bilah per koin
-const MAKS_KOIN_GIFT = 99;             // batas gain per gift (usulan pus)
+const BILAH_PER_KOIN = 10;             // gift +10 bilah per koin
+const MAKS_BILAH_GIFT = 100;           // batas gain per gift (usulan pus)
 const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
@@ -418,7 +418,7 @@ module.exports = {
 
   // Dipanggil giftTrigger (delegasi, bukan mapping biasa) saat gift masuk
   // dan game ini aktif. Return { handled, action, message }.
-  // Semua gift sama: +5 bilah per koin, dibatasi setara maks 99 koin.
+  // Semua gift sama: +10 bilah per koin, dibatasi maks +100 bilah.
   handleGift({ sender, giftName, giftCoins, profileUrl }) {
     const nama = sender ? String(sender) : '';
     if (!nama || !state || state.phase === 'podium' || state.phase === 'done') {
@@ -440,7 +440,7 @@ module.exports = {
     if (profileUrl && !p.profileUrl) p.profileUrl = profileUrl;
 
     const koin = Math.max(0, Number(giftCoins) || 0);
-    const gain = Math.min(koin, MAKS_KOIN_GIFT) * BILAH_PER_KOIN;
+    const gain = Math.min(koin * BILAH_PER_KOIN, MAKS_BILAH_GIFT);
     tambahBilah(p, gain, `+${gain} bilah`);
     const pesan = `${nama} gift ${giftName} (${koin} koin) +${gain} bilah`;
     catat('gift', pesan, { player: nama });

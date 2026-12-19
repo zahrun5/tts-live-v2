@@ -14,8 +14,7 @@
 body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff;display:flex;justify-content:center;overflow:hidden}
 .wrap{width:min(520px,100vw);height:100dvh;padding:10px 12px;background:radial-gradient(120% 60% at 50% 0%,#1d2650 0%,#0b0e1a 60%);display:flex;flex-direction:column}
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
-#status{text-align:center;font-size:14px;font-weight:800;color:#ffd166;margin:2px 0 7px;min-height:20px;text-shadow:0 1px 3px #000}
-#arena{position:relative;height:42dvh;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
+#arena{position:relative;height:47dvh;margin-top:8px;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
 .blade{position:absolute;left:0;top:0;text-align:center;will-change:transform;z-index:3}
 .ring{position:absolute;left:50%;top:0;transform:translateX(-50%);animation:spin .45s linear infinite;pointer-events:none;will-change:transform}
 .ring svg{display:block;width:100%;height:100%;overflow:visible}
@@ -27,8 +26,6 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 .t2{background:radial-gradient(circle,#ffb03a,#e85d04)}
 .t3{background:radial-gradient(circle,#ff7b7b,#c9184a)}
 .t4{background:radial-gradient(circle,#c77dff,#5a189a)}
-#aturan{text-align:center;font-size:13.5px;font-weight:800;color:#eef1ff;margin:0 0 7px;line-height:1.35;text-shadow:0 1px 3px #000}
-#aturan b{color:#ffd166}
 .nama{font-size:11px;font-weight:700;margin-top:2px;text-shadow:0 1px 3px #000;white-space:nowrap}
 .pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
@@ -57,8 +54,6 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <body>
 <div class="wrap">
 <h1>⚔️ Arena Blade Matematika</h1>
-<div id="status">Menunggu arena...</div>
-<div id="aturan">Jawab benar <b>+1 bilah</b> · Rose <b>+5 bilah</b> · tabrakan mengurangi bilah · bilah habis mati · bilah terbanyak juara</div>
 <div id="arena">
  <div id="dinding"></div>
 
@@ -78,7 +73,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <script>
 'use strict';
 const arena=document.getElementById('arena'),feed=document.getElementById('feed'),grid=document.getElementById('grid'),
- statusEl=document.getElementById('status'),dindingEl=document.getElementById('dinding'),juaraEl=document.getElementById('juara');
+ dindingEl=document.getElementById('dinding'),juaraEl=document.getElementById('juara');
 const WARNA_RING=['#8a93a8','#ffe08a','#ffb03a','#ff6b4a','#d09aff'];
 const PUTARAN=['.55s','.4s','.3s','.22s','.13s'];
 const GLOW=['rgba(160,175,200,','rgba(255,215,110,','rgba(255,170,60,','rgba(255,100,90,','rgba(190,100,255,'];
@@ -232,30 +227,13 @@ function terimaState(s){
  }else juaraEl.style.display='none';
 }
 
-function statusTick(){
- const s=stateTerakhir;if(!s)return;
+function bunyiHitungAkhir(){
+ const s=stateTerakhir;if(!s||s.phase!=='main')return;
+ const fr=s.faseRonde||{};if(!fr.peringatanAkhir)return;
  const sisa=Math.max(0,Math.round((s.endsAt-(Date.now()+selisihJam))/1000));
- const mmss=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');
- if(s.phase==='main'){
-  const fr=s.faseRonde||{};
-  if(fr.peringatanAkhir){
-   statusEl.textContent='⚠️ Ronde selesai dalam '+sisa+' detik · juara bilah terbanyak yang masih hidup!';
-   if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
-  }else if(fr.menungguLawan){
-   statusEl.textContent='⏳ Menunggu lawan · baru 1 peserta · jawab benar buat ikut battle! · ronde '+mmss(sisa);
-  }else if((s.alive||0)===0&&(s.totalPlayers||0)>0){
-   statusEl.textContent='⚔️ Arena kosong, semua tereliminasi · penonton baru masih bisa masuk, jawab benar! · ronde '+mmss(sisa);
-  }else if(fr.sudahMenyusut){
-   statusEl.textContent='⚔️ Arena menyusut · '+(s.alive||0)+' blade hidup · penonton baru masih bisa masuk! · ronde '+mmss(sisa);
-  }else{
-   const susut=Math.max(0,Math.round(((fr.menyusutPada||s.endsAt)-(Date.now()+selisihJam))/1000));
-   statusEl.textContent='⚔️ Battle jalan · '+(s.alive||0)+' blade hidup · penonton baru bisa masuk kapan saja! · ronde '+mmss(sisa)+' · menyusut dalam '+mmss(susut);
-  }
- }else if(s.phase==='podium'){
-  statusEl.textContent='👑 Ronde selesai, juara bilah terbanyak';
- }
+ if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
 }
-setInterval(statusTick,250);
+setInterval(bunyiHitungAkhir,250);
 
 function langkah(){
  const W=arena.clientWidth,H=arena.clientHeight;

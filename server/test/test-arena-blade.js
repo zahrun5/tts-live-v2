@@ -49,7 +49,7 @@ test('tangga damage dari jumlah bilah', () => {
   assert.equal(game._damageBilah(200), 5);
 });
 
-test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25', () => {
+test('masuk 5 bilah, benar berikutnya +1, Rose +10, Heart +50', () => {
   game.init();
   jawabBenar('Rara');
   assert.equal(pemain('Rara').bilah, 5);
@@ -57,12 +57,12 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25', () => {
   assert.equal(pemain('Rara').bilah, 6);
   const r = game.handleGift({ sender: 'Rara', giftName: 'Rose', giftCoins: 1 });
   assert.equal(r.handled, true);
-  assert.equal(pemain('Rara').bilah, 11);
+  assert.equal(pemain('Rara').bilah, 16);
   game.handleGift({ sender: 'Rara', giftName: 'Heart', giftCoins: 5 });
-  assert.equal(pemain('Rara').bilah, 36);
+  assert.equal(pemain('Rara').bilah, 66);
   // Gift dari peserta baru: masuk 5 bilah lalu tambah gift-nya.
   game.handleGift({ sender: 'Baru', giftName: 'Rose', giftCoins: 1 });
-  assert.equal(pemain('Baru').bilah, 10);
+  assert.equal(pemain('Baru').bilah, 15);
   // 9 soal, jawaban semua beda.
   const jawaban = game.getAdminAnswers().items
     .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
@@ -70,16 +70,16 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25', () => {
   assert.equal(new Set(jawaban).size, 9);
 });
 
-test('gift raksasa dibatasi setara 99 koin, semua gift sama', () => {
+test('gift raksasa dibatasi maks +100 bilah, semua gift sama', () => {
   game.init();
   jawabBenar('Sultan');
-  // Lion 29999 koin: gain dibatasi 99 x 5 = 495 bilah.
+  // Lion 29999 koin: gain dibatasi maks +100 bilah.
   game.handleGift({ sender: 'Sultan', giftName: 'Lion', giftCoins: 29999 });
-  assert.equal(pemain('Sultan').bilah, 5 + 495);
-  // Perfume/Cap/Doughnut tidak ada efek khusus lagi, cuma +5 per koin.
+  assert.equal(pemain('Sultan').bilah, 5 + 100);
+  // Perfume/Cap/Doughnut tidak ada efek khusus lagi, cuma +10 per koin.
   jawabBenar('Biasa');
   game.handleGift({ sender: 'Biasa', giftName: 'Cap', giftCoins: 99 });
-  assert.equal(pemain('Biasa').bilah, 5 + 495);
+  assert.equal(pemain('Biasa').bilah, 5 + 100);
   assert.equal(pemain('Biasa').mati, false);
 });
 
@@ -284,11 +284,13 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(!html.includes('Efek Gift'));
   assert.ok(!html.includes('p.hp'));
   assert.ok(!html.includes('p.poin'));
-  assert.ok(html.includes('Jawab benar'));
+  // Di atas arena hanya judul, tanpa keterangan status/aturan.
+  assert.ok(html.includes('<h1>⚔️ Arena Blade Matematika</h1>'));
+  assert.ok(!html.includes('id="status"'));
+  assert.ok(!html.includes('id="aturan"'));
+  assert.ok(!html.includes('statusEl'));
+  assert.ok(!html.includes('statusTick'));
   assert.ok(html.includes('+1 bilah'));
-  assert.ok(html.includes('Rose'));
-  assert.ok(html.includes('+5 bilah'));
-  assert.ok(html.includes('bilah habis mati'));
   assert.ok(html.includes('JUARA BILAH TERBANYAK'));
 });
 
