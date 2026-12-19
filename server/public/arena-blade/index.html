@@ -289,6 +289,45 @@ socket.on('leaderboard:update',(list)=>{
   const sc=document.createElement('span');sc.className='lb-score';sc.textContent=r.score;
   row.append(rk,nm,sc);lb.appendChild(row);});
 });
+
+// ===== Nahan layar HP biar gak mati sendiri, kayak game lain =====
+let wakeLock=null,noSleepStarted=false;
+function startNoSleepFallback(){
+ if(noSleepStarted)return;
+ noSleepStarted=true;
+ try{
+  const canvas=document.createElement('canvas');
+  canvas.width=2;canvas.height=2;
+  canvas.getContext('2d').fillRect(0,0,2,2);
+  const video=document.createElement('video');
+  video.muted=true;
+  video.setAttribute('muted','');
+  video.setAttribute('playsinline','');
+  video.setAttribute('autoplay','');
+  video.style.cssText='position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0.01;pointer-events:none;';
+  video.srcObject=canvas.captureStream(1);
+  document.body.appendChild(video);
+  video.play().catch(()=>{});
+ }catch(e){console.error('Fallback nahan layar gagal:',e.message);}
+}
+async function requestWakeLock(){
+ if('wakeLock' in navigator){
+  try{
+   wakeLock=await navigator.wakeLock.request('screen');
+   wakeLock.addEventListener('release',()=>{wakeLock=null;});
+   return;
+  }catch(e){console.error('Wake Lock API gagal, pakai fallback:',e.message);}
+ }
+ startNoSleepFallback();
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&wakeLock===null)requestWakeLock();
+});
+requestWakeLock();
+document.body.addEventListener('click',function tahanLayar(){
+ requestWakeLock();
+ document.body.removeEventListener('click',tahanLayar);
+},{once:true});
 </script>
 </body>
 </html>

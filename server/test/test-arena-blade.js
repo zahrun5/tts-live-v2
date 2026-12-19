@@ -371,6 +371,10 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   // Pop dan feed gift menampilkan gambar gift asli kalau ada.
   assert.ok(html.includes('f.giftImg'));
   assert.ok(html.includes('JUARA BILAH TERBANYAK'));
+  // Layar HP ditahan biar tidak mati sendiri, sama kayak game lain.
+  assert.ok(html.includes('navigator.wakeLock.request'));
+  assert.ok(html.includes('startNoSleepFallback'));
+  assert.ok(html.includes('visibilitychange'));
   // Regresi pop-up juara hilang: variabel daftar feed tidak boleh menimpa
   // elemen #feed, kalau tidak feed.appendChild melempar TypeError dan
   // render berhenti sebelum pop-up juara digambar.
