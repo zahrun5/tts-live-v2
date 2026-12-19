@@ -187,3 +187,15 @@ test('battle jalan penuh selama fase masuk: gift, KO, dan masuk lagi', () => {
   assert.equal(d.hp, 50);
   assert.equal(game.buildStatePayload().phase, 'masuk');
 });
+
+test('kecepatan adaptif: sepi lebih cepat, ramai normal', () => {
+  // Tangga pengali menurut jumlah peserta hidup.
+  assert.equal(game._pengaliCepat(1), 1.5);
+  assert.equal(game._pengaliCepat(4), 1.5);
+  assert.equal(game._pengaliCepat(5), 1.3);
+  assert.equal(game._pengaliCepat(8), 1.3);
+  assert.equal(game._pengaliCepat(9), 1.15);
+  assert.equal(game._pengaliCepat(12), 1.15);
+  assert.equal(game._pengaliCepat(13), 1);
+  assert.equal(game._pengaliCepat(40), 1);
+});

@@ -70,6 +70,17 @@ function ukuran(p, jumlahHidup) {
 }
 const radiusSatuan = (p, jumlahHidup) => (ukuran(p, jumlahHidup) * 1.6) / 2 / 4.8;
 
+// Kecepatan gerak adaptif: pas peserta sedikit blade bergerak lebih cepat
+// supaya gampang ketemu dan kena, pas ramai kembali normal biar tidak
+// terlalu rusuh. Pengali diterapkan di tick saja, vx/vy dasar peserta
+// tidak diubah permanen, dan menumpuk dengan turbo seperti biasa.
+function pengaliCepat(jumlahHidup) {
+  if (jumlahHidup <= 4) return 1.5;
+  if (jumlahHidup <= 8) return 1.3;
+  if (jumlahHidup <= 12) return 1.15;
+  return 1;
+}
+
 // ---------- soal matematika ----------
 function buatSoal(terpakai) {
   let t; let jw; let tries = 0;
@@ -330,8 +341,9 @@ function tick() {
   const sx = state.menyempit;
   const sy = state.menyempit * 0.72;
 
+  const pengali = pengaliCepat(h.length);
   for (const p of h) {
-    const sp = now < p.turboUntil ? 1.7 : 1;
+    const sp = (now < p.turboUntil ? 1.7 : 1) * pengali;
     p.x += p.vx * sp * dt;
     p.y += p.vy * sp * dt;
     const r = radiusSatuan(p, h.length);
@@ -603,5 +615,6 @@ module.exports = {
   // dipakai test
   _tutupGerbang: tutupGerbang,
   _cekGerbang: cekGerbang,
-  _tierPoin: tierPoin
+  _tierPoin: tierPoin,
+  _pengaliCepat: pengaliCepat
 };
