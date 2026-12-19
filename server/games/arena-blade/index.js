@@ -26,8 +26,12 @@
 //                            dengan ada yang mati). Tabrakan dua-duanya
 //                            kena damage lawan bersamaan.
 //   bonus eksekusi         : +3 bilah per korban yang mati olehmu
-//   bilah habis (<= 0)     : mati, keluar ronde, tidak bisa masuk lagi
-//                            ronde yang sama
+//   bilah habis (<= 0)     : mati, tapi BISA HIDUP LAGI di ronde yang
+//                            sama (keputusan Paman 2026-12-19): jawab
+//                            benar pertama sesudah mati = hidup lagi
+//                            mulai 5 bilah seperti pendatang baru;
+//                            gift sesudah mati = hidup lagi 5 bilah +
+//                            bilah gift, sama persis pendatang baru
 // Ronde total 10 menit, masuk KAPAN SAJA selama ronde. Menit 0-5 arena
 // ukuran penuh; di menit 5 arena mulai menyusut (100 detik sampai penuh)
 // supaya bentrok makin sering, tanpa pengali damage. Di menit 10 juara
@@ -164,18 +168,6 @@ function catat(jenis, teks, extra) {
   if (state.feed.length > 6) state.feed.length = 6;
 }
 
-// Info berulang (mis. gift/jawaban dari yang sudah tereliminasi, yang saat
-// live ramai bisa datang puluhan kali) cukup dicatat sekali per pemain
-// per 5 detik. Tanpa ini feed berganti terus dan overlay menggambar ulang
-// feed + menerima broadcast hanya untuk kalimat yang sama.
-function catatInfoSekali(kunci, teks, extra) {
-  const now = Date.now();
-  if (!state.infoTerakhir) state.infoTerakhir = new Map();
-  if (now - (state.infoTerakhir.get(kunci) || 0) < 5000) return;
-  state.infoTerakhir.set(kunci, now);
-  catat('info', teks, extra);
-}
-
 function posisiSpawn() {
   // Titik paling kosong dari beberapa kandidat, biar pendatang baru tidak
   // langsung menempel blade veteran.
@@ -200,6 +192,14 @@ function buatPemain(nama, profileUrl) {
     x: pos.x, y: pos.y, vx: Math.cos(sudut) * cepat, vy: Math.sin(sudut) * cepat,
     cdUntil: 0, mati: false, joinedAt: Date.now()
   };
+}
+
+// Hidup lagi sesudah mati: persis pendatang baru (posisi spawn baru,
+// kecepatan baru, bilah mulai BILAH_AWAL), foto profil tetap.
+function hidupLagi(p, profileUrl) {
+  const segar = buatPemain(p.nama, profileUrl || p.profileUrl);
+  Object.assign(p, segar);
+  return p;
 }
 
 function tambahBilah(p, jumlah, teksPop, extraPop) {
@@ -238,7 +238,7 @@ function newRound() {
   state = {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
-    sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null, infoTerakhir: new Map(),
+    sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
     menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null,
     pengaliAktual: pengaliCepat(0)
   };
@@ -250,15 +250,15 @@ function newRound() {
 
 // Peserta BARU pertama kali masuk ronde ini; penanda titik masuk (dan
 // tempat status menunggu lawan berubah jadi battle biasa).
-function catatPesertaBaru() {
-  // Peserta baru yang benar-benar masuk hidup membatalkan hitung mundur
-  // sisa-1 (yang tereliminasi tidak bisa masuk lagi, jadi tidak dihitung).
+function catatPesertaBaru(baru = true) {
+  // Yang benar-benar masuk hidup membatalkan hitung mundur sisa-1,
+  // termasuk pemain mati yang hidup lagi.
   if (state.sisaSatu && hidup().length >= 2) {
     state.sisaSatu = null;
     catat('info', 'Ada yang gabung! Hitung mundur batal, battle lanjut!');
     scheduleBroadcast();
   }
-  if (state.players.size === 2) {
+  if (baru && state.players.size === 2) {
     catat('info', 'Lawan datang! Battle beneran dimulai, juara bilah terbanyak di akhir ronde');
   }
 }
@@ -394,7 +394,7 @@ function cekKO(p, oleh) {
     bonusTeks = ` ${oleh.nama} +${BONUS_EKSEKUSI} bilah bonus eksekusi!`;
   }
   catat('eliminasi',
-    `${p.nama} bilahnya habis, tereliminasi${oleh ? ` oleh ${oleh.nama}` : ''}!${bonusTeks} Sisa ${hidup().length} blade hidup`,
+    `${p.nama} bilahnya habis, mati${oleh ? ` oleh ${oleh.nama}` : ''}!${bonusTeks} Sisa ${hidup().length} blade hidup`,
     { player: p.nama });
   scheduleBroadcast();
 }
@@ -495,14 +495,6 @@ module.exports = {
     const idx = state.soal.findIndex((s) => s.jw === arenaAnswer);
     if (idx === -1) return { ok: false, msg: 'Jawaban tidak ada di kotak' };
 
-    // Yang tereliminasi keluar ronde ini dan tidak bisa masuk lagi;
-    // pendatang baru bisa masuk kapan saja selama ronde.
-    if (p && p.mati) {
-      catatInfoSekali('eliminasi:' + nama, `${nama} sudah tereliminasi ronde ini, tunggu ronde berikutnya ya`, { player: nama });
-      scheduleBroadcast();
-      return { ok: false, msg: 'Sudah tereliminasi ronde ini' };
-    }
-
     const soalTerjawab = state.soal[idx];
     state.soal[idx] = buatSoal(state.soal.filter((_, i) => i !== idx).map((s) => s.jw));
 
@@ -512,6 +504,10 @@ module.exports = {
       state.players.set(nama, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena! ${BILAH_AWAL} bilah`, { player: nama });
+    } else if (p.mati) {
+      hidupLagi(p, profileUrl);
+      catatPesertaBaru(false);
+      catat('masuk', `${nama} hidup lagi! ${BILAH_AWAL} bilah`, { player: nama });
     } else {
       tambahBilah(p, BILAH_BENAR, `+${BILAH_BENAR} bilah`);
       catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar! +1 bilah`, { player: nama, soal: idx });
@@ -532,9 +528,9 @@ module.exports = {
     }
     let p = state.players.get(nama);
     if (p && p.mati) {
-      catatInfoSekali('eliminasi:' + nama, `${nama} sudah tereliminasi ronde ini, gift-nya tunggu ronde berikutnya ya`, { player: nama });
-      scheduleBroadcast();
-      return { handled: true, action: 'arena_tereliminasi', message: 'Sudah tereliminasi ronde ini, tunggu ronde berikutnya' };
+      hidupLagi(p, profileUrl);
+      catatPesertaBaru(false);
+      catat('masuk', `${nama} hidup lagi lewat gift! ${BILAH_AWAL} bilah`, { player: nama });
     }
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { handled: false, reason: 'arena-penuh' };

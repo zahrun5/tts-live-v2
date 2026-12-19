@@ -139,14 +139,24 @@ test('tabrakan 3 lawan 12: yang kecil mati, pengeksekusi +3 bilah bonus', async 
   const s = game.buildStatePayload();
   assert.ok(s.feed.some((f) => f.teks.includes('bonus eksekusi')));
   assert.ok(s.feed.some((f) => f.jenis === 'pop' && f.teks.includes('eksekusi')));
-  // Tereliminasi jawab benar / kirim gift: tidak masuk lagi.
+  // Mati bisa hidup lagi: jawab benar pertama = mulai 5 bilah lagi,
+  // jawab benar berikutnya +1 seperti biasa.
   jawabBenar('Kecil');
+  assert.equal(pemain('Kecil').mati, false);
+  assert.equal(pemain('Kecil').bilah, 5);
+  jawabBenar('Kecil');
+  assert.equal(pemain('Kecil').bilah, 6);
+  assert.ok(game.buildStatePayload().feed.some((f) => f.teks.includes('hidup lagi')));
+  // Mati lagi lalu gift: hidup lagi 5 bilah + bilah gift, sama
+  // persis pendatang baru lewat gift (Rose 1 koin = 5 + 5).
+  const map = game._pemainUntukTest();
+  map.get('Kecil').bilah = 0;
+  game._cekKO(map.get('Kecil'), map.get('Besar'));
   assert.equal(pemain('Kecil').mati, true);
   const rg = game.handleGift({ sender: 'Kecil', giftName: 'Rose', giftCoins: 1 });
   assert.equal(rg.handled, true);
-  assert.equal(pemain('Kecil').mati, true);
-  assert.equal(pemain('Kecil').bilah, 0);
-  assert.ok(game.buildStatePayload().feed.some((f) => f.teks.includes('sudah tereliminasi')));
+  assert.equal(pemain('Kecil').mati, false);
+  assert.equal(pemain('Kecil').bilah, 10);
 });
 
 test('dua-duanya mati bersamaan: tidak ada yang hidup lagi karena bonus', async () => {
@@ -308,19 +318,17 @@ test('sisa 1 sesudah menyusut: ada yang gabung hitung mundur batal, tinggal 1 la
   assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, false);
   game._cekRonde(t0 + 300000);
   assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, true);
-  // Yang tereliminasi jawab lagi: tidak masuk, hitung mundur tidak batal.
+  // Yang mati hidup lagi lewat jawab benar: hitung mundur batal juga.
   jawabBenar('Korban');
-  assert.equal(game.buildStatePayload().hitungSisaSatu.aktif, true);
-  // Peserta baru gabung lewat jawab benar: batal, ronde lanjut.
-  jawabBenar('Penolong');
   let s = game.buildStatePayload();
   assert.equal(s.hitungSisaSatu.aktif, false);
   assert.equal(s.phase, 'main');
   assert.equal(s.alive, 2);
+  assert.equal(pemain('Korban').bilah, 5);
   assert.ok(s.feed.some((f) => f.teks.includes('Hitung mundur batal')));
-  // Penolong mati, tinggal 1 lagi: hitung mundur mulai lagi dari awal.
-  map.get('Penolong').bilah = 0;
-  game._cekKO(map.get('Penolong'), map.get('Veteran'));
+  // Korban mati lagi, tinggal 1 lagi: hitung mundur mulai lagi dari awal.
+  map.get('Korban').bilah = 0;
+  game._cekKO(map.get('Korban'), map.get('Veteran'));
   game._cekRonde(t0 + 320000);
   s = game.buildStatePayload();
   assert.equal(s.hitungSisaSatu.aktif, true);
@@ -462,18 +470,22 @@ test('ledakan gift: pop pemain sama digabung, gambar cache lokal diterima', () =
   assert.equal(pemain('Burst').bilah, 5 + 15);
 });
 
-test('info tereliminasi berulang tidak membanjiri feed', () => {
+test('gift beruntun sesudah mati: hidup lagi sekali, bilah nambah terus', () => {
   game.init();
   jawabBenar('Kalah'); jawabBenar('Menang');
   const map = game._pemainUntukTest();
   map.get('Kalah').bilah = 0;
   game._cekKO(map.get('Kalah'), map.get('Menang'));
-  for (let i = 0; i < 10; i++) {
+  game.handleGift({ sender: 'Kalah', giftName: 'Rose', giftCoins: 1 });
+  assert.equal(pemain('Kalah').mati, false);
+  assert.equal(pemain('Kalah').bilah, 10);
+  assert.ok(game.buildStatePayload().feed
+    .some((f) => f.teks.includes('hidup lagi')));
+  for (let i = 0; i < 9; i++) {
     game.handleGift({ sender: 'Kalah', giftName: 'Rose', giftCoins: 1 });
   }
-  const infos = game.buildStatePayload().feed
-    .filter((f) => f.teks.includes('gift-nya tunggu ronde berikutnya'));
-  assert.equal(infos.length, 1);
+  // Gift pertama hidup lagi 5 + 5, sembilan berikutnya +5 tiap gift.
+  assert.equal(pemain('Kalah').bilah, 55);
 });
 
 test('cache gambar lokal: whitelist CDN TikTok saja, bukan proxy terbuka', () => {
