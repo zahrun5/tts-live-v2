@@ -14,7 +14,7 @@
 body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff;display:flex;justify-content:center;overflow:hidden}
 .wrap{width:min(520px,100vw);height:100dvh;padding:10px 12px;background:radial-gradient(120% 60% at 50% 0%,#1d2650 0%,#0b0e1a 60%);display:flex;flex-direction:column}
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
-#arena{position:relative;height:40dvh;margin-top:8px;min-height:280px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
+#arena{position:relative;height:32dvh;margin-top:8px;min-height:240px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
 #kanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
 .pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9;display:flex;align-items:center;gap:4px;transform:translateX(-50%)}
 .pop img{width:34px;height:34px;object-fit:contain}
@@ -40,9 +40,24 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 .soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(21px,6.4vw,26px);line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .18s,background .18s}
 .soalbox small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;opacity:.72;text-transform:uppercase}
 .soalbox.kena{background:#2fbf71;color:#062b18;transform:scale(1.06)}
-#feed{flex:1 1 auto;min-height:44px;overflow:hidden;margin-top:9px;background:rgba(255,255,255,.05);border:1px solid #2b3468;border-radius:14px;padding:7px 11px;font-size:13px;line-height:1.5}
-#feed b{color:#ffd166}
-#feed img.giftFeed{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:4px}
+#klasemen{flex:1 1 auto;min-height:86px;overflow:hidden;margin-top:9px;background:linear-gradient(180deg,rgba(28,35,76,.92),rgba(12,16,38,.94));border:1px solid #39437a;border-radius:14px;padding:6px 8px 7px}
+#klasemen .kepalaKlasemen{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#ffd166;line-height:1.25;margin:0 2px 5px}
+#klasemen .kepalaKlasemen .sisaWaktu{color:#eef1ff;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+#daftarKlasemen{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,23px);grid-auto-flow:column;gap:3px 8px}
+.barisKlasemen{display:flex;align-items:center;gap:5px;min-width:0;height:23px;padding:2px 6px 2px 3px;border-radius:7px;background:rgba(255,255,255,.055);font-size:13px;font-weight:800;line-height:1;transition:opacity .25s,background .25s}
+.barisKlasemen.urutan1{background:linear-gradient(90deg,rgba(255,190,40,.34),rgba(255,120,40,.14))}
+.barisKlasemen.urutan2{background:rgba(210,220,255,.15)}
+.barisKlasemen.urutan3{background:rgba(255,150,80,.16)}
+.barisKlasemen.mati{opacity:.42}
+.barisKlasemen .posKlasemen{width:19px;flex:0 0 19px;text-align:center;color:#ffd166;font-variant-numeric:tabular-nums}
+.barisKlasemen .fotoKlasemen{position:relative;width:19px;height:19px;flex:0 0 19px;border-radius:50%;overflow:hidden;background:#39437a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px}
+.barisKlasemen .fotoKlasemen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.barisKlasemen.mati .fotoKlasemen img{filter:grayscale(1)}
+.barisKlasemen .namaKlasemen{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barisKlasemen .bilahKlasemen{color:#7cfc9a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barisKlasemen.mati .bilahKlasemen{color:#ff8fa3}
+#ringkasKlasemen{display:none;text-align:center;font-size:11.5px;font-weight:800;color:#aeb9e8;line-height:1.35;margin-top:3px}
+#klasemen .kosongKlasemen{grid-column:1/-1;text-align:center;color:#aeb9e8;font-size:13px;font-weight:800;padding:14px 0}
 #bsuara{border:0;border-radius:12px;padding:10px 6px;font-size:13.5px;font-weight:800;cursor:pointer;background:#39437a;color:#fff;margin-top:8px;font-family:inherit}
 #leaderboard{position:fixed;top:1rem;right:1rem;z-index:100;min-width:170px;max-height:250px;overflow-y:auto;padding:.8rem 1rem;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.2)}
 #leaderboard .label{font-size:.9rem;margin-bottom:.5rem;text-align:center;color:#c084fc;font-weight:700}
@@ -51,6 +66,15 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 .lb-rank{color:#fbbf24;font-weight:700;width:20px}
 .lb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-score{color:#22c55e;font-weight:700}
+@media (max-height:720px){
+#arena{height:27dvh;min-height:175px}
+#bannerGift{padding:4px 8px;font-size:15px}
+#bannerGift img{width:24px;height:24px}
+.qhead{margin:5px 0 4px;font-size:11px}
+#grid{gap:7px}
+.soalbox{padding:6px 2px}
+#bsuara{padding:8px 6px}
+}
 </style>
 </head>
 <body>
@@ -64,7 +88,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <div id="bannerGift"><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="/cache-img/e4a6b3d845c705eadd462c0ffcd983b9" alt="Finger Heart" onerror="this.remove()"><img src="/cache-img/90f44aad4d4be8a281189a42c7626711" alt="Heart" onerror="this.remove()"></div>
 <div class="qhead">Jawab angkanya di komentar buat masuk dan nambah bilah</div>
 <div id="grid"></div>
-<div id="feed"></div>
+<div id="klasemen"><div class="kepalaKlasemen"><span>🏁 Klasemen</span><span class="sisaWaktu" id="sisaWaktuKlasemen"></span></div><div id="daftarKlasemen"></div><div id="ringkasKlasemen"></div></div>
 <button id="bsuara">🔊 Nyalakan efek suara + musik</button>
 <div id="leaderboard"><div class="label">🏆 Top Skor</div><div id="lbList"></div></div>
 </div>
@@ -75,7 +99,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <script src="/shared/vote-overlay.js"></script>
 <script>
 'use strict';
-const arena=document.getElementById('arena'),feed=document.getElementById('feed'),grid=document.getElementById('grid'),
+const arena=document.getElementById('arena'),grid=document.getElementById('grid'),
  juaraEl=document.getElementById('juara'),kanvas=document.getElementById('kanvas'),ctx=kanvas.getContext('2d');
 const WARNA_RING=['#8a93a8','#ffe08a','#ffb03a','#ff6b4a','#d09aff'];
 const PUTARAN=[.55,.4,.3,.22,.13]; // detik per putaran ring per tier damage
@@ -259,7 +283,7 @@ function ambilSpriteDisc(img,dmg){
  return spr;
 }
 // Cache gambar di browser: tiap URL dimuat sekali (dari cache lokal STB
-// /cache-img, header immutable), pop/feed berikutnya memakai clone dari
+// /cache-img, header immutable), pop berikutnya memakai clone dari
 // gambar yang sudah ter-decode, bukan request + decode ulang.
 const cacheGambar=new Map();
 function gambarDariCache(url,kelas){
@@ -301,35 +325,85 @@ function popDi(x,y,teks,warna,giftImg,pemain,jumlah){
  popAktif.set(kunci,entri);
 }
 
-// Baris feed dibuat sekali (4 baris) lalu dipakai ulang; render feed
-// dibatasi maks 2x/detik. Ledakan gift tidak lagi membongkar-pasang DOM
-// dan memuat ulang gambar feed tiap broadcast.
-const feedBaris=[];
-for(let i=0;i<4;i++){const d=document.createElement('div');d.style.display='none';
- const img=document.createElement('img');img.className='giftFeed';img.alt='';img.style.display='none';
+// Klasemen real-time gaya GP menggantikan log/feed di tab bawah.
+// Baris dibuat sekali (10 baris, 2 kolom x 5) lalu dipakai ulang;
+// render dibatasi maks 4x/detik dan hanya kalau urutan/bilah berubah,
+// jadi broadcast 15x/detik tidak membongkar-pasang DOM. Yang hidup
+// selalu di atas yang mati; di dalam kelompoknya urut bilah terbanyak.
+const daftarKlasemen=document.getElementById('daftarKlasemen');
+const ringkasKlasemen=document.getElementById('ringkasKlasemen');
+const sisaWaktuKlasemen=document.getElementById('sisaWaktuKlasemen');
+const MAKS_BARIS_KLASEMEN=10;
+const barisKlasemen=[];
+for(let i=0;i<MAKS_BARIS_KLASEMEN;i++){
+ const d=document.createElement('div');d.className='barisKlasemen';d.style.display='none';
+ const pos=document.createElement('span');pos.className='posKlasemen';pos.textContent=i+1;
+ const foto=document.createElement('span');foto.className='fotoKlasemen';
+ const inisial=document.createElement('span');foto.appendChild(inisial);
+ const img=document.createElement('img');img.alt='';img.style.display='none';
  img.onerror=()=>{img.style.display='none';};
- const sp=document.createElement('span');d.append(img,sp);feed.appendChild(d);
- feedBaris.push({d,img,sp,src:'',teks:''});}
-let feedJadwal=null,feedTerbaru=null,feedRenderTerakhir=0;
-function renderFeed(){
- feedJadwal=null;feedRenderTerakhir=performance.now();
- const tampil=(feedTerbaru||[]).filter(f=>f.jenis!=='pop').slice(0,4);
- feedBaris.forEach((baris,i)=>{
-  const f=tampil[i];
-  if(!f){baris.d.style.display='none';return;}
+ foto.appendChild(img);
+ const nm=document.createElement('span');nm.className='namaKlasemen';
+ const bl=document.createElement('span');bl.className='bilahKlasemen';
+ d.append(pos,foto,nm,bl);daftarKlasemen.appendChild(d);
+ barisKlasemen.push({d,pos,inisial,img,nm,bl,src:'',tanda:''});}
+const kosongKlasemen=document.createElement('div');
+kosongKlasemen.className='kosongKlasemen';
+kosongKlasemen.textContent='Jawab soal buat masuk klasemen';
+daftarKlasemen.appendChild(kosongKlasemen);
+let klasemenJadwal=null,klasemenTerbaru=null,klasemenRenderTerakhir=0,klasemenTanda='';
+function urutKlasemen(players){
+ return [...players].sort((a,b)=>
+  (a.mati?1:0)-(b.mati?1:0)||b.bilah-a.bilah||a.n.localeCompare(b.n));
+}
+function renderKlasemen(){
+ klasemenJadwal=null;klasemenRenderTerakhir=performance.now();
+ const s=klasemenTerbaru;if(!s)return;
+ const urut=urutKlasemen(s.players||[]);
+ // Kapasitas mengikuti tinggi panel: HP pendek menampilkan baris lebih
+ // sedikit (sisanya diringkas), bukan baris kepotong setengah.
+ const tinggiPanel=daftarKlasemen.parentElement.clientHeight||170;
+ const barisPerKolom=Math.max(2,Math.min(5,Math.floor((tinggiPanel-36)/26)));
+ daftarKlasemen.style.gridTemplateRows='repeat('+barisPerKolom+',23px)';
+ const tampil=urut.slice(0,barisPerKolom*2);
+ const hidup=urut.filter(p=>!p.mati).length;
+ let sisa='';
+ if(s.phase==='main'&&s.endsAt){
+  const detik=Math.max(0,Math.ceil((s.endsAt-(Date.now()+selisihJam))/1000));
+  sisa=Math.floor(detik/60)+':'+String(detik%60).padStart(2,'0');
+ }
+ const kepala=hidup+' hidup'+(sisa?' · '+sisa:'');
+ if(sisaWaktuKlasemen.textContent!==kepala)sisaWaktuKlasemen.textContent=kepala;
+ const tanda=tampil.map(p=>p.n+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'')).join('|')
+  +'#'+urut.length;
+ if(tanda===klasemenTanda)return;klasemenTanda=tanda;
+ kosongKlasemen.style.display=tampil.length?'none':'';
+ barisKlasemen.forEach((baris,i)=>{
+  const p=tampil[i];
+  if(!p){baris.d.style.display='none';baris.tanda='';return;}
+  const tandaBaris=p.n+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'');
+  if(baris.tanda===tandaBaris&&baris.d.style.display!=='none')return;
+  baris.tanda=tandaBaris;
   baris.d.style.display='';
-  if(baris.teks!==f.teks){baris.teks=f.teks;baris.sp.textContent=f.teks;}
-  const src=f.giftImg||'';
+  baris.d.className='barisKlasemen'+(i<3&&!p.mati?' urutan'+(i+1):'')+(p.mati?' mati':'');
+  baris.pos.textContent=i+1;
+  baris.inisial.textContent=(p.n||'?').trim().charAt(0).toUpperCase()||'?';
+  baris.nm.textContent=p.n;
+  baris.bl.textContent=(p.mati?'💀 ':'⚔️ ')+Math.max(0,p.bilah);
+  const src=p.img||'';
   if(baris.src!==src){baris.src=src;
    if(src){baris.img.src=src;baris.img.style.display='';}
    else baris.img.style.display='none';}
  });
+ const sisaPemain=urut.length-tampil.length;
+ ringkasKlasemen.style.display=sisaPemain>0?'block':'none';
+ if(sisaPemain>0)ringkasKlasemen.textContent='+'+sisaPemain+' pemain lain di bawahnya';
 }
-function jadwalRenderFeed(daftar){
- feedTerbaru=daftar;
- if(feedJadwal)return;
- const tunggu=Math.max(0,500-(performance.now()-feedRenderTerakhir));
- feedJadwal=setTimeout(renderFeed,tunggu);
+function jadwalRenderKlasemen(s){
+ klasemenTerbaru=s;
+ if(klasemenJadwal)return;
+ const tunggu=Math.max(0,250-(performance.now()-klasemenRenderTerakhir));
+ klasemenJadwal=setTimeout(renderKlasemen,tunggu);
 }
 
 const daftarRekor=document.getElementById('daftarRekor');
@@ -357,6 +431,7 @@ function terimaState(s){
  if(!s||!Array.isArray(s.players))return;
  stateTerakhir=s;
  renderRekor(s.rekorMenang);
+ jadwalRenderKlasemen(s);
  faseSekarang=s.sudahMenyusut||(s.faseRonde&&s.faseRonde.sudahMenyusut)?'menyusut':s.phase;
  selisihJam=(s.serverTime||Date.now())-Date.now();
  catatSnapshot(s);
@@ -387,7 +462,6 @@ function terimaState(s){
      const el=soalEls[f.soal].el;el.classList.add('kena');setTimeout(()=>el.classList.remove('kena'),650);}
    }
   }
-  jadwalRenderFeed(daftarFeed);
  }
 
  dindingCanvas=(s.phase==='main'&&s.sudahMenyusut)?s.menyempit:-1;
@@ -432,7 +506,7 @@ function ukurArena(){
  const w=Math.round(arenaW*skalaKanvas),h=Math.round(arenaH*skalaKanvas);
  if(kanvas.width!==w||kanvas.height!==h){kanvas.width=w;kanvas.height=h;}
 }
-ukurArena();window.addEventListener('resize',ukurArena);
+ukurArena();window.addEventListener('resize',()=>{ukurArena();klasemenTanda='';if(klasemenTerbaru)jadwalRenderKlasemen(klasemenTerbaru);});
 let langkahTerakhir=performance.now();
 function gambarArena(){
  const nowMs=performance.now();

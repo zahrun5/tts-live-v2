@@ -418,7 +418,7 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(!html.includes('Sisa 1 pemain!'));
   assert.ok(!html.includes('Ronde berakhir dalam hitungan'));
   assert.ok(html.includes('hitungSisaSatu'));
-  // Pop dan feed gift menampilkan gambar gift asli kalau ada.
+  // Pop gift menampilkan gambar gift asli kalau ada.
   assert.ok(html.includes('f.giftImg'));
   assert.ok(html.includes('JUARA BILAH TERBANYAK'));
   // Layar HP ditahan biar tidak mati sendiri, sama kayak game lain.
@@ -426,8 +426,8 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(html.includes('startNoSleepFallback'));
   assert.ok(html.includes('visibilitychange'));
   // Regresi pop-up juara hilang: variabel daftar feed tidak boleh menimpa
-  // elemen #feed, kalau tidak feed.appendChild melempar TypeError dan
-  // render berhenti sebelum pop-up juara digambar.
+  // elemen tampilan, kalau tidak render berhenti sebelum pop-up juara
+  // digambar. Tab bawah sekarang klasemen, bukan log/feed lagi.
   assert.ok(html.includes('const daftarFeed=s.feed'));
   assert.ok(!html.includes('const feed=s.feed'));
   assert.ok(html.includes("juaraEl.classList.add('tampil')"));
@@ -515,14 +515,15 @@ test('cache gambar lokal: whitelist CDN TikTok saja, bukan proxy terbuka', () =>
   assert.equal(imageCache._urlDiizinkan('https://p16-sign.tiktokcdn-us.com/x.jpg'), true);
 });
 
-test('overlay ringan: cache gambar, pop gabungan, feed dipakai ulang, bunyi dibatasi', () => {
+test('overlay ringan: cache gambar, pop gabungan, klasemen dipakai ulang, bunyi dibatasi', () => {
   const html = fs.readFileSync(
     path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
   assert.ok(html.includes('cacheGambar'), 'cache gambar browser');
   assert.ok(html.includes('/cache-img/d568060888663f54cc25bba90901f011'), 'banner pakai cache lokal STB');
   assert.ok(!html.includes('p16-webcast.tiktokcdn.com'), 'overlay tidak lagi memuat langsung dari CDN TikTok');
   assert.ok(html.includes('popAktif'), 'pop digabung per pemain');
-  assert.ok(html.includes('jadwalRenderFeed'), 'feed dibatasi + baris dipakai ulang');
+  assert.ok(html.includes('jadwalRenderKlasemen'), 'klasemen dibatasi + baris dipakai ulang');
+  assert.ok(!html.includes('id="feed"'), 'log/feed di tab bawah sudah dibuang');
   assert.ok(html.includes('terakhirBunyi'), 'bunyi gift dibatasi rate-nya');
   // Arena satu canvas: tidak ada DOM/SVG per bola lagi.
   assert.ok(html.includes('id="kanvas"'), 'arena digambar di satu canvas');
@@ -605,4 +606,25 @@ test('overlay: panel rekor menang kanan atas transparan, soal dibesarkan', () =>
   assert.ok(html.includes('background:rgba(10,12,28,.55)'), 'latar agak transparan');
   assert.ok(html.includes('renderRekor(s.rekorMenang)'), 'rekor dirender dari payload');
   assert.ok(html.includes('font-size:clamp(21px,6.4vw,26px)'), 'angka soal dibesarkan 21-26px responsif');
+});
+
+test('overlay: tab bawah klasemen real-time gaya GP, bukan log', () => {
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('id="klasemen"'), 'panel klasemen ada di tab bawah');
+  assert.ok(html.includes('🏁 Klasemen'), 'judul klasemen gaya GP');
+  assert.ok(!html.includes('id="feed"'), 'log/feed lama dibuang dari tampilan');
+  assert.ok(html.includes('MAKS_BARIS_KLASEMEN=10'), 'maks 10 teratas, sisanya diringkas');
+  assert.ok(html.includes('barisPerKolom'), 'kapasitas baris mengikuti tinggi layar HP');
+  assert.ok(html.includes('grid-template-columns:1fr 1fr'), 'dua kolom biar muat di HP vertikal');
+  assert.ok(html.includes('urutKlasemen'), 'klasemen diurutkan dari bilah terbanyak');
+  assert.ok(html.includes('(a.mati?1:0)-(b.mati?1:0)||b.bilah-a.bilah'),
+    'yang hidup di atas yang mati, lalu urut bilah');
+  assert.ok(html.includes("baris.d.className='barisKlasemen'"), 'baris dipakai ulang');
+  assert.ok(html.includes('250-(performance.now()-klasemenRenderTerakhir)'),
+    'render klasemen dibatasi maks 4x/detik');
+  assert.ok(html.includes('fotoKlasemen') && html.includes('bilahKlasemen'),
+    'baris berisi foto profil, nama, dan jumlah bilah');
+  assert.ok(html.includes('jadwalRenderKlasemen(s)'), 'klasemen mengikuti broadcast');
+  assert.ok(html.includes('id="rekorMenang"'), 'panel rekor menang kanan atas tetap');
 });
