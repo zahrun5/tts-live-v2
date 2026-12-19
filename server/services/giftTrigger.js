@@ -98,13 +98,10 @@ async function handleGiftEvent({ room, userId, giftName, giftCoins, sender, prof
   if (room && room.activeGame && typeof room.activeGame.handleGift === 'function') {
     const r = room.activeGame.handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl });
     if (r && r.handled) {
-      try {
-        room.emit('gift:triggered', {
-          giftName, giftCoins: giftCoins || 0, sender: sender || 'anonymous',
-          giftPictureUrl: giftPictureUrl || '',
-          action: r.action || 'game_gift', value: giftCoins || 0, message: r.message || ''
-        });
-      } catch (e) { /* noop */ }
+      // Tidak emit 'gift:triggered' di jalur game: tidak ada pendengarnya
+      // di overlay/dashboard, dan saat gift datang bersamaan emit per gift
+      // cuma menambah beban socket. Overlay arena menerima gift lewat
+      // state broadcast yang sudah di-throttle 10x/detik.
       return r;
     }
   }

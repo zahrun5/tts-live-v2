@@ -35,6 +35,7 @@ app.use(express.json({ limit: '100kb' }));
 
 const User = require('./models/User');
 const roomManager = require('./services/roomManager');
+const imageCache = require('./services/imageCache');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 roomManager.init({
@@ -99,6 +100,10 @@ app.use('/flags', express.static(path.join(PUBLIC_DIR, 'tebak-bendera/flags'), {
   maxAge: '30d',
   immutable: true
 }));
+
+// Cache lokal gambar gift/foto profil TikTok (lihat services/imageCache.js):
+// hanya hash yang didaftarkan server sendiri, bukan proxy terbuka.
+app.get('/cache-img/:hash', imageCache.handler);
 
 // Dashboard React (hasil `npm run build` di folder client)
 app.use(express.static(path.join(__dirname, '../client/dist')));

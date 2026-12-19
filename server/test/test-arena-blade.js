@@ -379,14 +379,15 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(!html.includes('statusEl'));
   assert.ok(!html.includes('statusTick'));
   assert.ok(html.includes('+1 bilah'));
-  // Banner gift di BAWAH arena, DI ATAS soal-soal, gambar gift asli CDN
-  // TikTok (bukan aset unduhan) dengan fallback emoji.
+  // Banner gift di BAWAH arena, DI ATAS soal-soal, gambar gift asli lewat
+  // cache lokal STB (/cache-img, salinan CDN TikTok di data STB, bukan
+  // aset yang ikut repo) dengan fallback emoji.
   const iArena = html.indexOf('id="arena"');
   const iBanner = html.indexOf('id="bannerGift"');
   const iGrid = html.indexOf('id="grid"');
   assert.ok(iArena !== -1 && iBanner > iArena && iGrid > iBanner);
   assert.ok(html.includes('1 koin = 5 Blade'));
-  assert.ok(html.includes('p16-webcast.tiktokcdn.com'));
+  assert.ok(html.includes('/cache-img/'));
   assert.ok(html.includes('alt="Rose"'));
   assert.ok(html.includes('alt="Finger Heart"'));
   // Hitung mundur sisa-1 tampil besar di arena.
@@ -445,4 +446,58 @@ test('kecepatan dikencangkan dan adaptif: sepi lebih cepat, ramai normal', () =>
     // blade terkecil, tidak menembus dinding/lawan.
     assert.ok(v * 1.6 * 0.05 < 2);
   }
+});
+
+test('ledakan gift: pop pemain sama digabung, gambar cache lokal diterima', () => {
+  game.init();
+  const imgLokal = '/cache-img/d568060888663f54cc25bba90901f011';
+  for (let i = 0; i < 3; i++) {
+    game.handleGift({ sender: 'Burst', giftName: 'Rose', giftCoins: 1, giftPictureUrl: imgLokal });
+  }
+  const feed = game.buildStatePayload().feed;
+  const pops = feed.filter((f) => f.jenis === 'pop' && f.player === 'Burst');
+  assert.equal(pops.length, 1, 'pop harus digabung jadi satu');
+  assert.equal(pops[0].jumlahPop, 15);
+  assert.equal(pops[0].teks, '+15 bilah');
+  assert.equal(pops[0].giftImg, imgLokal);
+  assert.equal(pemain('Burst').bilah, 5 + 15);
+});
+
+test('info tereliminasi berulang tidak membanjiri feed', () => {
+  game.init();
+  jawabBenar('Kalah'); jawabBenar('Menang');
+  const map = game._pemainUntukTest();
+  map.get('Kalah').bilah = 0;
+  game._cekKO(map.get('Kalah'), map.get('Menang'));
+  for (let i = 0; i < 10; i++) {
+    game.handleGift({ sender: 'Kalah', giftName: 'Rose', giftCoins: 1 });
+  }
+  const infos = game.buildStatePayload().feed
+    .filter((f) => f.teks.includes('gift-nya tunggu ronde berikutnya'));
+  assert.equal(infos.length, 1);
+});
+
+test('cache gambar lokal: whitelist CDN TikTok saja, bukan proxy terbuka', () => {
+  const imageCache = require('../services/imageCache');
+  const rose = 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp';
+  assert.match(imageCache.urlLokal(rose), /^\/cache-img\/[a-f0-9]{32}$/);
+  assert.equal(imageCache.urlLokal(rose), imageCache.urlLokal(rose));
+  // Host lain / http / URL jahat tidak di-cache dan tidak di-fetch server.
+  assert.equal(imageCache.urlLokal('https://evil.example.com/x.png'), 'https://evil.example.com/x.png');
+  assert.equal(imageCache.urlLokal('http://p16-webcast.tiktokcdn.com/x.webp'), 'http://p16-webcast.tiktokcdn.com/x.webp');
+  assert.equal(imageCache._urlDiizinkan('https://tiktokcdn.com.evil.com/x.webp'), false);
+  assert.equal(imageCache._urlDiizinkan('https://p16-sign.tiktokcdn-us.com/x.jpg'), true);
+});
+
+test('overlay ringan: cache gambar, pop gabungan, feed dipakai ulang, bunyi dibatasi', () => {
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('cacheGambar'), 'cache gambar browser');
+  assert.ok(html.includes('/cache-img/d568060888663f54cc25bba90901f011'), 'banner pakai cache lokal STB');
+  assert.ok(!html.includes('p16-webcast.tiktokcdn.com'), 'overlay tidak lagi memuat langsung dari CDN TikTok');
+  assert.ok(html.includes('popAktif'), 'pop digabung per pemain');
+  assert.ok(html.includes('jadwalRenderFeed'), 'feed dibatasi + baris dipakai ulang');
+  assert.ok(html.includes('terakhirBunyi'), 'bunyi gift dibatasi rate-nya');
+  assert.ok(html.includes('kunciUk') && html.includes('kunciRing'), 'gaya bola dipisah, angka saja tidak repaint semua');
+  assert.ok(!html.includes('filter:drop-shadow'), 'tidak ada filter drop-shadow yang repaint');
 });

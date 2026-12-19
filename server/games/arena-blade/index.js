@@ -151,19 +151,32 @@ const hidup = () => [...state.players.values()].filter((p) => !p.mati);
 const namaPendek = (n) => String(n).slice(0, 24);
 
 function catat(jenis, teks, extra) {
-  state.feed.unshift({ id: ++eventSeq, jenis, teks, ...(extra || {}) });
+  state.feed.unshift({ id: ++eventSeq, jenis, teks, waktu: Date.now(), ...(extra || {}) });
   if (state.feed.length > 6) state.feed.length = 6;
+}
+
+// Info berulang (mis. gift/jawaban dari yang sudah tereliminasi, yang saat
+// live ramai bisa datang puluhan kali) cukup dicatat sekali per pemain
+// per 5 detik. Tanpa ini feed berganti terus dan overlay menggambar ulang
+// feed + menerima broadcast hanya untuk kalimat yang sama.
+function catatInfoSekali(kunci, teks, extra) {
+  const now = Date.now();
+  if (!state.infoTerakhir) state.infoTerakhir = new Map();
+  if (now - (state.infoTerakhir.get(kunci) || 0) < 5000) return;
+  state.infoTerakhir.set(kunci, now);
+  catat('info', teks, extra);
 }
 
 function posisiSpawn() {
   // Titik paling kosong dari beberapa kandidat, biar pendatang baru tidak
   // langsung menempel blade veteran.
+  const h = hidup();
   let best = null;
   for (let i = 0; i < 14; i++) {
     const x = 14 + Math.random() * (ARENA_W - 28);
     const y = 12 + Math.random() * (ARENA_H - 24);
     let minD = Infinity;
-    for (const p of hidup()) minD = Math.min(minD, Math.hypot(p.x - x, p.y - y));
+    for (const p of h) minD = Math.min(minD, Math.hypot(p.x - x, p.y - y));
     if (!best || minD > best.minD) best = { x, y, minD };
   }
   return best;
@@ -183,7 +196,25 @@ function buatPemain(nama, profileUrl) {
 function tambahBilah(p, jumlah, teksPop, extraPop) {
   const damageSebelum = damageBilah(p.bilah);
   p.bilah += jumlah;
-  if (teksPop) catat('pop', teksPop, { player: p.nama, ...(extraPop || {}) });
+  if (teksPop) {
+    // Pop bonus pemain yang sama dalam jendela 900ms digabung jadi satu
+    // "+N bilah": saat gift datang bersamaan overlay tidak perlu membuat
+    // belasan elemen pop + gambar sekaligus.
+    const now = Date.now();
+    const lama = state.feed.find((f) => f.jenis === 'pop' && f.player === p.nama
+      && typeof f.jumlahPop === 'number' && now - (f.waktu || 0) < 900);
+    if (lama) {
+      lama.jumlahPop += jumlah;
+      lama.teks = `+${lama.jumlahPop} bilah`;
+      lama.waktu = now;
+      lama.id = ++eventSeq;
+      if (extraPop && extraPop.giftImg) lama.giftImg = extraPop.giftImg;
+      state.feed.splice(state.feed.indexOf(lama), 1);
+      state.feed.unshift(lama);
+    } else {
+      catat('pop', teksPop, { player: p.nama, jumlahPop: jumlah, ...(extraPop || {}) });
+    }
+  }
   if (damageBilah(p.bilah) > damageSebelum) {
     catat('upgrade', `${p.nama} damage naik jadi ${damageBilah(p.bilah)} (${p.bilah} bilah)!`, { player: p.nama });
   }
@@ -198,7 +229,7 @@ function newRound() {
   state = {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
-    sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
+    sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null, infoTerakhir: new Map(),
     menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
@@ -372,10 +403,14 @@ function tick() {
   const sy = state.menyempit * 0.72;
 
   const pengali = pengaliCepat(h.length);
-  for (const p of h) {
+  // Radius dihitung sekali per pemain per tick, bukan per pasangan
+  // tabrakan (pasangan tumbuh kuadrat, radiusSatuan pakai exp).
+  const radii = h.map((p) => radiusSatuan(p, h.length));
+  for (let i = 0; i < h.length; i++) {
+    const p = h[i];
     p.x += p.vx * pengali * dt;
     p.y += p.vy * pengali * dt;
-    const r = radiusSatuan(p, h.length);
+    const r = radii[i];
     if (p.x < sx + r) { p.x = sx + r; p.vx = Math.abs(p.vx); }
     if (p.x > ARENA_W - sx - r) { p.x = ARENA_W - sx - r; p.vx = -Math.abs(p.vx); }
     if (p.y < sy + r) { p.y = sy + r; p.vy = Math.abs(p.vy); }
@@ -388,7 +423,7 @@ function tick() {
       if (A.mati || B.mati) continue;
       const dx = A.x - B.x; const dy = A.y - B.y;
       const d = Math.hypot(dx, dy);
-      const min = radiusSatuan(A, h.length) + radiusSatuan(B, h.length);
+      const min = radii[i] + radii[j];
       if (d >= min || d === 0) continue;
       const nx = dx / d; const ny = dy / d;
       const geser = (min - d) / 2 + 0.05;
@@ -446,7 +481,7 @@ module.exports = {
     // Yang tereliminasi keluar ronde ini dan tidak bisa masuk lagi;
     // pendatang baru bisa masuk kapan saja selama ronde.
     if (p && p.mati) {
-      catat('info', `${nama} sudah tereliminasi ronde ini, tunggu ronde berikutnya ya`, { player: nama });
+      catatInfoSekali('eliminasi:' + nama, `${nama} sudah tereliminasi ronde ini, tunggu ronde berikutnya ya`, { player: nama });
       scheduleBroadcast();
       return { ok: false, msg: 'Sudah tereliminasi ronde ini' };
     }
@@ -480,7 +515,7 @@ module.exports = {
     }
     let p = state.players.get(nama);
     if (p && p.mati) {
-      catat('info', `${nama} sudah tereliminasi ronde ini, gift-nya tunggu ronde berikutnya ya`, { player: nama });
+      catatInfoSekali('eliminasi:' + nama, `${nama} sudah tereliminasi ronde ini, gift-nya tunggu ronde berikutnya ya`, { player: nama });
       scheduleBroadcast();
       return { handled: true, action: 'arena_tereliminasi', message: 'Sudah tereliminasi ronde ini, tunggu ronde berikutnya' };
     }
@@ -496,8 +531,9 @@ module.exports = {
     const koin = Math.max(0, Number(giftCoins) || 0);
     const gain = Math.min(koin * BILAH_PER_KOIN, MAKS_BILAH_GIFT);
     const giftImg = (typeof giftPictureUrl === 'string'
-      && /^https:\/\//i.test(giftPictureUrl) && giftPictureUrl.length <= 2048
-      && !/["'<>`\s\\]/.test(giftPictureUrl)) ? giftPictureUrl : '';
+      && (/^\/cache-img\/[a-f0-9]{32}$/.test(giftPictureUrl)
+        || (/^https:\/\//i.test(giftPictureUrl) && giftPictureUrl.length <= 2048
+          && !/["'<>`\s\\]/.test(giftPictureUrl)))) ? giftPictureUrl : '';
     const extraGift = giftImg ? { giftImg, giftName: String(giftName || '') } : {};
     tambahBilah(p, gain, `+${gain} bilah`, extraGift);
     const pesan = `${nama} gift ${giftName} (${koin} koin) +${gain} bilah`;

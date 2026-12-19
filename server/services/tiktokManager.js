@@ -4,6 +4,7 @@ const { TikTokLiveConnection, WebcastEvent, ControlEvent } = require('tiktok-liv
 const roomManager = require('./roomManager');
 const User = require('../models/User');
 const giftTrigger = require('./giftTrigger');
+const imageCache = require('./imageCache');
 const { cleanPlayerName, cleanProfileUrl } = require('./sanitize');
 
 // Cadangan gift umum per giftId: event gift TikTok kadang datang tanpa
@@ -17,6 +18,13 @@ const GIFT_UMUM = {
   6104: { name: 'Cap', coins: 99, img: '' },
   6064: { name: 'GG', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp' }
 };
+
+// Daftarkan gambar gift umum + banner arena ke cache lokal STB sejak awal,
+// supaya request pertama dari HP langsung dilayani STB sendiri.
+imageCache.daftarkan([
+  ...Object.values(GIFT_UMUM).map((g) => g.img),
+  'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp' // Heart (banner arena)
+]);
 
 const sessions = new Map(); // username -> { conn, tiktokUsername, intentional, retries, timer }
 const MAX_RETRIES = 10; // reconnect saat koneksi putus di tengah live (delay naik sampai maks 60 dtk)
@@ -33,7 +41,7 @@ function extractPlayerInfo(data) {
   if (!profileUrl && data.avatarThumb && data.avatarThumb.urlList) profileUrl = data.avatarThumb.urlList[0];
   if (!profileUrl && data.userDetails && data.userDetails.profilePictureUrls) profileUrl = data.userDetails.profilePictureUrls[0] || data.userDetails.profilePictureUrls;
   if (!profileUrl && data.user && data.user.userDetails && data.user.userDetails.profilePictureUrls) profileUrl = data.user.userDetails.profilePictureUrls[0] || data.user.userDetails.profilePictureUrls;
-  return { name: cleanPlayerName(name, 'TikTokUser'), profileUrl: cleanProfileUrl(profileUrl) };
+  return { name: cleanPlayerName(name, 'TikTokUser'), profileUrl: imageCache.urlLokal(cleanProfileUrl(profileUrl)) };
 }
 
 function buildConnection(tiktokUsername) {
@@ -85,27 +93,41 @@ function attachHandlers(username, room, session) {
       // Gambar gift asli dari CDN TikTok: legacy giftPictureUrl, modern
       // giftDetails.giftImage.url[], extendedGiftInfo kalau diaktifkan.
       const cadangan = GIFT_UMUM[Number(data.giftId)] || null;
-      const giftPictureUrl = cleanProfileUrl(
+      const giftPictureUrl = imageCache.urlLokal(cleanProfileUrl(
         data.giftPictureUrl
         || (data.giftDetails && data.giftDetails.giftImage && data.giftDetails.giftImage.giftPictureUrl)
         || (data.giftDetails && data.giftDetails.giftImage && data.giftDetails.giftImage.url && data.giftDetails.giftImage.url[0])
         || (data.extendedGiftInfo && data.extendedGiftInfo.image && data.extendedGiftInfo.image.url_list && data.extendedGiftInfo.image.url_list[0])
         || (cadangan && cadangan.img)
-        || '');
+        || ''));
       // diamondCount / coins: library pakai diamondCount di v2. Streak = harga x jumlah ulang.
       const unit = Number(data.diamondCount || (data.giftDetails && data.giftDetails.diamondCount) || data.coins || data.giftCoins
         || (cadangan && cadangan.coins) || 0);
       const repeat = giftType === 1 ? Math.max(1, Number(data.repeatCount) || 1) : 1;
       const coins = unit * repeat;
       const sender = cleanPlayerName((data.user && (data.user.nickname || data.user.uniqueId)) || data.uniqueId, 'anonymous');
-      const user = await User.findOne({ username }).select('_id').lean();
-      if (!user) return;
+      // userId di-cache per sesi (TTL 10 menit): ledakan gift tidak boleh
+      // jadi ledakan query DB, satu query per gift itu yang bikin berat.
+      if (!session.userIdCache || Date.now() - session.userIdCache.pada > 10 * 60 * 1000) {
+        const user = await User.findOne({ username }).select('_id').lean();
+        if (!user) return;
+        session.userIdCache = { id: user._id, pada: Date.now() };
+      }
       const result = await giftTrigger.handleGiftEvent({
-        room, userId: user._id, giftName, giftCoins: coins, sender, giftPictureUrl,
+        room, userId: session.userIdCache.id, giftName, giftCoins: coins, sender, giftPictureUrl,
         profileUrl: extractPlayerInfo(data).profileUrl
       });
       if (result.handled) {
-        console.log(`[TikTok:Gift] ${sender} -> ${giftName} id=${data.giftId || '-'} (${coins} coin) => ${result.action} ${result.value || ''}`);
+        // Log gift diringkas: maks 1 baris per 5 detik per sesi, sisanya
+        // dihitung. Log per gift saat ledakan cuma membebani disk/CPU STB.
+        session.logGiftHitung = (session.logGiftHitung || 0) + 1;
+        const sekarang = Date.now();
+        if (!session.logGiftTerakhir || sekarang - session.logGiftTerakhir >= 5000) {
+          const lebih = session.logGiftHitung - 1;
+          console.log(`[TikTok:Gift] ${sender} -> ${giftName} id=${data.giftId || '-'} (${coins} coin) => ${result.action} ${result.value || ''}${lebih > 0 ? ` (+${lebih} gift lain dalam 5 dtk)` : ''}`);
+          session.logGiftTerakhir = sekarang;
+          session.logGiftHitung = 0;
+        }
       }
     } catch (err) {
       console.error('[TikTok] gift handler error:', err.message);
