@@ -13,10 +13,11 @@
 // langsung paham:
 //   masuk jawab benar      : mulai 5 bilah
 //   jawab benar lagi       : +1 bilah
-//   gift                   : +5 bilah per koin (Rose 1 koin +5,
-//                            Heart 5 koin +25), semua gift sama,
-//                            tidak ada efek khusus; gain dibatasi
-//                            maks +100 bilah per gift (usulan pus)
+//   gift                   : +10 bilah per koin (Rose 1 koin +10,
+//                            Heart 5 koin +50, Cap 99 koin +500
+//                            kena cap), semua gift sama, tidak ada
+//                            efek khusus; gain dibatasi maks +500
+//                            bilah per gift supaya Lion tidak absurd
 //   damage tabrakan        : 5% bilah penyerang dibulatkan, minimal 1,
 //                            tanpa tingkatan lantai dan tanpa batas
 //                            atas (keputusan Paman 2026-12-19: 1-29
@@ -76,9 +77,9 @@ const PODIUM_MS = 10000;               // lama papan juara tampil
 const PODIUM_BROADCAST_MS = 500;       // selama podium state disiarkan ulang, jangan bergantung satu paket
 const BILAH_AWAL = 5;                  // masuk arena mulai 5 bilah
 const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
-const BILAH_PER_KOIN = 5;              // gift +5 bilah per koin (1 koin = 5 Blade)
+const BILAH_PER_KOIN = 10;             // gift +10 bilah per koin (1 koin = 10 Blade)
 const SISA_SATU_MS = 10 * 1000;        // hitung mundur akhir saat sisa 1 pemain sesudah menyusut
-const MAKS_BILAH_GIFT = 100;           // batas gain per gift (usulan pus)
+const MAKS_BILAH_GIFT = 500;           // batas gain per gift: Cap 99 koin terasa besar, Lion tidak absurd
 const BONUS_EKSEKUSI = 1;              // +1 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
@@ -88,6 +89,7 @@ const BROADCAST_MS = 67;               // siaran state maks ~15x/detik: snapshot
 const MAKS_PEMAIN = 200;
 const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
 const JUMLAH_TEMA = 4;                 // tema warna arena berganti tiap ronde
+const JUMLAH_POLA = 6;                 // pola lantai arena (garis/catur/bulat/diagonal/polos) berganti tiap ronde
 
 const fs = require('fs');
 const path = require('path');
@@ -305,6 +307,9 @@ function newRound() {
     sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null,
     menyempit: 0, bentrokSeq: 0, juara: null, juaraImg: '', podium: [], endReason: null,
     tema: (round - 1) % JUMLAH_TEMA,
+    // Pola lantai bergilir 6 pola: tidak pernah sama dua ronde berurutan,
+    // kombinasinya dengan 4 tema warna berulang tiap 12 ronde.
+    pola: (round - 1) % JUMLAH_POLA,
     pengaliAktual: pengaliCepat(0)
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 3 menit');
@@ -595,7 +600,7 @@ module.exports = {
 
   // Dipanggil giftTrigger (delegasi, bukan mapping biasa) saat gift masuk
   // dan game ini aktif. Return { handled, action, message }.
-  // Semua gift sama: +5 bilah per koin, dibatasi maks +100 bilah.
+  // Semua gift sama: +10 bilah per koin, dibatasi maks +500 bilah.
   // giftPictureUrl: gambar gift asli dari CDN TikTok (event gift),
   // diteruskan ke pop + feed overlay; hanya https yang diterima.
   handleGift({ sender, giftName, giftCoins, profileUrl, giftPictureUrl }) {
@@ -675,6 +680,7 @@ module.exports = {
       bentrokSeq: state.bentrokSeq,
       soal: state.soal.map((s) => ({ id: s.id, t: s.t })),
       tema: state.tema,
+      pola: state.pola,
       totalPlayers: state.players.size,
       alive: h.length,
       players: [...state.players.values()].map((p) => ({

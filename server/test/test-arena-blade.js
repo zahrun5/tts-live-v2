@@ -77,7 +77,7 @@ test('duel raksasa 600 lawan 700: selisih melebar dan yang 600 bisa mati', async
   assert.ok(tabrakan <= 30, `mati dalam ${tabrakan} tabrakan, harus masuk akal`);
 });
 
-test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)', () => {
+test('masuk 5 bilah, benar berikutnya +1, Rose +10, Heart +50 (1 koin = 10 Blade)', () => {
   game.init();
   jawabBenar('Rara');
   assert.equal(pemain('Rara').bilah, 5);
@@ -85,12 +85,12 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)'
   assert.equal(pemain('Rara').bilah, 6);
   const r = game.handleGift({ sender: 'Rara', giftName: 'Rose', giftCoins: 1 });
   assert.equal(r.handled, true);
-  assert.equal(pemain('Rara').bilah, 11);
+  assert.equal(pemain('Rara').bilah, 16);
   game.handleGift({ sender: 'Rara', giftName: 'Heart', giftCoins: 5 });
-  assert.equal(pemain('Rara').bilah, 36);
+  assert.equal(pemain('Rara').bilah, 66);
   // Gift dari peserta baru: masuk 5 bilah lalu tambah gift-nya.
   game.handleGift({ sender: 'Baru', giftName: 'Rose', giftCoins: 1 });
-  assert.equal(pemain('Baru').bilah, 10);
+  assert.equal(pemain('Baru').bilah, 15);
   // 12 soal, jawaban semua beda.
   const jawaban = game.getAdminAnswers().items
     .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
@@ -98,16 +98,16 @@ test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)'
   assert.equal(new Set(jawaban).size, 12);
 });
 
-test('gift raksasa dibatasi maks +100 bilah, semua gift sama', () => {
+test('gift raksasa dibatasi maks +500 bilah, semua gift sama', () => {
   game.init();
   jawabBenar('Sultan');
-  // Lion 29999 koin: gain dibatasi maks +100 bilah.
+  // Lion 29999 koin: gain dibatasi maks +500 bilah.
   game.handleGift({ sender: 'Sultan', giftName: 'Lion', giftCoins: 29999 });
-  assert.equal(pemain('Sultan').bilah, 5 + 100);
-  // Perfume/Cap/Doughnut tidak ada efek khusus lagi, cuma +5 per koin.
+  assert.equal(pemain('Sultan').bilah, 5 + 500);
+  // Perfume/Cap/Doughnut tidak ada efek khusus, +10 per koin kena cap +500.
   jawabBenar('Biasa');
   game.handleGift({ sender: 'Biasa', giftName: 'Cap', giftCoins: 99 });
-  assert.equal(pemain('Biasa').bilah, 5 + 100);
+  assert.equal(pemain('Biasa').bilah, 5 + 500);
   assert.equal(pemain('Biasa').mati, false);
 });
 
@@ -152,7 +152,7 @@ test('tabrakan 1 lawan 12: yang kecil mati, pengeksekusi +1 bilah bonus', async 
   assert.equal(pemain('Kecil').bilah, 6);
   assert.ok(game.buildStatePayload().feed.some((f) => f.teks.includes('hidup lagi')));
   // Mati lagi lalu gift: hidup lagi 5 bilah + bilah gift, sama
-  // persis pendatang baru lewat gift (Rose 1 koin = 5 + 5).
+  // persis pendatang baru lewat gift (Rose 1 koin = 5 + 10).
   const map = game._pemainUntukTest();
   map.get('Kecil').bilah = 0;
   game._cekKO(map.get('Kecil'), map.get('Besar'));
@@ -160,7 +160,7 @@ test('tabrakan 1 lawan 12: yang kecil mati, pengeksekusi +1 bilah bonus', async 
   const rg = game.handleGift({ sender: 'Kecil', giftName: 'Rose', giftCoins: 1 });
   assert.equal(rg.handled, true);
   assert.equal(pemain('Kecil').mati, false);
-  assert.equal(pemain('Kecil').bilah, 10);
+  assert.equal(pemain('Kecil').bilah, 15);
 });
 
 test('dua-duanya mati bersamaan: tidak ada yang hidup lagi karena bonus', async () => {
@@ -409,7 +409,15 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   const iBanner = html.indexOf('id="bannerGift"');
   const iGrid = html.indexOf('id="grid"');
   assert.ok(iArena !== -1 && iBanner > iArena && iGrid > iBanner);
-  assert.ok(html.includes('1 koin = 5 Blade'));
+  assert.ok(html.includes('1 koin = 10 Blade'));
+  // Tulisan banner dulu, mawar sesudahnya, lalu deret gift 1..99 koin.
+  const iTulis = html.indexOf('1 koin = 10 Blade');
+  const iMawar = html.indexOf('alt="Rose"', iTulis);
+  const iDeret = html.indexOf('deretGift', iTulis);
+  assert.ok(iTulis !== -1 && iMawar > iTulis && iDeret > iMawar,
+    'mawar di belakang tulisan, deret gift sesudahnya');
+  assert.ok(html.includes('alt="GG"') && html.includes('<small>99</small>'),
+    'deret gift populer berlabel koin sampai 99');
   assert.ok(html.includes('/cache-img/'));
   assert.ok(html.includes('alt="Rose"'));
   assert.ok(html.includes('alt="Finger Heart"'));
@@ -479,10 +487,10 @@ test('ledakan gift: pop pemain sama digabung, gambar cache lokal diterima', () =
   const feed = game.buildStatePayload().feed;
   const pops = feed.filter((f) => f.jenis === 'pop' && f.player === 'Burst');
   assert.equal(pops.length, 1, 'pop harus digabung jadi satu');
-  assert.equal(pops[0].jumlahPop, 15);
-  assert.equal(pops[0].teks, '+15 bilah');
+  assert.equal(pops[0].jumlahPop, 30);
+  assert.equal(pops[0].teks, '+30 bilah');
   assert.equal(pops[0].giftImg, imgLokal);
-  assert.equal(pemain('Burst').bilah, 5 + 15);
+  assert.equal(pemain('Burst').bilah, 5 + 30);
 });
 
 test('gift beruntun sesudah mati: hidup lagi sekali, bilah nambah terus', () => {
@@ -493,14 +501,14 @@ test('gift beruntun sesudah mati: hidup lagi sekali, bilah nambah terus', () => 
   game._cekKO(map.get('Kalah'), map.get('Menang'));
   game.handleGift({ sender: 'Kalah', giftName: 'Rose', giftCoins: 1 });
   assert.equal(pemain('Kalah').mati, false);
-  assert.equal(pemain('Kalah').bilah, 10);
+  assert.equal(pemain('Kalah').bilah, 15);
   assert.ok(game.buildStatePayload().feed
     .some((f) => f.teks.includes('hidup lagi')));
   for (let i = 0; i < 9; i++) {
     game.handleGift({ sender: 'Kalah', giftName: 'Rose', giftCoins: 1 });
   }
-  // Gift pertama hidup lagi 5 + 5, sembilan berikutnya +5 tiap gift.
-  assert.equal(pemain('Kalah').bilah, 55);
+  // Gift pertama hidup lagi 5 + 10, sembilan berikutnya +10 tiap gift.
+  assert.equal(pemain('Kalah').bilah, 105);
 });
 
 test('cache gambar lokal: whitelist CDN TikTok saja, bukan proxy terbuka', () => {
@@ -653,6 +661,9 @@ test('antrean soal bergeser: terjawab keluar, bawahnya naik, baru di paling bawa
   // Tema ronde ada di payload buat ganti warna arena tiap ronde.
   const tema = game.buildStatePayload().tema;
   assert.ok(Number.isInteger(tema) && tema >= 0 && tema < 4);
+  // Pola lantai arena ada di payload, 0..5, bergilir tiap ronde.
+  const pola = game.buildStatePayload().pola;
+  assert.ok(Number.isInteger(pola) && pola >= 0 && pola < 6);
 });
 
 test('overlay: scene juara + mulai layar penuh, antrean soal FLIP, tema ronde', () => {
@@ -673,4 +684,8 @@ test('overlay: scene juara + mulai layar penuh, antrean soal FLIP, tema ronde', 
     'animasi geser FLIP + soal terjawab melayang keluar');
   assert.ok(html.includes('body.tema1') && html.includes('body.tema3'),
     'tema warna arena berganti tiap ronde');
+  assert.ok(html.includes('gambarLantai()') && html.includes('lantaiCache'),
+    'pola lantai arena di-prerender ke cache, digambar sekali per frame');
+  assert.ok(html.includes('polaSekarang') && html.includes('s.pola'),
+    'pola lantai mengikuti ronde dari server');
 });

@@ -14,12 +14,18 @@
 body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff;display:flex;justify-content:center;overflow:hidden}
 .wrap{width:min(520px,100vw);height:100dvh;padding:10px 12px;background:radial-gradient(120% 60% at 50% 0%,#1d2650 0%,#0b0e1a 60%);display:flex;flex-direction:column}
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
-#arena{position:relative;height:32dvh;margin-top:8px;min-height:240px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
+#arena{position:relative;height:32dvh;margin-top:8px;min-height:240px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
 #kanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
 .pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9;display:flex;align-items:center;gap:4px;transform:translateX(-50%)}
 .pop img{width:34px;height:34px;object-fit:contain}
-#bannerGift{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:6px 8px;border-radius:13px;background:linear-gradient(90deg,rgba(255,80,120,.22),rgba(255,170,0,.22),rgba(255,80,120,.22));border:1.5px solid rgba(255,190,80,.65);font-size:16.5px;font-weight:900;text-align:center;text-shadow:0 1px 3px #000}
-#bannerGift img{width:30px;height:30px;object-fit:contain}
+#bannerGift{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:5px 8px;border-radius:13px;background:linear-gradient(90deg,rgba(255,80,120,.22),rgba(255,170,0,.22),rgba(255,80,120,.22));border:1.5px solid rgba(255,190,80,.65);font-size:15.5px;font-weight:900;text-align:center;text-shadow:0 1px 3px #000;white-space:nowrap}
+#bannerGift img{width:27px;height:27px;object-fit:contain}
+#bannerGift .pemisahGift{width:1.5px;align-self:stretch;background:rgba(255,209,102,.45);border-radius:2px}
+#bannerGift .deretGift{display:flex;align-items:flex-end;gap:5px}
+#bannerGift .giftPopuler{display:flex;flex-direction:column;align-items:center;line-height:1}
+#bannerGift .giftPopuler img{width:23px;height:23px}
+#bannerGift .giftPopuler .ikonGift{font-size:19px;line-height:23px}
+#bannerGift .giftPopuler small{font-size:9.5px;font-weight:900;color:#ffd166;margin-top:1px}
 #bannerGift b{color:#ffd166}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
 #rekorMenang{position:absolute;top:8px;right:8px;z-index:8;pointer-events:none;background:rgba(10,12,28,.55);border:1px solid rgba(255,209,102,.35);border-radius:12px;padding:7px 10px;min-width:132px;max-width:48%;font-size:12.5px;font-weight:800;color:#eef1ff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
@@ -30,13 +36,13 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #rekorMenang .jumlahRekor{color:#ffd166}
 /* Tema arena berganti tiap ronde: pola visual tidak persis sama terus */
 body.tema1 .wrap{background:radial-gradient(120% 60% at 50% 0%,#123a2e 0%,#07140f 60%)}
-body.tema1 #arena{border-color:#2f9e6e;background:repeating-linear-gradient(0deg,rgba(120,255,190,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(120,255,190,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#14532d 0%,#0b2e1f 55%,#05170f 100%)}
+body.tema1 #arena{border-color:#2f9e6e;background:radial-gradient(90% 90% at 50% 45%,#14532d 0%,#0b2e1f 55%,#05170f 100%)}
 body.tema1 .soalbox{background:linear-gradient(180deg,#7CFC9A,#2fbf71);color:#062b18}
 body.tema2 .wrap{background:radial-gradient(120% 60% at 50% 0%,#4a1030 0%,#170612 60%)}
-body.tema2 #arena{border-color:#c94f8a;background:repeating-linear-gradient(0deg,rgba(255,150,200,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,150,200,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#5c1a3d 0%,#33102a 55%,#180714 100%)}
+body.tema2 #arena{border-color:#c94f8a;background:radial-gradient(90% 90% at 50% 45%,#5c1a3d 0%,#33102a 55%,#180714 100%)}
 body.tema2 .soalbox{background:linear-gradient(180deg,#ffb3d9,#ff6fae);color:#3d0a24}
 body.tema3 .wrap{background:radial-gradient(120% 60% at 50% 0%,#3d2a07 0%,#171006 60%)}
-body.tema3 #arena{border-color:#c98a2d;background:repeating-linear-gradient(0deg,rgba(255,205,120,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,205,120,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#5c4212 0%,#33240a 55%,#1a1205 100%)}
+body.tema3 #arena{border-color:#c98a2d;background:radial-gradient(90% 90% at 50% 45%,#5c4212 0%,#33240a 55%,#1a1205 100%)}
 body.tema3 .soalbox{background:linear-gradient(180deg,#ffe08a,#ffb03a);color:#3a2400}
 /* Scene juara layar penuh: menutupi SELURUH game, latar beda jelas
    dari arena, memecah pola tampilan yang sama berulang tiap ronde */
@@ -93,10 +99,22 @@ body.tema3 .soalbox{background:linear-gradient(180deg,#ffe08a,#ffb03a);color:#3a
 .lb-rank{color:#fbbf24;font-weight:700;width:20px}
 .lb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-score{color:#22c55e;font-weight:700}
+@media (max-width:430px){
+#bannerGift{padding:4px 6px;font-size:12.5px;gap:4px}
+#bannerGift img{width:20px;height:20px}
+#bannerGift .deretGift{gap:3px}
+#bannerGift .giftPopuler img{width:17px;height:17px}
+#bannerGift .giftPopuler .ikonGift{font-size:14px;line-height:17px}
+#bannerGift .giftPopuler small{font-size:8.5px}
+}
 @media (max-height:720px){
 #arena{height:27dvh;min-height:175px}
-#bannerGift{padding:4px 8px;font-size:15px}
-#bannerGift img{width:24px;height:24px}
+#bannerGift{padding:4px 6px;font-size:13px;gap:4px}
+#bannerGift img{width:21px;height:21px}
+#bannerGift .deretGift{gap:3px}
+#bannerGift .giftPopuler img{width:18px;height:18px}
+#bannerGift .giftPopuler .ikonGift{font-size:15px;line-height:18px}
+#bannerGift .giftPopuler small{font-size:8.5px}
 .qhead{margin:5px 0 4px;font-size:11px}
 #grid{gap:7px}
 .soalbox{padding:6px 2px}
@@ -113,7 +131,7 @@ body.tema3 .soalbox{background:linear-gradient(180deg,#ffe08a,#ffb03a);color:#3a
 </div>
 <div id="juara"></div>
 <div id="sceneMulai"></div>
-<div id="bannerGift"><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="/cache-img/e4a6b3d845c705eadd462c0ffcd983b9" alt="Finger Heart" onerror="this.remove()"><img src="/cache-img/90f44aad4d4be8a281189a42c7626711" alt="Heart" onerror="this.remove()"></div>
+<div id="bannerGift"><span>Gift <b>1 koin = 10 Blade</b></span><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><span class="pemisahGift"></span><span class="deretGift"><span class="giftPopuler"><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><small>1</small></span><span class="giftPopuler"><img src="/cache-img/c33e28ccd82938d633ec28597a6d3411" alt="GG" onerror="this.remove()"><small>1</small></span><span class="giftPopuler"><img src="/cache-img/e4a6b3d845c705eadd462c0ffcd983b9" alt="Finger Heart" onerror="this.remove()"><small>5</small></span><span class="giftPopuler"><span class="ikonGift">🧴</span><small>20</small></span><span class="giftPopuler"><span class="ikonGift">🍩</span><small>30</small></span><span class="giftPopuler"><span class="ikonGift">🧢</span><small>99</small></span></span></div>
 <div class="qhead">Jawab angkanya di komentar buat masuk dan nambah bilah</div>
 <div id="grid"></div>
 <div id="klasemen"><div class="kepalaKlasemen"><span>🏁 Klasemen</span><span class="sisaWaktu" id="sisaWaktuKlasemen"></span></div><div id="daftarKlasemen"></div><div id="ringkasKlasemen"></div></div>
@@ -519,7 +537,7 @@ function tampilSceneMulai(s){
   const n=document.createElement('div');n.className='hitungMulai';
   n.textContent=hitung>0?hitung:'MULAI!';sceneMulaiEl.appendChild(n);
   const sub=document.createElement('div');sub.className='subMulai';
-  sub.textContent='Jawab soal buat masuk arena · Gift 1 koin = 5 Blade';
+  sub.textContent='Jawab soal buat masuk arena · Gift 1 koin = 10 Blade';
   sceneMulaiEl.appendChild(sub);
  };
  gambar();sceneMulaiEl.classList.add('tampil');bunyi('hitung');
@@ -547,8 +565,11 @@ function terimaState(s){
  }
  for(const nama of pemainCanvas.keys()){if(!terlihat.has(nama))pemainCanvas.delete(nama);}
  renderSoal(s.soal);
- // Tema warna arena berganti tiap ronde.
- const tema='tema'+(typeof s.tema==='number'?s.tema:0);
+ // Tema warna + pola lantai arena berganti tiap ronde, kayak rumput
+ // stadion: beda ronde beda tampilan lapangannya.
+ temaSekarang=typeof s.tema==='number'?s.tema:0;
+ polaSekarang=typeof s.pola==='number'?s.pola:0;
+ const tema='tema'+temaSekarang;
  if(document.body.className!==tema)document.body.className=tema;
  tampilSceneMulai(s);
 
@@ -625,6 +646,65 @@ function ukurArena(){
  if(kanvas.width!==w||kanvas.height!==h){kanvas.width=w;kanvas.height=h;}
 }
 ukurArena();window.addEventListener('resize',()=>{ukurArena();klasemenTanda='';if(klasemenTerbaru)jadwalRenderKlasemen(klasemenTerbaru);});
+
+// ---------- pola lantai arena ----------
+// Seperti rumput stadion sepak bola: tiap ronde pola permukaannya beda
+// (garis-garis, catur, bulat-bulat, diagonal, polos), dikombinasikan
+// dengan tema warna ronde. Pola di-prerender sekali ke canvas cache per
+// tema+pola+ukuran, jadi per frame cuma satu drawImage, HP tetap ringan.
+// Kontras sengaja rendah supaya bola, foto, angka, nama, dinding
+// menyusut, dan panel rekor menang tetap jelas terbaca.
+let temaSekarang=0,polaSekarang=0;
+const WARNA_LANTAI=['190,205,255','150,255,200','255,180,215','255,220,150'];
+let lantaiCache={kunci:'',kanvas:null};
+function buatLantai(tema,pola,w,h,skala){
+ const c=document.createElement('canvas');
+ c.width=Math.max(2,Math.round(w*skala));c.height=Math.max(2,Math.round(h*skala));
+ const x=c.getContext('2d');x.setTransform(skala,0,0,skala,0,0);
+ const rgb=WARNA_LANTAI[tema%WARNA_LANTAI.length];
+ const terang='rgba('+rgb+',.06)',gelap='rgba(0,0,0,.085)';
+ if(pola===0||pola===1){ // garis selang-seling vertikal / horizontal
+  const vertikal=pola===0,lebar=vertikal?Math.max(28,w/9):Math.max(20,h/6);
+  const batas=vertikal?w:h;
+  for(let i=0,pos=0;pos<batas;i++,pos+=lebar){
+   x.fillStyle=i%2?gelap:terang;
+   if(vertikal)x.fillRect(pos,0,lebar,h);else x.fillRect(0,pos,w,lebar);
+  }
+ }else if(pola===2){ // kotak-kotak catur
+  const s=Math.max(26,w/11);
+  for(let r=0;r*s<h;r++)for(let k=0;k*s<w;k++){
+   x.fillStyle=(r+k)%2?gelap:terang;x.fillRect(k*s,r*s,s,s);
+  }
+ }else if(pola===3){ // bulat-bulat: lingkaran konsentris dari tengah
+  const cx=w/2,cy=h/2,langkah=Math.max(24,Math.min(w,h)/5.5);
+  for(let r=langkah*6,i=0;r>0;r-=langkah,i++){
+   x.fillStyle=i%2?gelap:terang;
+   x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();
+  }
+  // garis tengah + lingkaran tengah tipis, rasa lapangan bola
+  x.strokeStyle='rgba('+rgb+',.16)';x.lineWidth=2;
+  x.beginPath();x.moveTo(cx,0);x.lineTo(cx,h);x.stroke();
+  x.beginPath();x.arc(cx,cy,Math.min(w,h)*.17,0,Math.PI*2);x.stroke();
+ }else if(pola===4){ // garis diagonal
+  const lebar=Math.max(24,w/11);
+  x.save();x.translate(w/2,h/2);x.rotate(-Math.PI/5);
+  const jangkau=Math.hypot(w,h);
+  for(let i=0,pos=-jangkau/2;pos<jangkau/2;i++,pos+=lebar){
+   x.fillStyle=i%2?gelap:terang;x.fillRect(pos,-jangkau/2,lebar,jangkau);
+  }
+  x.restore();
+ }
+ // pola 5: polos, lantai bersih tanpa motif
+ return c;
+}
+function gambarLantai(){
+ if(arenaW<=0||arenaH<=0)return;
+ const kunci=temaSekarang+'|'+polaSekarang+'|'+arenaW+'x'+arenaH+'|'+skalaKanvas;
+ if(lantaiCache.kunci!==kunci){
+  lantaiCache={kunci,kanvas:buatLantai(temaSekarang,polaSekarang,arenaW,arenaH,skalaKanvas)};
+ }
+ ctx.drawImage(lantaiCache.kanvas,0,0,arenaW,arenaH);
+}
 let langkahTerakhir=performance.now();
 function gambarArena(){
  const nowMs=performance.now();
@@ -646,6 +726,7 @@ function gambarArena(){
  if(kanvas.width!==Math.round(arenaW*skalaKanvas))ukurArena();
  ctx.setTransform(skalaKanvas,0,0,skalaKanvas,0,0);
  ctx.clearRect(0,0,arenaW,arenaH);
+ gambarLantai();
  // Dinding menyusut
  if(dindingCanvas>=0){
   const ix=dindingCanvas/100*arenaW,iy=dindingCanvas*.72/100*arenaH;
