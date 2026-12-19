@@ -33,9 +33,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #bannerGift img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
 #bannerGift b{color:#ffd166}
 #hitungSisaSatu{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;background:radial-gradient(70% 55% at 50% 50%,rgba(90,0,20,.55),transparent 75%)}
-#hitungSisaSatu .judulSisa{font-size:24px;font-weight:900;color:#ff8fa3;text-shadow:0 2px 8px #000}
 #hitungSisaSatu .angkaSisa{font-size:96px;line-height:1;font-weight:900;color:#fff;text-shadow:0 0 24px rgba(255,60,90,.95),0 3px 8px #000;animation:denyut 1s ease-in-out infinite}
-#hitungSisaSatu .ketSisa{font-size:16px;font-weight:800;color:#ffe3e8;text-shadow:0 1px 4px #000;max-width:88%}
 @keyframes denyut{0%,100%{transform:scale(1)}30%{transform:scale(1.14)}}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
 #dinding{position:absolute;border:3px solid rgba(255,70,90,.85);border-radius:6px;box-shadow:0 0 18px rgba(255,70,90,.55),inset 0 0 24px rgba(255,70,90,.25);pointer-events:none;z-index:2;display:none}
@@ -70,7 +68,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <div id="arena">
  <div id="dinding"></div>
 
- <div id="hitungSisaSatu"><div class="judulSisa">⚠️ Sisa 1 pemain!</div><div class="angkaSisa">10</div><div class="ketSisa">Ronde berakhir dalam hitungan ini kalau tidak ada yang gabung — jawab soal atau gift buat batalin!</div></div>
+ <div id="hitungSisaSatu"><div class="angkaSisa">10</div></div>
  <div id="juara"></div>
 </div>
 <div id="bannerGift"><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.webp" alt="Finger Heart" onerror="this.remove()"><img src="https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp" alt="Heart" onerror="this.remove()"></div>

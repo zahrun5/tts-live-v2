@@ -364,7 +364,9 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   assert.ok(html.includes('alt="Finger Heart"'));
   // Hitung mundur sisa-1 tampil besar di arena.
   assert.ok(html.includes('id="hitungSisaSatu"'));
-  assert.ok(html.includes('Sisa 1 pemain!'));
+  assert.ok(html.includes('angkaSisa'));
+  assert.ok(!html.includes('Sisa 1 pemain!'));
+  assert.ok(!html.includes('Ronde berakhir dalam hitungan'));
   assert.ok(html.includes('hitungSisaSatu'));
   // Pop dan feed gift menampilkan gambar gift asli kalau ada.
   assert.ok(html.includes('f.giftImg'));
