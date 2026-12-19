@@ -122,7 +122,7 @@ function ukuran(p,jumlahHidup){const f=Math.max(.7,Math.min(1,Math.sqrt(10/Math.
  return (27+40*(1-Math.exp(-Math.max(0,p.hp)/95))+4*(1-Math.exp(-p.poin/300)))*f;}
 
 // ---------- audio ----------
-let AC=null,suaraOn=false,terakhirBentrok=0,musikTimer=null,langkahMusik=0,faseSekarang='masuk';
+let AC=null,suaraOn=false,terakhirBentrok=0,musikTimer=null,langkahMusik=0,faseSekarang='main';
 function nada(freq,dur,type,vol,delay,ke){if(!AC)return;const t=AC.currentTime+(delay||0);
  const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
  if(ke)o.frequency.exponentialRampToValueAtTime(ke,t+dur);
@@ -153,7 +153,7 @@ function mainMusik(){if(!suaraOn||!AC)return;
  const i=langkahMusik++%16;
  if(i%2===0)nada(bass[i/2],.22,'triangle',.055);
  if(mel[i])nada(mel[i],.16,'square',.020);
- if(faseSekarang==='bertarung'){desis(.03,.018,8000);if(i%4===2)nada(55,.16,'sine',.10);}}
+ if(faseSekarang==='menyusut'){desis(.03,.018,8000);if(i%4===2)nada(55,.16,'sine',.10);}}
 document.getElementById('bsuara').onclick=function(){
  if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
  suaraOn=!suaraOn;
@@ -186,7 +186,7 @@ function boomDi(x,y){const fx=document.createElement('div');fx.className='boomfx
 function terimaState(s){
  if(!s||!Array.isArray(s.players))return;
  stateTerakhir=s;
- faseSekarang=s.phase;
+ faseSekarang=s.sudahMenyusut||(s.faseRonde&&s.faseRonde.sudahMenyusut)?'menyusut':s.phase;
  selisihJam=(s.serverTime||Date.now())-Date.now();
  const hidup=s.players.filter(p=>!p.mati).length;
  const terlihat=new Set();
@@ -224,7 +224,8 @@ function terimaState(s){
   const baru=feed.filter(f=>f.id>feedTerakhir).reverse();
   feedTerakhir=feed[0].id;
   for(const f of baru){
-   if(f.jenis==='pop'){const b=bladeEls.get(f.player);if(b)popDi(b.tx,b.ty,f.teks);}
+   if(f.jenis==='pop'){const b=bladeEls.get(f.player);const eks=f.teks.includes('eksekusi');
+    if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined);if(eks)bunyi('upgrade');}
    else{
     if(['benar','masuk','gift','upgrade','ko','eliminasi','gerbang','juara','boom'].includes(f.jenis))bunyi(f.jenis);
     if(f.jenis==='boom'&&typeof f.x==='number')boomDi(f.x,f.y/72*100);
@@ -237,8 +238,8 @@ function terimaState(s){
    const d=document.createElement('div');d.textContent=f.teks;feed.appendChild(d);}
  }
 
- dindingEl.style.display=s.phase==='bertarung'?'block':'none';
- if(s.phase==='bertarung'){
+ dindingEl.style.display=s.phase==='main'&&s.sudahMenyusut?'block':'none';
+ if(s.phase==='main'&&s.sudahMenyusut){
   dindingEl.style.left=dindingEl.style.right=s.menyempit+'%';
   dindingEl.style.top=dindingEl.style.bottom=(s.menyempit*.72)+'%';
  }
@@ -247,7 +248,7 @@ function terimaState(s){
   juaraEl.innerHTML='';
   const mk=document.createElement('div');mk.className='mahkota';mk.textContent='👑';juaraEl.appendChild(mk);
   const nm=document.createElement('div');nm.className='namaJuara';nm.textContent=s.juara;juaraEl.appendChild(nm);
-  const lb=document.createElement('div');lb.style.cssText='font-weight:800;letter-spacing:2px';lb.textContent='LAST BLADE STANDING';juaraEl.appendChild(lb);
+  const lb=document.createElement('div');lb.style.cssText='font-weight:800;letter-spacing:2px';lb.textContent='JUARA POIN TERTINGGI';juaraEl.appendChild(lb);
   const pd=document.createElement('div');pd.className='podium';
   pd.textContent=(s.podium||[]).map((p,i)=>['🥇','🥈','🥉'][i]+' '+p.player+' · '+p.poin+' poin').join('   ');
   juaraEl.appendChild(pd);
@@ -257,21 +258,24 @@ function terimaState(s){
 function statusTick(){
  const s=stateTerakhir;if(!s)return;
  const sisa=Math.max(0,Math.round((s.endsAt-(Date.now()+selisihJam))/1000));
- if(s.phase==='masuk'){
-  const fm=s.faseMasuk||{peserta:s.totalPlayers||0};
-  const mm=Math.floor(sisa/60),ss=String(sisa%60).padStart(2,'0');
-  if(fm.peringatan){
-   statusEl.textContent='⚠️ Battle jalan terus, gerbang tutup dalam '+sisa+' detik · '+fm.peserta+' peserta · yang belum masuk jawab sekarang!';
+ const mmss=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');
+ if(s.phase==='main'){
+  const fr=s.faseRonde||{};
+  if(fr.peringatanAkhir){
+   statusEl.textContent='⚠️ Ronde selesai dalam '+sisa+' detik · juara poin tertinggi yang masih hidup!';
    if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
-  }else if(fm.menungguLawan){
-   statusEl.textContent='⏳ Menunggu lawan · baru 1 peserta · jawab benar buat ikut battle! · hitung mundur '+mm+':'+ss;
+  }else if(fr.menungguLawan){
+   statusEl.textContent='⏳ Menunggu lawan · baru 1 peserta · jawab benar buat ikut battle! · ronde '+mmss(sisa);
+  }else if((s.alive||0)===0&&(s.totalPlayers||0)>0){
+   statusEl.textContent='⚔️ Arena kosong, semua tereliminasi · penonton baru masih bisa masuk, jawab benar! · ronde '+mmss(sisa);
+  }else if(fr.sudahMenyusut){
+   statusEl.textContent='⚔️ Arena menyusut · '+(s.alive||0)+' blade hidup · damage ×'+s.damageMult+' · penonton baru masih bisa masuk! · ronde '+mmss(sisa);
   }else{
-   statusEl.textContent='⚔️ Battle sudah jalan · '+fm.peserta+' peserta · penonton baru masih bisa masuk, jawab benar! · gerbang tutup dalam '+mm+':'+ss;
+   const susut=Math.max(0,Math.round(((fr.menyusutPada||s.endsAt)-(Date.now()+selisihJam))/1000));
+   statusEl.textContent='⚔️ Battle jalan · '+(s.alive||0)+' blade hidup · penonton baru bisa masuk kapan saja! · ronde '+mmss(sisa)+' · menyusut dalam '+mmss(susut);
   }
- }else if(s.phase==='bertarung'){
-  statusEl.textContent='⚔️ Last blade standing · sisa '+(s.alive||0)+' blade · damage ×'+s.damageMult;
  }else if(s.phase==='podium'){
-  statusEl.textContent='👑 Ronde selesai';
+  statusEl.textContent='👑 Ronde selesai, juara poin tertinggi';
  }
 }
 setInterval(statusTick,250);

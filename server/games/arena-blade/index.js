@@ -1,4 +1,4 @@
-// Arena Blade Matematika — last blade standing.
+// Arena Blade Matematika — ronde 10 menit, juara poin tertinggi.
 //
 // Penonton masuk arena dengan menjawab soal matematika (9 soal sekaligus,
 // jawaban tiap kotak beda, yang terjawab langsung diganti). Foto profil
@@ -12,19 +12,23 @@
 //   1 koin gift                 : +25 poin, +25 HP (1 koin = 5 jawaban)
 //   tiap +25 poin               : tambah 1 bilah (1 -> 8), gergaji penuh
 //                                 petir di 250 poin
-// End game: last blade standing. Fase masuk cukup hitung mundur 5 menit
-// (arahan Paman 2026-12-19: "gausah pake target kayak 20 gituan cukup
-// hitung mundur aja" — tidak ada target peserta, tidak ada tutup karena
-// sepi). Battle jalan terus selama hitung mundur, gerbang tutup saat
-// hitung mundur habis, dengan peringatan bunyi 5 detik terakhir.
-// Pengecualian: kalau peserta cuma 1 orang saat hitung mundur habis,
-// ronde TIDAK diakhiri dan dia tidak dihilangkan — hitung mundur mulai
-// lagi 5 menit menunggu lawan (Paman pernah test komen sendirian, pergi
-// ke dapur, balik-balik usernya sudah hilang karena dijadikan juara
-// sendiri lalu ronde reset). Juara/podium hanya kalau minimal 2 peserta
-// pernah masuk ronde itu.
-// KO sesudah gerbang tutup = eliminasi, dinding arena menyempit dan
-// damage naik bertahap supaya HP raksasa tidak bisa mengulur ronde.
+//   bonus eksekusi              : +25 poin, +25 HP per korban yang mati
+//                                 olehmu (bentrok, Boom, petir, meteor)
+// End game (pilihan Paman 2026-12-19, menggantikan last blade standing):
+// ronde total 10 menit dan penonton bisa masuk KAPAN SAJA selama ronde,
+// karena soal matematika jalan terus dan penonton datang silih berganti.
+// Menit 0-5 arena ukuran penuh; di menit 5 arena mulai menyusut dan
+// damage naik bertahap sampai x3. Yang tereliminasi keluar ronde itu dan
+// tidak bisa masuk lagi; pendatang baru selalu mulai HP 50, poin 20,
+// 1 bilah, jadi yang bertahan lama dan banyak mengeksekusi (bonus
+// eksekusi) tidak gampang dikalahkan pendatang baru. Di menit 10 juara
+// adalah poin tertinggi di antara peserta yang masih hidup. Kalau semua
+// mati sebelum menit 10, arena kosong menunggu pendatang baru; kalau di
+// menit 10 tidak ada yang hidup, juara poin tertinggi dari semua peserta
+// ronde itu (usulan pus). Peserta sendirian sampai menit 10 tidak
+// dijuara-juarakan dan tidak dihilangkan: ronde diperpanjang 5 menit
+// lagi menunggu lawan (Paman pernah test komen sendirian, pergi ke
+// dapur, balik-balik usernya sudah hilang).
 //
 // CATATAN KONTRAK (pola sama seperti Labirin):
 //  - handleAnswer() return { ok:false } untuk jawaban benar biasa, supaya
@@ -38,10 +42,12 @@
 'use strict';
 
 // ---------- konfigurasi ----------
-const FASE_MASUK_MS = 5 * 60 * 1000;   // hitung mundur fase masuk: 5 menit, sederhana
-const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir sebelum gerbang tutup
+const RONDE_MS = 10 * 60 * 1000;       // ronde total 10 menit
+const MENYUSUT_MS = 5 * 60 * 1000;     // arena mulai menyusut di menit 5
+const PERPANJANGAN_MS = 5 * 60 * 1000; // peserta sendirian: perpanjang 5 menit menunggu lawan
+const PERINGATAN_MS = 5 * 1000;        // peringatan bunyi 5 detik terakhir ronde
 const PODIUM_MS = 8000;                // lama papan juara tampil
-const MAKS_BERTARUNG_MS = 6 * 60 * 1000; // pengaman anti-molor sesudah gerbang tutup
+const BONUS_EKSEKUSI = 25;             // +25 poin & +25 HP per eksekusi
 const HP_AWAL = 50;
 const POIN_AWAL = 20;
 const POIN_BENAR = 5;
@@ -170,79 +176,68 @@ function newRound() {
   for (let i = 0; i < 9; i++) soal.push(buatSoal(soal.map((s) => s.jw)));
   const now = Date.now();
   state = {
-    phase: 'masuk', round, soal, players: new Map(), feed: [], antrean: new Set(),
-    startedAt: now, endsAt: now + FASE_MASUK_MS, gateAt: 0,
-    peringatanMulaiAt: 0, tutupPada: 0, alasanTutup: null,
+    phase: 'main', round, soal, players: new Map(), feed: [],
+    startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
+    sudahMenyusut: false, peringatanAkhir: false,
     menyempit: 0, damageMult: 1, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
-  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut bertarung, gerbang tutup dalam 5 menit');
-  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MS));
+  catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
+  faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
   tickTimer = unref(setInterval(tick, TICK_MS));
   scheduleBroadcast();
 }
 
-// Peserta BARU pertama kali masuk ronde ini. Hitung mundur fase masuk
-// tidak berubah oleh peserta baru; fungsi ini hanya penanda titik masuk
-// (dan tempat status menunggu lawan berubah jadi battle biasa).
+// Peserta BARU pertama kali masuk ronde ini; penanda titik masuk (dan
+// tempat status menunggu lawan berubah jadi battle biasa).
 function catatPesertaBaru() {
   if (state.players.size === 2) {
-    catat('info', 'Lawan datang! Battle beneran dimulai, gerbang tutup saat hitung mundur habis');
+    catat('info', 'Lawan datang! Battle beneran dimulai, juara poin tertinggi di akhir ronde');
   }
 }
 
-function mulaiPeringatan(alasan, mulaiAt, tutupPada) {
-  state.alasanTutup = alasan;
-  state.peringatanMulaiAt = mulaiAt;
-  state.tutupPada = tutupPada;
-  state.endsAt = tutupPada;
-  catat('peringatan', 'Gerbang mau tutup, hitung mundur hampir habis! Yang belum masuk, jawab sekarang!');
-  scheduleBroadcast();
-}
-
-// Hitung mundur habis tapi peserta cuma 1: jangan akhiri ronde, jangan
-// hilangkan dia. Hitung mundur mulai lagi 5 menit menunggu lawan; blade
+// Peserta cuma 1 orang saat ronde habis: jangan akhiri ronde, jangan
+// hilangkan dia. Ronde diperpanjang 5 menit lagi menunggu lawan; blade
 // tetap tampil berputar dan dia tetap bisa jawab soal menambah poin/HP.
 function perpanjangMenungguLawan(now) {
-  state.startedAt = now;
-  state.endsAt = now + FASE_MASUK_MS;
-  state.peringatanMulaiAt = 0;
-  state.tutupPada = 0;
-  state.alasanTutup = null;
+  state.endsAt = now + PERPANJANGAN_MS;
+  state.peringatanAkhir = false;
   const solo = [...state.players.values()][0];
   catat('info', `Baru ${solo ? solo.nama : '1 peserta'} sendirian di arena, menunggu lawan... Jawab benar buat ikut battle!`,
     solo ? { player: solo.nama } : undefined);
   clearTimeout(faseTimer);
-  faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MS));
+  faseTimer = unref(setTimeout(() => cekRonde(Date.now()), PERPANJANGAN_MS));
   scheduleBroadcast();
 }
 
-// Evaluasi hitung mundur fase masuk. Dipanggil tiap tick selama fase
-// masuk dan oleh timer. now bisa disuntik test.
-function cekGerbang(now) {
-  if (!state || state.phase !== 'masuk') return;
-  const elapsed = now - state.startedAt;
-  if (elapsed >= FASE_MASUK_MS) {
-    if (state.players.size === 1) { perpanjangMenungguLawan(now); return; }
-    tutupGerbang('maks');
-    return;
+// Evaluasi jalannya ronde: mulai menyusut di menit 5, peringatan 5 detik
+// terakhir, dan akhir ronde di menit 10. Dipanggil tiap tick dan oleh
+// timer. now bisa disuntik test.
+function cekRonde(now) {
+  if (!state || state.phase !== 'main') return;
+  if (!state.sudahMenyusut && now >= state.menyusutPada) {
+    state.sudahMenyusut = true;
+    catat('gerbang', 'Arena mulai menyusut! Damage naik bertahap, peserta baru tetap bisa masuk!');
+    scheduleBroadcast();
   }
-  if (state.tutupPada) {
-    if (now >= state.tutupPada) tutupGerbang(state.alasanTutup);
-    return;
+  if (state.sudahMenyusut) {
+    const t = (now - state.menyusutPada) / 1000;
+    state.menyempit = Math.min(22, t * 0.22);
+    state.damageMult = Math.min(3, 1 + Math.floor(t / 30) * 0.5);
   }
-  // Peringatan 5 detik terakhir, hanya kalau gerbang memang akan tutup
-  // (peserta >= 2; sendirian hitung mundurnya mulai lagi, bukan tutup).
-  if (state.players.size >= 2 && elapsed >= FASE_MASUK_MS - PERINGATAN_MS) {
-    mulaiPeringatan('maks', state.startedAt + FASE_MASUK_MS - PERINGATAN_MS,
-      state.startedAt + FASE_MASUK_MS);
+  // Peringatan 5 detik terakhir, hanya kalau ronde memang akan selesai
+  // (peserta sendirian rondenya diperpanjang, bukan selesai).
+  if (!state.peringatanAkhir && state.players.size !== 1
+      && now >= state.endsAt - PERINGATAN_MS && now < state.endsAt) {
+    state.peringatanAkhir = true;
+    catat('peringatan', 'Ronde mau selesai! Juara poin tertinggi yang masih hidup!');
+    scheduleBroadcast();
   }
+  if (now >= state.endsAt) akhiriRonde(now);
 }
 
-function tutupGerbang(alasan) {
-  if (!state || state.phase !== 'masuk') return;
-  state.alasanTutup = alasan || state.alasanTutup || 'maks';
-  const h = hidup();
-  if (h.length === 0) {
+function akhiriRonde(now) {
+  if (!state || state.phase !== 'main') return;
+  if (state.players.size === 0) {
     // Tidak ada yang masuk: ronde selesai, rotasi lanjut ke game lain.
     state.phase = 'done';
     state.endReason = 'kosong';
@@ -250,38 +245,32 @@ function tutupGerbang(alasan) {
     if (typeof requestCompletion === 'function') requestCompletion();
     return;
   }
-  state.phase = 'bertarung';
-  state.gateAt = Date.now();
-  state.endsAt = state.gateAt + MAKS_BERTARUNG_MS;
-  catat('gerbang', 'Gerbang ditutup, hitung mundur habis! KO = eliminasi, arena mulai menyempit!');
-  faseTimer = unref(setTimeout(() => {
-    const sisa = hidup().sort((a, b) => b.hp - a.hp);
-    if (sisa.length) selesaiRonde(sisa[0], 'waktu');
-  }, MAKS_BERTARUNG_MS));
-  scheduleBroadcast();
-  if (h.length === 1) selesaiRonde(h[0], 'sendiri');
+  if (state.players.size === 1) { perpanjangMenungguLawan(now); return; }
+  selesaiRonde('waktu');
 }
 
-function selesaiRonde(juara, alasan) {
+function selesaiRonde(alasan) {
   if (!state || state.phase === 'podium' || state.phase === 'done') return;
   // Juara/podium hanya kalau minimal 2 peserta pernah masuk ronde ini.
   if (state.players.size < 2) return;
   clearTimeout(faseTimer); faseTimer = null;
   state.phase = 'podium';
   state.endReason = alasan;
+  // Juara = poin tertinggi di antara yang masih hidup. Kalau tidak ada
+  // yang hidup di akhir ronde, dari semua peserta ronde itu (usulan pus).
+  const pool = hidup().length ? hidup() : [...state.players.values()];
+  const urutPoin = pool.sort((a, b) => b.poin - a.poin);
+  const juara = urutPoin[0];
   state.juara = juara ? juara.nama : null;
-  const urutPoin = [...state.players.values()].sort((a, b) => b.poin - a.poin);
   state.podium = urutPoin.slice(0, 3).map((p) => ({ player: namaPendek(p.nama), poin: p.poin }));
-  catat('juara', `${juara ? juara.nama : '-'} juara, last blade standing!`, { player: juara ? juara.nama : '' });
-  // Poin leaderboard sekali di akhir: juara 100, podium poin berikutnya 60/30.
+  catat('juara', `${juara ? juara.nama : '-'} juara poin tertinggi (${juara ? juara.poin : 0} poin)!`,
+    { player: juara ? juara.nama : '' });
+  // Poin leaderboard sekali di akhir: juara 100, podium berikutnya 60/30.
   if (typeof addScoreFn === 'function') {
-    const penerima = [];
-    if (juara) penerima.push(juara.nama);
-    for (const p of urutPoin) {
-      if (penerima.length >= 3) break;
-      if (!penerima.includes(p.nama)) penerima.push(p.nama);
-    }
-    penerima.forEach((nama, i) => { try { addScoreFn(nama, POIN_JUARA[i]); } catch (e) { /* noop */ } });
+    state.podium.forEach((p, i) => {
+      const asli = [...state.players.values()].find((x) => namaPendek(x.nama) === p.player);
+      try { addScoreFn(asli ? asli.nama : p.player, POIN_JUARA[i]); } catch (e) { /* noop */ }
+    });
   }
   scheduleBroadcast();
   podiumTimer = unref(setTimeout(() => {
@@ -296,16 +285,21 @@ function selesaiRonde(juara, alasan) {
 function cekKO(p, oleh) {
   if (p.hp > 0 || p.mati) return;
   p.mati = true;
-  if (oleh && oleh !== p) oleh.poin += 15;
-  if (state.phase === 'masuk') {
-    catat('ko', `${p.nama} KO${oleh ? ` oleh ${oleh.nama}` : ''}! Jawab lagi buat masuk`, { player: p.nama });
-    scheduleBroadcast();
-    return;
+  // Bonus eksekusi: +25 poin & +25 HP per korban, dari sumber apa pun
+  // (bentrok, Boom, petir, meteor), ke pemicu efeknya. Pengeksekusi yang
+  // ikut mati di kejadian yang sama (HP sudah <= 0 atau sudah mati) bonus
+  // poinnya tetap dicatat tapi tidak menghidupkan lagi. Bunuh diri tidak
+  // memberi bonus.
+  let bonusTeks = '';
+  if (oleh && oleh !== p) {
+    if (!oleh.mati && oleh.hp > 0) tambah(oleh, BONUS_EKSEKUSI, BONUS_EKSEKUSI, `+${BONUS_EKSEKUSI} eksekusi ⚔️`);
+    else oleh.poin += BONUS_EKSEKUSI;
+    bonusTeks = ` ${oleh.nama} +${BONUS_EKSEKUSI} poin & HP bonus eksekusi!`;
   }
-  catat('eliminasi', `${p.nama} tereliminasi${oleh ? ` oleh ${oleh.nama}` : ''}! Sisa ${hidup().length} blade`, { player: p.nama });
-  const h = hidup();
-  if (h.length <= 1) selesaiRonde(h[0] || oleh || p, 'terakhir');
-  else scheduleBroadcast();
+  catat('eliminasi',
+    `${p.nama} tereliminasi${oleh ? ` oleh ${oleh.nama}` : ''}!${bonusTeks} Sisa ${hidup().length} blade hidup`,
+    { player: p.nama });
+  scheduleBroadcast();
 }
 
 function ledakan(pelaku, radius, damage, label) {
@@ -324,20 +318,14 @@ function ledakan(pelaku, radius, damage, label) {
 
 // ---------- fisika ----------
 function tick() {
-  // Battle jalan penuh sejak fase masuk: fisika, bentrok, damage, upgrade
-  // dan gift aktif sambil peserta baru masuk. Gerbang tutup hanya mengubah
-  // KO jadi eliminasi supaya ronde bisa selesai dan ada juara.
-  if (!state || (state.phase !== 'masuk' && state.phase !== 'bertarung')) return;
+  // Battle jalan penuh sepanjang ronde: fisika, bentrok, damage, upgrade
+  // dan gift aktif, peserta baru bisa masuk kapan saja.
+  if (!state || state.phase !== 'main') return;
   const now = Date.now();
-  if (state.phase === 'masuk') cekGerbang(now);
+  cekRonde(now);
+  if (state.phase !== 'main') return;
   const dt = TICK_MS / 1000;
   const h = hidup();
-
-  if (state.phase === 'bertarung') {
-    const t = (now - state.gateAt) / 1000;
-    state.menyempit = Math.min(22, t * 0.22);
-    state.damageMult = Math.min(3, 1 + Math.floor(t / 30) * 0.5);
-  }
   const sx = state.menyempit;
   const sy = state.menyempit * 0.72;
 
@@ -451,13 +439,12 @@ module.exports = {
     const idx = state.soal.findIndex((s) => s.jw === arenaAnswer);
     if (idx === -1) return { ok: false, msg: 'Jawaban tidak ada di kotak' };
 
-    // Gerbang sudah tutup: pendatang baru antre ronde berikutnya, yang
-    // tereliminasi tidak bisa masuk lagi.
-    if (state.phase === 'bertarung' && (!p || p.mati)) {
-      state.antrean.add(nama);
-      catat('info', `${nama} antre ronde berikutnya (gerbang sudah tutup)`, { player: nama });
+    // Yang tereliminasi keluar ronde ini dan tidak bisa masuk lagi;
+    // pendatang baru bisa masuk kapan saja selama ronde.
+    if (p && p.mati) {
+      catat('info', `${nama} sudah tereliminasi ronde ini, tunggu ronde berikutnya ya`, { player: nama });
       scheduleBroadcast();
-      return { ok: false, msg: 'Antre ronde berikutnya' };
+      return { ok: false, msg: 'Sudah tereliminasi ronde ini' };
     }
 
     const soalTerjawab = state.soal[idx];
@@ -469,11 +456,6 @@ module.exports = {
       state.players.set(nama, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena! HP ${HP_AWAL}`, { player: nama });
-    } else if (p.mati) {
-      // KO di fase masuk: jawab benar = masuk lagi, poin tetap.
-      const pos = posisiSpawn();
-      p.mati = false; p.hp = HP_AWAL; p.x = pos.x; p.y = pos.y;
-      catat('masuk', `${nama} masuk lagi! HP ${HP_AWAL}`, { player: nama });
     } else {
       tambah(p, POIN_BENAR, POIN_BENAR, `+${POIN_BENAR}`);
       catat('benar', `${nama} jawab ${soalTerjawab.t} = ${soalTerjawab.jw} benar!`, { player: nama, soal: idx });
@@ -490,11 +472,10 @@ module.exports = {
       return { handled: false, reason: 'arena-tidak-jalan' };
     }
     let p = state.players.get(nama);
-    if (state.phase === 'bertarung' && (!p || p.mati)) {
-      state.antrean.add(nama);
-      catat('gift', `${nama} gift ${giftName}, antre ronde berikutnya`, { player: nama });
+    if (p && p.mati) {
+      catat('info', `${nama} sudah tereliminasi ronde ini, gift-nya tunggu ronde berikutnya ya`, { player: nama });
       scheduleBroadcast();
-      return { handled: true, action: 'arena_antre', message: 'Gift diterima, antre ronde berikutnya' };
+      return { handled: true, action: 'arena_tereliminasi', message: 'Sudah tereliminasi ronde ini, tunggu ronde berikutnya' };
     }
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { handled: false, reason: 'arena-penuh' };
@@ -502,9 +483,6 @@ module.exports = {
       state.players.set(nama, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena lewat gift! HP ${HP_AWAL}`, { player: nama });
-    } else if (p.mati) {
-      const pos = posisiSpawn();
-      p.mati = false; p.hp = HP_AWAL; p.x = pos.x; p.y = pos.y;
     }
     if (profileUrl && !p.profileUrl) p.profileUrl = profileUrl;
 
@@ -557,7 +535,7 @@ module.exports = {
   buildClueList() { return `Arena Blade Matematika - Ronde ${state ? state.round : 1}`; },
 
   buildStatePayload() {
-    if (!state) return { phase: 'masuk', round: 1, soal: [], players: [], feed: [] };
+    if (!state) return { phase: 'main', round: 1, soal: [], players: [], feed: [] };
     const now = Date.now();
     const h = hidup();
     return {
@@ -565,22 +543,25 @@ module.exports = {
       round: state.round,
       startedAt: state.startedAt,
       endsAt: state.endsAt,
-      faseMasuk: {
+      faseRonde: {
         peserta: state.players.size,
-        durasiDetik: FASE_MASUK_MS / 1000,
-        tutupPada: state.startedAt + FASE_MASUK_MS,
-        menungguLawan: state.phase === 'masuk' && state.players.size === 1,
-        peringatan: !!state.tutupPada,
-        alasanTutup: state.alasanTutup
+        hidup: h.length,
+        durasiDetik: RONDE_MS / 1000,
+        menyusutPada: state.menyusutPada,
+        sudahMenyusut: state.sudahMenyusut,
+        bisaMasuk: state.phase === 'main',
+        menungguLawan: state.phase === 'main' && state.players.size === 1,
+        peringatanAkhir: state.peringatanAkhir
       },
       serverTime: now,
       menyempit: Math.round(state.menyempit * 10) / 10,
+      sudahMenyusut: state.sudahMenyusut,
+      menyusutPada: state.menyusutPada,
       damageMult: state.damageMult,
       bentrokSeq: state.bentrokSeq,
       soal: state.soal.map((s) => s.t),
       totalPlayers: state.players.size,
       alive: h.length,
-      antrean: state.antrean.size,
       players: [...state.players.values()].map((p) => ({
         n: namaPendek(p.nama),
         img: p.profileUrl || '',
@@ -613,8 +594,9 @@ module.exports = {
   },
 
   // dipakai test
-  _tutupGerbang: tutupGerbang,
-  _cekGerbang: cekGerbang,
+  _cekRonde: cekRonde,
+  _cekKO: cekKO,
+  _pemainUntukTest: () => state.players,
   _tierPoin: tierPoin,
   _pengaliCepat: pengaliCepat
 };
