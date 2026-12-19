@@ -76,7 +76,8 @@ function attachHandlers(username, room, session) {
       const user = await User.findOne({ username }).select('_id').lean();
       if (!user) return;
       const result = await giftTrigger.handleGiftEvent({
-        room, userId: user._id, giftName, giftCoins: coins, sender
+        room, userId: user._id, giftName, giftCoins: coins, sender,
+        profileUrl: extractPlayerInfo(data).profileUrl
       });
       if (result.handled) {
         console.log(`[TikTok:Gift] ${sender} -> ${giftName} (${coins} coin) => ${result.action} ${result.value || ''}`);

@@ -20,7 +20,7 @@ const path = require('path');
 // maksimal jawaban bot per ronde, anti-macet, dan nama samaran bot.
 const { normalizeBotSettings, botNamePool } = require('./botSettings');
 const { normalizeAvatarSettings } = require('./avatarSettings');
-const GHOST_SKIP_GAMES = new Set(['ular-tangga', 'labirin', 'memory-card', 'spam-tap']);
+const GHOST_SKIP_GAMES = new Set(['ular-tangga', 'labirin', 'memory-card', 'spam-tap', 'arena-blade']);
 // ─────────────────────────────────────────────────────────────────────────────
 
 const createVoteController = require('../vote-controller');
@@ -163,7 +163,7 @@ const LIKE_GAMES = ['spam-tap', 'ular-tangga'];
 // Papan hasil ronde: ditampilkan di overlay sebentar sebelum ganti ronde/game.
 // Labirin & Ular Tangga sudah punya papan juara sendiri, jadi dilewati.
 const SUMMARY_MS = 7000;
-const SUMMARY_SKIP_GAMES = new Set(['labirin', 'ular-tangga']);
+const SUMMARY_SKIP_GAMES = new Set(['labirin', 'ular-tangga', 'arena-blade']);
 const SUMMARY_MAX_ANSWERS = 8;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -901,7 +901,7 @@ class Room {
     if (this.isGeneratingNext) return;
     try {
       const parsed = await this.activeGame.parseComment(msg);
-      if (parsed) await this.handleAnswer({ ...parsed, player: name });
+      if (parsed) await this.handleAnswer({ ...parsed, player: name, profileUrl });
     } catch (err) {
       console.error(`[Room ${this.username}] parse/answer error:`, err.message);
     }

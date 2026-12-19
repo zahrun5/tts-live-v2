@@ -145,9 +145,10 @@ function Dashboard() {
     { id: 'memory-card', label: 'Memory Card' },
     { id: 'labirin', label: 'Labirin' },
     { id: 'ular-tangga', label: 'Ular Tangga' },
+    { id: 'arena-blade', label: 'Arena Blade Matematika' },
   ];
   const andalanIds = ['family100', 'cari-kata', 'tts', 'tts-tema', 'sambung-kata', 'susun-kalimat', 'hitung-cepat', 'tebak-bendera'];
-  const tanpaBankIds = ['hitung-cepat', 'tebak-bendera', 'spam-tap', 'memory-card', 'labirin', 'ular-tangga'];
+  const tanpaBankIds = ['hitung-cepat', 'tebak-bendera', 'spam-tap', 'memory-card', 'labirin', 'ular-tangga', 'arena-blade'];
   const satuanStok = {
     'family100': 'kategori', 'cari-kata': 'kategori', 'tts': 'papan', 'tts-tema': 'kategori',
     'susun-kata-acak': 'kata', 'huruf-hilang': 'kata', 'sambung-kata': 'roda huruf',

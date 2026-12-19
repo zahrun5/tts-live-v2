@@ -18,4 +18,5 @@ module.exports = {
   "tts-tema": require("./tts-tema"),
   "huruf-hilang": require("./huruf-hilang"),
   "tebak-bendera": require("./tebak-bendera"),
+  "arena-blade": require("./arena-blade"),
 };
