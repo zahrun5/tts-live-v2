@@ -167,3 +167,23 @@ test('fase masuk dinamis: peserta di bawah 4 tidak tutup karena sepi, tutup kera
   game._cekGerbang(t0 + 300000);
   assert.equal(game.buildStatePayload().phase, 'bertarung');
 });
+
+test('battle jalan penuh selama fase masuk: gift, KO, dan masuk lagi', () => {
+  game.init();
+  jawabBenar('Sinta');
+  jawabBenar('Dimas');
+  // Gift aktif di fase masuk: Rose menaikkan bilah Sinta.
+  game.handleGift({ sender: 'Sinta', giftName: 'Rose', giftCoins: 1 });
+  jawabBenar('Sinta');
+  assert.equal(pemain('Sinta').tier, 1);
+  // Cap meteor di fase masuk: Dimas KO tapi ronde tetap fase masuk,
+  // dan Dimas bisa masuk lagi dengan menjawab benar.
+  game.handleGift({ sender: 'Sinta', giftName: 'Cap', giftCoins: 99 });
+  assert.equal(game.buildStatePayload().phase, 'masuk');
+  assert.equal(pemain('Dimas').mati, true);
+  jawabBenar('Dimas');
+  const d = pemain('Dimas');
+  assert.equal(d.mati, false);
+  assert.equal(d.hp, 50);
+  assert.equal(game.buildStatePayload().phase, 'masuk');
+});

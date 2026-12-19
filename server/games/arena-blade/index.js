@@ -163,7 +163,7 @@ function newRound() {
     lastNewAt: now, peringatanMulaiAt: 0, tutupPada: 0, alasanTutup: null,
     menyempit: 0, damageMult: 1, bentrokSeq: 0, juara: null, podium: [], endReason: null
   };
-  catat('info', `Arena dibuka! Jawab soal buat masuk, gerbang tutup kalau peserta ${TARGET_PESERTA} atau sepi, maks 5 menit`);
+  catat('info', `Arena dibuka, battle langsung jalan! Jawab soal buat ikut bertarung, gerbang tutup kalau peserta ${TARGET_PESERTA} atau sepi, maks 5 menit`);
   faseTimer = unref(setTimeout(() => cekGerbang(Date.now()), FASE_MASUK_MAKS_MS));
   tickTimer = unref(setInterval(tick, TICK_MS));
   scheduleBroadcast();
@@ -313,6 +313,9 @@ function ledakan(pelaku, radius, damage, label) {
 
 // ---------- fisika ----------
 function tick() {
+  // Battle jalan penuh sejak fase masuk: fisika, bentrok, damage, upgrade
+  // dan gift aktif sambil peserta baru masuk. Gerbang tutup hanya mengubah
+  // KO jadi eliminasi supaya ronde bisa selesai dan ada juara.
   if (!state || (state.phase !== 'masuk' && state.phase !== 'bertarung')) return;
   const now = Date.now();
   if (state.phase === 'masuk') cekGerbang(now);

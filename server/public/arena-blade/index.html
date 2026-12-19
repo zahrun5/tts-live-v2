@@ -262,12 +262,12 @@ function statusTick(){
   if(fm.peringatan){
    const sebab=fm.alasanTutup==='target'?'peserta sudah '+fm.target
     :fm.alasanTutup==='sepi'?'sudah sepi':'waktu masuk habis';
-   statusEl.textContent='⚠️ Gerbang tutup dalam '+sisa+' detik ('+sebab+') · '+fm.peserta+'/'+fm.target+' peserta · jawab sekarang!';
+   statusEl.textContent='⚠️ Battle jalan terus, gerbang tutup dalam '+sisa+' detik ('+sebab+') · '+fm.peserta+'/'+fm.target+' peserta · yang belum masuk jawab sekarang!';
    if(sisa<=5&&sisa>0&&sisa!==hitungTerakhir){hitungTerakhir=sisa;bunyi('hitung');}
   }else{
    const maksSisa=Math.max(0,Math.round(((fm.maksTutupPada||s.endsAt)-(Date.now()+selisihJam))/1000));
    const mm=Math.floor(maksSisa/60),ss=String(maksSisa%60).padStart(2,'0');
-   statusEl.textContent='⏳ Fase masuk · '+fm.peserta+'/'+fm.target+' peserta · jawab benar buat masuk · gerbang tutup maks '+mm+':'+ss+' lagi';
+   statusEl.textContent='⚔️ Battle sudah jalan · '+fm.peserta+'/'+fm.target+' peserta · penonton baru masih bisa masuk, jawab benar! · gerbang tutup maks '+mm+':'+ss+' lagi';
   }
  }else if(s.phase==='bertarung'){
   statusEl.textContent='⚔️ Last blade standing · sisa '+(s.alive||0)+' blade · damage ×'+s.damageMult;
