@@ -150,12 +150,61 @@ for(let i=0;i<9;i++){const el=document.createElement('div');el.className='soalbo
 // TikTok jalan. Sekarang ring dan foto jadi sprite offscreen yang
 // digambar sekali lalu di-drawImage berputar; angka tengah tidak ikut
 // berputar karena digambar terpisah sesudah ring.
-const pemainCanvas=new Map(); // nama -> {x,y,tx,ty,vx,vy,tTarget,bilah,mati,img,fase}
+const pemainCanvas=new Map(); // nama -> {x,y,tx,ty,bilah,mati,img,fase}
 function buatPemain(p){
  let fase=0;for(const c of p.n)fase=(fase*31+c.charCodeAt(0))%628;
- const b={x:p.x,y:p.y,tx:p.x,ty:p.y,vx:0,vy:0,tTarget:0,bilah:p.bilah,mati:p.mati,img:p.img||'',fase:fase/100};
+ const b={x:p.x,y:p.y,tx:p.x,ty:p.y,bilah:p.bilah,mati:p.mati,img:p.img||'',fase:fase/100};
  pemainCanvas.set(p.n,b);
  return b;
+}
+// Buffer interpolasi posisi. Cara lama mengekstrapolasi dari snapshot
+// terakhir dengan kecepatan tebakan dari selisih kedatangan broadcast:
+// kalau broadcast datang tidak rata lewat tunnel, tebakan kecepatannya
+// ikut bergoyang dan gerakan tampak pelan-kencang seperti gas motor
+// dimainkan (terasa di HP refresh tinggi, tersamar di 60Hz). Sekarang
+// posisi digambar ~180ms di masa lalu, diinterpolasi linear antar dua
+// snapshot bertimestamp server. Jam render digeser bertahap (maks
+// +-12% laju) menuju targetnya, tidak pernah melompat, jadi kecepatan
+// tampak tetap di 60Hz maupun 120Hz. Snapshot telat: ekstrapolasi
+// sangat terbatas 50ms dari dua snapshot terakhir, lalu tahan.
+const BUFFER_INTERPOLASI_MS=180,EKSTRAPOLASI_MAKS_MS=50;
+let snapshotPosisi=[],sampelJam=[],seqTerakhir=-1,rondeSnapshot=-1,jamRender=null;
+function catatSnapshot(s){
+ if(s.round!==rondeSnapshot){rondeSnapshot=s.round;snapshotPosisi=[];jamRender=null;}
+ if(typeof s.seq==='number'){if(s.seq<=seqTerakhir)return;seqTerakhir=s.seq;}
+ const t=s.serverTime||Date.now();
+ const terakhir=snapshotPosisi[snapshotPosisi.length-1];
+ if(terakhir&&t<=terakhir.t)return;
+ const pos=new Map();
+ for(const p of s.players)pos.set(p.n,{x:p.x,y:p.y});
+ snapshotPosisi.push({t,pos});
+ while(snapshotPosisi.length>2&&snapshotPosisi[0].t<t-1000)snapshotPosisi.shift();
+ const now=performance.now();
+ sampelJam.push({at:now,off:t-now});
+ while(sampelJam.length&&sampelJam[0].at<now-5000)sampelJam.shift();
+}
+function posisiInterpolasi(nama,fallback){
+ if(jamRender===null||!snapshotPosisi.length)return fallback;
+ let sebelum=null,sebelum2=null,sesudah=null;
+ for(const snap of snapshotPosisi){
+  const p=snap.pos.get(nama);if(!p)continue;
+  if(snap.t<=jamRender){sebelum2=sebelum;sebelum={t:snap.t,x:p.x,y:p.y};}
+  else{sesudah={t:snap.t,x:p.x,y:p.y};break;}
+ }
+ if(sebelum&&sesudah){
+  const f=(jamRender-sebelum.t)/Math.max(1,sesudah.t-sebelum.t);
+  return{x:sebelum.x+(sesudah.x-sebelum.x)*f,y:sebelum.y+(sesudah.y-sebelum.y)*f};
+ }
+ if(sesudah)return sesudah; // baru masuk: tampil di titik spawn-nya
+ if(sebelum){
+  if(!sebelum2)return sebelum;
+  const dtS=Math.max(.001,(sebelum.t-sebelum2.t)/1000);
+  const vx=Math.max(-30,Math.min(30,(sebelum.x-sebelum2.x)/dtS));
+  const vy=Math.max(-30,Math.min(30,(sebelum.y-sebelum2.y)/dtS));
+  const lebih=Math.min(EKSTRAPOLASI_MAKS_MS,jamRender-sebelum.t)/1000;
+  return{x:sebelum.x+vx*lebih,y:sebelum.y+vy*lebih};
+ }
+ return fallback;
 }
 const spriteRing=new Map();
 function ambilSpriteRing(bilah,dmg){
@@ -278,18 +327,12 @@ function terimaState(s){
  stateTerakhir=s;
  faseSekarang=s.sudahMenyusut||(s.faseRonde&&s.faseRonde.sudahMenyusut)?'menyusut':s.phase;
  selisihJam=(s.serverTime||Date.now())-Date.now();
- const hidup=s.players.filter(p=>!p.mati).length;
+ catatSnapshot(s);
  const terlihat=new Set();
  for(const p of s.players){
   terlihat.add(p.n);
   let b=pemainCanvas.get(p.n);if(!b)b=buatPemain(p);
-  // Estimasi kecepatan dari selisih target antar broadcast, buat
-  // ekstrapolasi halus di gambarArena() (broadcast cuma 10x/detik).
-  const nowMs=performance.now();
-  if(b.tTarget){const dtS=Math.max(.03,(nowMs-b.tTarget)/1000);
-   b.vx=Math.max(-30,Math.min(30,(p.x-b.tx)/dtS));
-   b.vy=Math.max(-30,Math.min(30,(p.y-b.ty)/dtS));}
-  b.tx=p.x;b.ty=p.y;b.tTarget=nowMs;
+  b.tx=p.x;b.ty=p.y; // posisi terbaru buat pop; gambar pakai interpolasi
   b.bilah=p.bilah;b.mati=p.mati;if(p.img)b.img=p.img;
  }
  for(const nama of pemainCanvas.keys()){if(!terlihat.has(nama))pemainCanvas.delete(nama);}
@@ -361,8 +404,21 @@ ukurArena();window.addEventListener('resize',ukurArena);
 let langkahTerakhir=performance.now();
 function gambarArena(){
  const nowMs=performance.now();
- const dtF=Math.min(.05,(nowMs-langkahTerakhir)/1000);langkahTerakhir=nowMs;
- const k=1-Math.exp(-dtF*14); // smoothing berbasis waktu, sama di 60/120Hz
+ const dtMs=Math.min(50,nowMs-langkahTerakhir);langkahTerakhir=nowMs;
+ // Jam render: targetnya sekarang+offset jam server-buffer. Offset
+ // diambil dari sampel delay terkecil 5 detik terakhir (paling dekat
+ // jam server asli), lalu jam render mengejar target dengan laju
+ // dibatasi +-12% supaya koreksi jam tidak terasa sebagai denyut
+ // kecepatan. Berbasis dt frame sungguhan, benar di 60/90/120Hz.
+ if(sampelJam.length){
+  let offset=-Infinity;for(const sm of sampelJam)if(sm.off>offset)offset=sm.off;
+  const target=nowMs+offset-BUFFER_INTERPOLASI_MS;
+  if(jamRender===null||Math.abs(target-jamRender)>1000)jamRender=target;
+  else{
+   const laju=Math.max(.88,Math.min(1.12,1+(target-jamRender)*.0015));
+   jamRender+=dtMs*laju;
+  }
+ }
  if(kanvas.width!==Math.round(arenaW*skalaKanvas))ukurArena();
  ctx.setTransform(skalaKanvas,0,0,skalaKanvas,0,0);
  ctx.clearRect(0,0,arenaW,arenaH);
@@ -380,11 +436,7 @@ function gambarArena(){
  ctx.textAlign='center';ctx.textBaseline='middle';
  for(const [nama,b] of pemainCanvas){
   if(b.mati)continue;
-  // Ekstrapolasi maks 150ms melewati target broadcast terakhir, biar
-  // gerakan tidak patah-patah menunggu broadcast berikutnya.
-  const umur=Math.min(.15,Math.max(0,(nowMs-b.tTarget)/1000));
-  const gx=b.tx+b.vx*umur,gy=b.ty+b.vy*umur;
-  b.x+=(gx-b.x)*k;b.y+=(gy-b.y)*k;
+  const pos=posisiInterpolasi(nama,b);b.x=pos.x;b.y=pos.y;
   const px=b.x/100*arenaW,py=b.y/100*arenaH;
   const uk=ukuran(b,hidup),dr=uk*1.6,dmg=damageBilah(b.bilah);
   // Ring berputar: sprite digambar sekali per jumlah bilah/tier.

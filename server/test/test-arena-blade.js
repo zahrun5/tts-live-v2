@@ -504,3 +504,23 @@ test('overlay ringan: cache gambar, pop gabungan, feed dipakai ulang, bunyi diba
   assert.ok(html.includes('Math.min(window.devicePixelRatio||1,1.5)'), 'DPR canvas dibatasi 1.5');
   assert.ok(!html.includes('filter:drop-shadow'), 'tidak ada filter drop-shadow yang repaint');
 });
+
+test('gerakan rata: buffer interpolasi klien, snapshot ber-seq, pengali bertahap', () => {
+  game.init();
+  jawabBenar('Rata');
+  const a = game.buildStatePayload();
+  const b = game.buildStatePayload();
+  assert.equal(typeof a.serverTime, 'number');
+  assert.ok(b.seq > a.seq, 'seq snapshot harus naik');
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('BUFFER_INTERPOLASI_MS=180'), 'buffer interpolasi 180ms');
+  assert.ok(html.includes('posisiInterpolasi') && html.includes('jamRender'),
+    'posisi diinterpolasi antar snapshot, jam render digeser bertahap');
+  assert.ok(!html.includes('b.tTarget'), 'ekstrapolasi tebakan kedatangan lama sudah dibuang');
+  const src = fs.readFileSync(
+    path.join(__dirname, '..', 'games', 'arena-blade', 'index.js'), 'utf8');
+  assert.ok(src.includes('BROADCAST_MS = 67'), 'broadcast ~15x/detik buat buffer interpolasi');
+  assert.ok(src.includes('pengaliAktual'), 'pengali adaptif digeser bertahap, tidak melompat');
+  assert.ok(src.includes('broadcastTerakhir'), 'jadwal broadcast sejajar, tidak bergoyang 100-150ms');
+});

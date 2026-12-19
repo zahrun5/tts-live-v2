@@ -69,7 +69,8 @@ const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
 const TICK_MS = 50;                    // fisika 20x/detik
-const BROADCAST_MS = 100;              // siaran state maks 10x/detik
+const BROADCAST_MS = 67;               // siaran state maks ~15x/detik: snapshot lebih rapat
+                                       // buat buffer interpolasi klien, payload tetap ramping
 const MAKS_PEMAIN = 200;
 const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
 
@@ -132,6 +133,8 @@ let podiumTimer = null;
 let podiumBroadcastTimer = null;
 let broadcastTimer = null;
 let eventSeq = 0;
+let stateSeq = 0;          // nomor urut snapshot posisi buat klien
+let broadcastTerakhir = 0; // jadwal siaran sejajar, bukan 100-150ms acak
 
 function unref(t) { if (t && t.unref) t.unref(); return t; }
 function clearTimers() {
@@ -142,10 +145,16 @@ function clearTimers() {
 }
 function scheduleBroadcast() {
   if (!broadcast || broadcastTimer) return;
+  // Sejajarkan ke siaran terakhir. Cara lama (timer 100ms dari panggilan
+  // pertama, panggilan tick berikutnya baru sesudah timer mati) membuat
+  // jarak siaran bergoyang 100-150ms tergantung fase tick/event, dan
+  // goyangan itu yang terasa sebagai gerakan pelan-kencang di overlay.
+  const tunggu = Math.max(0, BROADCAST_MS - (Date.now() - broadcastTerakhir));
   broadcastTimer = unref(setTimeout(() => {
     broadcastTimer = null;
+    broadcastTerakhir = Date.now();
     if (broadcast) broadcast();
-  }, BROADCAST_MS));
+  }, tunggu));
 }
 const hidup = () => [...state.players.values()].filter((p) => !p.mati);
 const namaPendek = (n) => String(n).slice(0, 24);
@@ -230,7 +239,8 @@ function newRound() {
     phase: 'main', round, soal, players: new Map(), feed: [],
     startedAt: now, endsAt: now + RONDE_MS, menyusutPada: now + MENYUSUT_MS,
     sudahMenyusut: false, peringatanAkhir: false, sisaSatu: null, infoTerakhir: new Map(),
-    menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null
+    menyempit: 0, bentrokSeq: 0, juara: null, podium: [], endReason: null,
+    pengaliAktual: pengaliCepat(0)
   };
   catat('info', 'Arena dibuka, battle langsung jalan! Jawab soal buat ikut, bisa masuk kapan saja, ronde 10 menit');
   faseTimer = unref(setTimeout(() => cekRonde(Date.now()), RONDE_MS));
@@ -402,7 +412,14 @@ function tick() {
   const sx = state.menyempit;
   const sy = state.menyempit * 0.72;
 
-  const pengali = pengaliCepat(h.length);
+  // Pengali adaptif digeser bertahap ke targetnya (maks 0,5/detik),
+  // tidak melompat 1,6 -> 1,35 -> 1,15 saat jumlah hidup melewati
+  // ambang, supaya kecepatan semua bola tidak berubah mendadak.
+  const targetPengali = pengaliCepat(h.length);
+  const geserMaks = 0.5 * dt;
+  state.pengaliAktual += Math.max(-geserMaks,
+    Math.min(geserMaks, targetPengali - state.pengaliAktual));
+  const pengali = state.pengaliAktual;
   // Radius dihitung sekali per pemain per tick, bukan per pasangan
   // tabrakan (pasangan tumbuh kuadrat, radiusSatuan pakai exp).
   const radii = h.map((p) => radiusSatuan(p, h.length));
@@ -574,6 +591,7 @@ module.exports = {
         peringatanAkhir: state.peringatanAkhir
       },
       serverTime: now,
+      seq: ++stateSeq,
       hitungSisaSatu: state.sisaSatu ? {
         aktif: true, pemain: namaPendek(state.sisaSatu.pemain),
         mulaiPada: state.sisaSatu.mulaiPada, berakhirPada: state.sisaSatu.berakhirPada
@@ -589,8 +607,10 @@ module.exports = {
         n: namaPendek(p.nama),
         img: p.profileUrl || '',
         bilah: Math.max(0, p.bilah),
-        x: Math.round(p.x * 10) / 10,
-        y: Math.round((p.y / ARENA_H) * 1000) / 10,
+        // 2 desimal: 1 desimal membuat kecepatan antar snapshot
+        // bergerigi +-8% di kecepatan biasa, ikut terasa berdenyut.
+        x: Math.round(p.x * 100) / 100,
+        y: Math.round((p.y / ARENA_H) * 10000) / 100,
         mati: p.mati
       })),
       // waktu tidak dipakai overlay, jangan ikut disiarkan 10x/detik
