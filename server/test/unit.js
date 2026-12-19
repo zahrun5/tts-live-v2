@@ -53,6 +53,35 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
   ok(cleanProfileUrl('https://x.com/a" onerror="alert(1)') === '', 'URL dengan kutip (breakout atribut) ditolak');
   ok(cleanProfileUrl('https://x.com/<script>') === '', 'URL dengan < ditolak');
 
+  // ───────────── foto profil chat overlay (regresi kepala kucing) ─────────────
+  console.log('\n[chat overlay foto profil]');
+  {
+    const { Room } = require('../services/room');
+    const r = Object.create(Room.prototype);
+    r.username = 'tes'; r.sessionAvatars = {}; r.avatarType = 'emoji';
+    r.avatarSettings = { enabled: true }; r.isGeneratingNext = false;
+    r.voteController = { handleVoteComment: async () => {} };
+    r.activeGame = { parseComment: async () => null };
+    const keluar = [];
+    r.emit = (e, pl) => keluar.push([e, pl]);
+    let spawn = 0; r.emitAvatarSpawn = () => { spawn++; };
+    const cache = '/cache-img/0123456789abcdef0123456789abcdef';
+    await r.handleChat({ player: 'Rara', text: 'pertama', profileUrl: cache });
+    await r.handleChat({ player: 'Rara', text: 'kedua', profileUrl: cache });
+    await r.handleChat({ player: 'Rara', text: 'ketiga tanpa foto di event', profileUrl: '' });
+    await r.handleChat({ player: 'Bimo', text: 'http pertama', profileUrl: 'https://p16-sign.tiktokcdn.com/foto.jpg' });
+    await r.handleChat({ player: 'Bimo', text: 'http kedua', profileUrl: 'https://p16-sign.tiktokcdn.com/foto.jpg' });
+    const chat = keluar.filter(x => x[0] === 'chat:comment').map(x => x[1]);
+    ok(chat.length === 5 && chat[0].profileUrl === cache && chat[1].profileUrl === cache,
+      'komentar ke-2 penonton yang sama tetap membawa foto cache (bukan null/kepala kucing)');
+    ok(chat[2].profileUrl === cache, 'event tanpa foto memakai foto tersimpan dari komentar sebelumnya');
+    ok(chat[3].profileUrl.includes('tiktokcdn.com') && chat[4].profileUrl === chat[3].profileUrl,
+      'foto http juga tetap terkirim di komentar berikutnya');
+    ok(chat.every(c => !!c.emoji), 'emoji avatar selalu ikut terkirim');
+    ok(spawn === 2, 'avatar:spawn hanya saat penonton baru, bukan tiap komentar');
+    for (const a of Object.values(r.sessionAvatars)) clearTimeout(a.timer);
+  }
+
   // ───────────────────── safe.js (browser helper) ─────────────────────
   console.log('\n[public/shared/safe.js]');
   const vm = require('vm');
@@ -77,7 +106,7 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
       if (/\$\{(player|row\.player|p\.player|data\.player|profileUrl)\}/.test(ln) && !/textContent/.test(ln)) rawSinks.push(`${g}:${i + 1}`);
     });
   }
-  ok(games.length === 12, `12 game ditemukan (ada ${games.length})`);
+  ok(games.length === 17, `17 game ditemukan (ada ${games.length})`); // 16 game lama + Arena Blade
   ok(missing.length === 0, 'semua game memuat /shared/safe.js' + (missing.length ? ' — kurang: ' + missing : ''));
   ok(rawSinks.length === 0, 'tidak ada ${player}/${profileUrl} mentah di innerHTML' + (rawSinks.length ? ' — ' + rawSinks.join(', ') : ''));
 

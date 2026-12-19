@@ -553,9 +553,16 @@ class Room {
     if (existing) {
       clearTimeout(existing.timer);
       existing.lastActive = Date.now();
-      if (profileUrl && !existing.profileUrl) existing.profileUrl = profileUrl;
+      const profileBaru = !!(profileUrl && !existing.profileUrl);
+      if (profileBaru) existing.profileUrl = profileUrl;
       existing.timer = setTimeout(() => this.removeAvatar(name), AVATAR_TIMEOUT);
-      return null;
+      if (existing.timer.unref) existing.timer.unref();
+      // WAJIB tetap kembalikan emoji + foto yang tersimpan: pemanggil
+      // (handleChat) memakai nilai ini untuk chat:comment. Dulu di sini
+      // return null, jadi hanya komentar PERTAMA tiap penonton yang
+      // berfoto; komentar berikutnya profileUrl-nya null dan overlay-chat
+      // menampilkan emoji cadangan (kepala kucing) terus.
+      return { emoji: existing.emoji, avatarUrl: existing.profileUrl || profileUrl || '', useProfilePic: this.avatarType === 'tiktok', isNew: false, profileBaru };
     }
     if (Object.keys(this.sessionAvatars).length >= MAX_AVATARS) {
       const oldest = Object.entries(this.sessionAvatars).sort((a, b) => a[1].lastActive - b[1].lastActive)[0];
@@ -568,7 +575,7 @@ class Room {
     const timer = setTimeout(() => this.removeAvatar(name), AVATAR_TIMEOUT);
     if (timer.unref) timer.unref();
     this.sessionAvatars[name] = { emoji, profileUrl, lastActive: Date.now(), timer };
-    return { emoji, avatarUrl: profileUrl, useProfilePic: this.avatarType === 'tiktok' };
+    return { emoji, avatarUrl: profileUrl, useProfilePic: this.avatarType === 'tiktok', isNew: true, profileBaru: !!profileUrl };
   }
 
   resetSessionAvatars() {
@@ -886,11 +893,11 @@ class Room {
     const msg = (text || '').toString().slice(0, 120);
     if (!msg) return;
 
-    const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(name, profileUrl) || {};
-    if (emoji || (avatarUrl && useProfilePic)) {
+    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(name, profileUrl) || {};
+    if (isNew || profileBaru) {
       this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
-    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || null });
+    this.emit('chat:comment', { player: name, text: msg, emoji, profileUrl: avatarUrl || profileUrl || null });
 
     try {
       await this.voteController.handleVoteComment(msg, name);
@@ -1005,8 +1012,8 @@ class Room {
       });
     }
 
-    const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(player, payload.profileUrl) || {};
-    if (emoji || (avatarUrl && useProfilePic)) {
+    const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(player, payload.profileUrl) || {};
+    if (isNew || profileBaru) {
       this.emitAvatarSpawn({ player, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
     }
 
@@ -1031,8 +1038,8 @@ class Room {
       const result = this.activeGame.handleLike({ player: name, count: likeCount, profileUrl });
       if (result && result.ok) {
         this.recordRoundScore(name, result.points || 0); // tap: masuk skor ronde, bukan daftar jawaban
-        const { emoji, avatarUrl, useProfilePic } = this.assignAvatarIfNeeded(name, profileUrl) || {};
-        if (emoji || (avatarUrl && useProfilePic)) {
+        const { emoji, avatarUrl, useProfilePic, isNew, profileBaru } = this.assignAvatarIfNeeded(name, profileUrl) || {};
+        if (isNew || profileBaru) {
           this.emitAvatarSpawn({ player: name, emoji, profileUrl: avatarUrl, avatarType: this.avatarType });
         }
         if (this.activeGame.isComplete()) this.handleRoundCompleted();
