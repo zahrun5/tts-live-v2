@@ -410,14 +410,17 @@ test('state dan overlay tidak ada HP/poin/tukar lagi', () => {
   const iGrid = html.indexOf('id="grid"');
   assert.ok(iArena !== -1 && iBanner > iArena && iGrid > iBanner);
   assert.ok(html.includes('1 koin = 10 Blade'));
-  // Tulisan banner dulu, mawar sesudahnya, lalu deret gift 1..99 koin.
+  // Tulisan banner dulu, lalu deret gift asli 1..99 koin; mawar sekali,
+  // tanpa ikon emoji palsu.
   const iTulis = html.indexOf('1 koin = 10 Blade');
-  const iMawar = html.indexOf('alt="Rose"', iTulis);
   const iDeret = html.indexOf('deretGift', iTulis);
-  assert.ok(iTulis !== -1 && iMawar > iTulis && iDeret > iMawar,
-    'mawar di belakang tulisan, deret gift sesudahnya');
-  assert.ok(html.includes('alt="GG"') && html.includes('<small>99</small>'),
-    'deret gift populer berlabel koin sampai 99');
+  assert.ok(iTulis !== -1 && iDeret > iTulis, 'deret gift sesudah tulisan');
+  assert.equal((html.match(/alt="Rose"/g) || []).length, 1, 'mawar tampil sekali');
+  for (const e of ['🧴', '🍩', '🧢']) assert.ok(!html.includes(e), 'tanpa ikon palsu ' + e);
+  for (const n of ['GG', 'Heart', 'TikTok', 'Ice Cream Cone', 'Finger Heart',
+    'Chocolate', 'Perfume', 'Doughnut', 'Cap'])
+    assert.ok(html.includes(), 'ikon asli ' + n);
+  assert.ok(html.includes('<small>99</small>'), 'label koin sampai 99');
   assert.ok(html.includes('/cache-img/'));
   assert.ok(html.includes('alt="Rose"'));
   assert.ok(html.includes('alt="Finger Heart"'));

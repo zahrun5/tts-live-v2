@@ -13,18 +13,20 @@ const { cleanPlayerName, cleanProfileUrl } = require('./sanitize');
 const GIFT_UMUM = {
   5655: { name: 'Rose', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj.webp' },
   5487: { name: 'Finger Heart', coins: 5, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.webp' },
-  5658: { name: 'Perfume', coins: 20, img: '' },
-  5879: { name: 'Doughnut', coins: 30, img: '' },
-  6104: { name: 'Cap', coins: 99, img: '' },
+  5658: { name: 'Perfume', coins: 20, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/20b8f61246c7b6032777bb81bf4ee055~tplv-obj.webp' },
+  5879: { name: 'Doughnut', coins: 30, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/4e7ad6bdf0a1d860c538f38026d4e812~tplv-obj.webp' },
+  6104: { name: 'Cap', coins: 99, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/6c2ab2da19249ea570a2ece5e3377f04~tplv-obj.webp' },
+  6247: { name: 'Heart', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp' },
+  5269: { name: 'TikTok', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/802a21ae29f9fae5abe3693de9f874bd~tplv-obj.webp' },
+  5827: { name: 'Ice Cream Cone', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/968820bc85e274713c795a6aef3f7c67~tplv-obj.webp' },
+  19131: { name: 'Chocolate', coins: 10, img: 'https://p16-webcast.tiktokcdn.com/img/alisg/webcast-sg/resource/8e8bfebfad922eed81f4a31a114fc0d3.png~tplv-obj.webp' },
   6064: { name: 'GG', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp' }
 };
 
 // Daftarkan gambar gift umum + banner arena ke cache lokal STB sejak awal,
 // supaya request pertama dari HP langsung dilayani STB sendiri.
 imageCache.daftarkan([
-  ...Object.values(GIFT_UMUM).map((g) => g.img),
-  'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/dd300fd35a757d751301fba862a258f1~tplv-obj.webp' // Heart (banner arena)
-]);
+  ...Object.values(GIFT_UMUM).map((g) => g.img)]);
 
 const sessions = new Map(); // username -> { conn, tiktokUsername, intentional, retries, timer }
 const MAX_RETRIES = 10; // reconnect saat koneksi putus di tengah live (delay naik sampai maks 60 dtk)
