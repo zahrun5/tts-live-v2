@@ -46,7 +46,34 @@ test('tangga damage dari jumlah bilah', () => {
   assert.equal(game._damageBilah(20), 4);
   assert.equal(game._damageBilah(34), 4);
   assert.equal(game._damageBilah(35), 5);
-  assert.equal(game._damageBilah(200), 5);
+  // Di atas 100 bilah damage-nya 5% bilah sendiri, tanpa batas atas.
+  assert.equal(game._damageBilah(100), 5);
+  assert.equal(game._damageBilah(200), 10);
+  assert.equal(game._damageBilah(600), 30);
+  assert.equal(game._damageBilah(700), 35);
+  assert.equal(game._damageBilah(1000), 50);
+});
+
+test('duel raksasa 600 lawan 700: selisih melebar dan yang 600 bisa mati', async () => {
+  game.init();
+  jawabBenar('Raksasa600'); jawabBenar('Raksasa700');
+  await tabrakkan('Raksasa600', 600, 'Raksasa700', 700);
+  // Sekali tabrak: yang 600 kena 35, yang 700 kena 30.
+  assert.equal(pemain('Raksasa600').bilah, 565);
+  assert.equal(pemain('Raksasa700').bilah, 670);
+  // Simulasikan tabrakan berulang dengan rumus yang sama: selisih
+  // melebar tiap tabrakan dan yang 600 mati dalam jumlah masuk akal,
+  // bukan 120 tabrakan seperti damage mentok 5 dulu.
+  let a = 600; let b = 700; let tabrakan = 0;
+  while (a > 0 && tabrakan < 100) {
+    const kenaA = game._damageBilah(b);
+    const kenaB = game._damageBilah(a);
+    a -= kenaA; b -= kenaB; tabrakan++;
+    if (tabrakan === 1) assert.ok(b - a > 100, 'selisih harus melebar');
+  }
+  assert.ok(a <= 0, 'yang 600 harus bisa mati');
+  assert.ok(b > 0, 'yang 700 masih hidup');
+  assert.ok(tabrakan <= 30, `mati dalam ${tabrakan} tabrakan, harus masuk akal`);
 });
 
 test('masuk 5 bilah, benar berikutnya +1, Rose +5, Heart +25 (1 koin = 5 Blade)', () => {

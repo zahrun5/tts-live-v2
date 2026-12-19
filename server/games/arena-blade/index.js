@@ -17,11 +17,14 @@
 //                            Heart 5 koin +25), semua gift sama,
 //                            tidak ada efek khusus; gain dibatasi
 //                            maks +100 bilah per gift (usulan pus)
-//   damage tabrakan        : bertingkat dari jumlah bilah penyerang
-//                            1-4 bilah damage 1, 5-9 damage 2,
-//                            10-19 damage 3, 20-34 damage 4,
-//                            35+ damage 5. Tabrakan dua-duanya kena
-//                            damage lawan bersamaan.
+//   damage tabrakan        : yang terbesar antara tier bilah penyerang
+//                            (1-4 damage 1, 5-9 damage 2, 10-19
+//                            damage 3, 20-34 damage 4, 35+ damage 5)
+//                            dan 5% bilah penyerang, tanpa batas atas
+//                            (keputusan Paman 2026-12-19, supaya duel
+//                            raksasa seperti 600 lawan 700 bisa selesai
+//                            dengan ada yang mati). Tabrakan dua-duanya
+//                            kena damage lawan bersamaan.
 //   bonus eksekusi         : +3 bilah per korban yang mati olehmu
 //   bilah habis (<= 0)     : mati, keluar ronde, tidak bisa masuk lagi
 //                            ronde yang sama
@@ -70,14 +73,17 @@ const BROADCAST_MS = 100;              // siaran state maks 10x/detik
 const MAKS_PEMAIN = 200;
 const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
 
-// Damage tabrakan bertingkat dari jumlah bilah penyerang: makin banyak
-// bilah makin sakit, tapi penyerang tetap ikut kena damage lawan.
+// Damage tabrakan: tier dari jumlah bilah penyerang untuk yang kecil,
+// lalu 5% bilah sendiri untuk yang besar, tanpa batas atas. Contoh:
+// 35 bilah damage 5, 100 damage 5, 200 damage 10, 600 damage 30,
+// 700 damage 35. Penyerang tetap ikut kena damage lawan.
 function damageBilah(bilah) {
-  if (bilah >= 35) return 5;
-  if (bilah >= 20) return 4;
-  if (bilah >= 10) return 3;
-  if (bilah >= 5) return 2;
-  return 1;
+  let tier = 1;
+  if (bilah >= 35) tier = 5;
+  else if (bilah >= 20) tier = 4;
+  else if (bilah >= 10) tier = 3;
+  else if (bilah >= 5) tier = 2;
+  return Math.max(tier, Math.round(bilah * 0.05));
 }
 
 // Ukuran bola mengikuti jumlah bilah (bilah menipis = mengecil jelas),
