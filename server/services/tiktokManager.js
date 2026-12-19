@@ -14,7 +14,8 @@ const GIFT_UMUM = {
   5487: { name: 'Finger Heart', coins: 5, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj.webp' },
   5658: { name: 'Perfume', coins: 20, img: '' },
   5879: { name: 'Doughnut', coins: 30, img: '' },
-  6104: { name: 'Cap', coins: 99, img: '' }
+  6104: { name: 'Cap', coins: 99, img: '' },
+  6064: { name: 'GG', coins: 1, img: 'https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/3f02fa9594bd1495ff4e8aa5ae265eef~tplv-obj.webp' }
 };
 
 const sessions = new Map(); // username -> { conn, tiktokUsername, intentional, retries, timer }
