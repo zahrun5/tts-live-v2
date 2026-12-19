@@ -132,14 +132,14 @@ test('duel kecil 10 lawan 5: dua-duanya damage 1', async () => {
   assert.equal(pemain('Kecil').mati, false);
 });
 
-test('tabrakan 1 lawan 12: yang kecil mati, pengeksekusi +1 bilah bonus', async () => {
+test('tabrakan 1 lawan 12: yang kecil mati, pengeksekusi +3 bilah bonus', async () => {
   game.init();
   jawabBenar('Kecil'); jawabBenar('Besar');
   await tabrakkan('Kecil', 1, 'Besar', 12);
   assert.equal(pemain('Kecil').mati, true);
   assert.equal(pemain('Kecil').bilah, 0);
-  // Besar: 12 - 1 damage Kecil + 1 bonus eksekusi = 12.
-  assert.equal(pemain('Besar').bilah, 12);
+  // Besar: 12 - 1 damage Kecil + 3 bonus eksekusi = 14.
+  assert.equal(pemain('Besar').bilah, 14);
   const s = game.buildStatePayload();
   assert.ok(s.feed.some((f) => f.teks.includes('bonus eksekusi')));
   assert.ok(s.feed.some((f) => f.jenis === 'pop' && f.teks.includes('eksekusi')));
@@ -239,8 +239,8 @@ test('juara bilah terbanyak yang masih hidup, leaderboard 100/60/30', () => {
   map.get('Dimas').bilah = 25;
   map.get('Rara').bilah = 99;
   map.get('Rara').bilah = 0;
-  game._cekKO(map.get('Rara'), map.get('Sinta')); // Sinta 40 + 1 bonus
-  assert.equal(pemain('Sinta').bilah, 41);
+  game._cekKO(map.get('Rara'), map.get('Sinta')); // Sinta 40 + 3 bonus
+  assert.equal(pemain('Sinta').bilah, 43);
   const t0 = game.buildStatePayload().startedAt;
   game._cekRonde(t0 + 180000);
   const s = game.buildStatePayload();

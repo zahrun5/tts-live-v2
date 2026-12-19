@@ -29,7 +29,9 @@
 //                            600 lawan 700 tetap bisa selesai dengan
 //                            ada yang mati. Tabrakan dua-duanya kena
 //                            damage lawan bersamaan.
-//   bonus eksekusi         : +1 bilah per korban yang mati olehmu
+//   bonus eksekusi         : +3 bilah per korban yang mati olehmu
+//                            (dicoba lagi atas permintaan Paman
+//                            2026-12-19; kalau terlalu besar turun ke 2)
 //   bilah habis (<= 0)     : mati, tapi BISA HIDUP LAGI di ronde yang
 //                            sama (keputusan Paman 2026-12-19): jawab
 //                            benar pertama sesudah mati = hidup lagi
@@ -84,7 +86,7 @@ const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
 const BILAH_PER_KOIN = 10;             // gift +10 bilah per koin (1 koin = 10 Blade)
 const SISA_SATU_MS = 10 * 1000;        // hitung mundur akhir saat sisa 1 pemain sesudah menyusut
 const MAKS_BILAH_GIFT = 500;           // batas gain per gift: Cap 99 koin terasa besar, Lion tidak absurd
-const BONUS_EKSEKUSI = 1;              // +1 bilah per eksekusi
+const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
 const TICK_MS = 50;                    // fisika 20x/detik
@@ -485,7 +487,7 @@ function selesaiRonde(alasan) {
 function cekKO(p, oleh) {
   if (p.bilah > 0 || p.mati) return;
   p.mati = true;
-  // Bonus eksekusi: +1 bilah per korban ke pengeksekusinya. Kalau
+  // Bonus eksekusi: +3 bilah per korban ke pengeksekusinya. Kalau
   // pengeksekusi ikut mati di kejadian yang sama (bilah sudah <= 0 atau
   // sudah mati), tidak ada bonus dan tidak ada yang hidup lagi. Bunuh
   // diri tidak memberi bonus.
