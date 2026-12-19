@@ -689,7 +689,7 @@ test('overlay: tab bawah klasemen real-time gaya GP, bukan log', () => {
   assert.ok(html.includes('id="rekorMenang"'), 'panel rekor menang kanan atas tetap');
 });
 
-test('antrean soal bergeser: terjawab keluar, bawahnya naik, baru di paling bawah', () => {
+test('soal ganti di tempat: terjawab diganti di kotak sama, soal lain tidak bergerak', () => {
   game.init();
   const sebelum = game.buildStatePayload().soal;
   assert.equal(sebelum.length, 12);
@@ -701,11 +701,13 @@ test('antrean soal bergeser: terjawab keluar, bawahnya naik, baru di paling bawa
   game.handleAnswer({ arenaAnswer: Number(jawaban[1]), player: 'Geser' });
   const sesudah = game.buildStatePayload().soal;
   assert.equal(sesudah.length, 12);
-  // Soal 1 tetap, soal 3-12 geser naik satu posisi, soal baru paling bawah.
-  assert.equal(sesudah[0].id, sebelum[0].id);
-  for (let i = 1; i < 11; i++) assert.equal(sesudah[i].id, sebelum[i + 1].id);
-  assert.ok(!sebelum.some((s) => s.id === sesudah[11].id), 'soal baru masuk posisi terakhir');
-  assert.ok(!sesudah.some((s) => s.id === sebelum[1].id), 'soal terjawab keluar antrean');
+  // Semua soal lain tetap di posisinya; hanya kotak terjawab yang berganti.
+  for (let i = 0; i < 12; i++) {
+    if (i === 1) continue;
+    assert.equal(sesudah[i].id, sebelum[i].id, `soal posisi ${i} tidak bergerak`);
+  }
+  assert.ok(!sebelum.some((s) => s.id === sesudah[1].id), 'soal baru di kotak yang sama');
+  assert.ok(!sesudah.some((s) => s.id === sebelum[1].id), 'soal terjawab hilang');
   // Jawaban tetap unik, tidak ada duplikat.
   const jawabanBaru = game.getAdminAnswers().items
     .filter((i) => i.label.startsWith('Soal')).map((i) => i.answer);
@@ -718,7 +720,7 @@ test('antrean soal bergeser: terjawab keluar, bawahnya naik, baru di paling bawa
   assert.ok(Number.isInteger(pola) && pola >= 0 && pola < 6);
 });
 
-test('overlay: scene juara + mulai layar penuh, antrean soal FLIP, tema ronde', () => {
+test('overlay: scene juara + mulai layar penuh, soal ganti di tempat, tema ronde', () => {
   const html = fs.readFileSync(
     path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
   assert.ok(html.includes('#juara{position:fixed;inset:0;z-index:60'),
@@ -730,10 +732,12 @@ test('overlay: scene juara + mulai layar penuh, antrean soal FLIP, tema ronde', 
     'scene mulai ronde layar penuh');
   assert.ok(html.includes('RONDE ') && html.includes('MULAI!'),
     'hitung mundur mulai ronde');
-  assert.ok(html.includes('renderSoal(s.soal)') && html.includes('soalEls=new Map()'),
-    'antrean soal dikunci per id');
-  assert.ok(html.includes('getBoundingClientRect') && html.includes("soalbox keluar"),
-    'animasi geser FLIP + soal terjawab melayang keluar');
+  assert.ok(html.includes('renderSoal(s.soal)') && html.includes('soalSlots'),
+    'kotak soal tetap per posisi');
+  assert.ok(!html.includes('soalbox keluar') && !html.includes('soalKeluar'),
+    'tidak ada animasi soal terbang/bergeser');
+  assert.ok(html.includes("classList.add('kena')"),
+    'soal terjawab menyala hijau di tempat sebelum berganti');
   assert.ok(html.includes('body.tema1') && html.includes('body.tema3'),
     'tema warna arena berganti tiap ronde');
   assert.ok(html.includes('gambarLantai()') && html.includes('lantaiCache'),

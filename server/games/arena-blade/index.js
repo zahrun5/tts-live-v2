@@ -173,7 +173,7 @@ function pengaliCepat(jumlahHidup) {
 }
 
 // ---------- soal matematika ----------
-let soalSeq = 0; // id unik tiap soal, klien menggeser antrean pakai id ini
+let soalSeq = 0; // id unik tiap soal, klien mendeteksi kotak yang berganti pakai id ini
 function buatSoal(terpakai) {
   let t; let jw; let tries = 0;
   do {
@@ -597,11 +597,11 @@ module.exports = {
     if (idx === -1) return { ok: false, msg: 'Jawaban tidak ada di kotak' };
 
     const soalTerjawab = state.soal[idx];
-    // Antrean bergeser: soal terjawab keluar, soal 3-9 (di bawahnya)
-    // geser naik mengisi, soal baru masuk paling bawah. Bukan diganti
-    // di tempat yang sama, supaya layar terus bergerak/berubah.
-    state.soal.splice(idx, 1);
-    state.soal.push(buatSoal(state.soal.map((s) => s.jw)));
+    // Ganti di tempat: penonton protes soal bergeser bikin pusing dan
+    // susah fokus, jadi soal baru muncul di kotak yang sama dan soal
+    // lain tidak bergerak sama sekali.
+    const jawabanLain = state.soal.filter((_, i) => i !== idx).map((s) => s.jw);
+    state.soal[idx] = buatSoal(jawabanLain);
 
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { ok: false, msg: 'Arena penuh' };

@@ -74,13 +74,11 @@ body.tema3 .soalbox{background:linear-gradient(180deg,#ffe08a,#ffb03a);color:#3a
 #juara .podium div{white-space:nowrap}
 .qhead{text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffd166;margin:8px 0 6px}
 #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(17px,5.2vw,23px);letter-spacing:-.4px;line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .45s cubic-bezier(.25,.9,.3,1),background .18s,opacity .3s;will-change:transform}
+.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(17px,5.2vw,23px);letter-spacing:-.4px;line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:background .18s,box-shadow .18s}
 .soalbox small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;opacity:.72;text-transform:uppercase}
 .soalbox.kena{background:#2fbf71;color:#062b18}
-.soalbox.baru{animation:soalBaru .45s cubic-bezier(.25,.9,.3,1) both}
-@keyframes soalBaru{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
-.soalbox.keluar{position:fixed;z-index:20;pointer-events:none;background:#2fbf71;color:#062b18;animation:soalKeluar .5s ease-out both}
-@keyframes soalKeluar{to{opacity:0;transform:translateY(-30px) scale(1.12)}}
+.soalbox.baru{animation:soalBaru .5s ease-out both}
+@keyframes soalBaru{0%{box-shadow:0 0 0 3px #fff,0 0 22px rgba(255,255,255,.85)}100%{box-shadow:0 5px 16px rgba(255,150,0,.28)}}
 #klasemen{flex:1 1 auto;min-height:86px;overflow:hidden;margin-top:9px;background:linear-gradient(180deg,rgba(28,35,76,.92),rgba(12,16,38,.94));border:1px solid #39437a;border-radius:14px;padding:6px 8px 7px}
 #klasemen .kepalaKlasemen{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#ffd166;line-height:1.25;margin:0 2px 5px}
 #klasemen .kepalaKlasemen .sisaWaktu{color:#eef1ff;letter-spacing:.4px;font-variant-numeric:tabular-nums}
@@ -224,53 +222,37 @@ document.getElementById('bsuara').onclick=function(){
 
 // ---------- render ----------
 let soalTerakhir='',feedTerakhir=0,bentrokTerakhir=0,stateTerakhir=null,selisihJam=0,hitungTerakhir=-1,dindingCanvas=-1;
-// Antrean soal bergeser: elemen soal dikunci per id soal dari server.
-// Soal terjawab keluar (clone hijau melayang), soal di bawahnya geser
-// naik ke posisi barunya (FLIP transform), soal baru masuk paling
-// bawah. Layar terus bergerak, tidak diganti diam di tempat yang sama.
-const soalEls=new Map(); // id -> {el,sp}
-function buatElSoal(s){
- const el=document.createElement('div');el.className='soalbox baru';
+// Soal ganti di tempat: 12 kotak tetap, tidak pernah berpindah.
+// Soal terjawab menyala hijau sebentar di kotaknya, lalu soal baru
+// muncul di kotak yang sama dengan sorotan halus. Soal lain diam,
+// penonton bisa tetap fokus (protes soal bergeser bikin pusing).
+const soalSlots=[]; // per posisi: {el,sp,id,timer}
+function buatSlotSoal(){
+ const el=document.createElement('div');el.className='soalbox';
  const sm=document.createElement('small');sm.textContent='+1 bilah';
- const sp=document.createElement('span');sp.textContent=s.t;el.append(sm,sp);
- setTimeout(()=>el.classList.remove('baru'),500);
- return {el,sp};
+ const sp=document.createElement('span');el.append(sm,sp);
+ grid.appendChild(el);
+ return {el,sp,id:null,timer:null};
 }
 function renderSoal(daftar){
  const soal=(daftar||[]).map(s=>typeof s==='string'?{id:s,t:s}:s);
  const kunci=soal.map(s=>s.id).join('|');
  if(kunci===soalTerakhir)return;soalTerakhir=kunci;
- // Posisi lama tiap soal yang masih ada, buat animasi geser FLIP.
- const rectLama=new Map();
- for(const [id,entri] of soalEls)rectLama.set(id,entri.el.getBoundingClientRect());
- const idBaru=new Set(soal.map(s=>s.id));
- for(const [id,entri] of [...soalEls]){
-  if(idBaru.has(id))continue;
-  // Soal terjawab: clone hijau melayang keluar dari posisi lamanya.
-  const r=entri.el.getBoundingClientRect();
-  const clone=entri.el.cloneNode(true);clone.className='soalbox keluar';
-  clone.style.left=r.left+'px';clone.style.top=r.top+'px';
-  clone.style.width=r.width+'px';clone.style.height=r.height+'px';
-  document.body.appendChild(clone);setTimeout(()=>clone.remove(),520);
-  entri.el.remove();soalEls.delete(id);
- }
- for(const s of soal){
-  let entri=soalEls.get(s.id);
-  if(!entri){entri=buatElSoal(s);soalEls.set(s.id,entri);}
-  if(entri.sp.textContent!==s.t)entri.sp.textContent=s.t;
-  grid.appendChild(entri.el); // urutan DOM = urutan antrean server
- }
- // FLIP: balikkan dulu ke posisi lama, lalu lepaskan biar geser halus.
- for(const s of soal){
-  const entri=soalEls.get(s.id),lama=rectLama.get(s.id);
-  if(!lama)continue;
-  const kini=entri.el.getBoundingClientRect();
-  const dx=lama.left-kini.left,dy=lama.top-kini.top;
-  if(!dx&&!dy)continue;
-  entri.el.style.transition='none';
-  entri.el.style.transform='translate('+dx+'px,'+dy+'px)';
-  requestAnimationFrame(()=>{entri.el.style.transition='';entri.el.style.transform='';});
- }
+ while(soalSlots.length<soal.length)soalSlots.push(buatSlotSoal());
+ soal.forEach((s,i)=>{
+  const slot=soalSlots[i];
+  if(slot.id===s.id)return;
+  if(slot.id===null){slot.id=s.id;slot.sp.textContent=s.t;return;}
+  // Terjawab: hijau sebentar, lalu ganti teks di kotak yang sama.
+  clearTimeout(slot.timer);slot.id=s.id;
+  slot.el.classList.remove('baru');slot.el.classList.add('kena');
+  slot.timer=setTimeout(()=>{
+   slot.sp.textContent=s.t;
+   slot.el.classList.remove('kena');
+   slot.el.classList.add('baru');
+   slot.timer=setTimeout(()=>slot.el.classList.remove('baru'),520);
+  },380);
+ });
 }
 
 // Arena digambar di SATU canvas. Dulu tiap bola = 10 elemen DOM/SVG
