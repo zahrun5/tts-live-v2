@@ -51,6 +51,11 @@
 //    room tidak membanjiri socket + leaderboard tiap jawaban. State
 //    disiarkan lewat broadcaster (di-throttle). Poin leaderboard diberikan
 //    sekali di akhir ronde lewat callback addScore (juara + podium).
+//  - Rekor kemenangan (juara ronde terbanyak) disimpan persisten per
+//    room di rekor-menang.json di folder game milik room ini
+//    (data/rooms/<username>/games/arena-blade/), jadi melewati restart
+//    server dan ronde. syncTemplate hanya menimpa file .js, file rekor
+//    tidak ketimpa update kode. Template repo tidak membawa file rekor.
 //  - Gift TIDAK lewat mapping gift trigger biasa: giftTrigger mendelegasikan
 //    ke handleGift() game aktif kalau ada, jadi gift besar tidak memicu
 //    next_question di tengah arena.
@@ -79,6 +84,55 @@ const BROADCAST_MS = 67;               // siaran state maks ~15x/detik: snapshot
                                        // buat buffer interpolasi klien, payload tetap ramping
 const MAKS_PEMAIN = 200;
 const POIN_JUARA = [100, 60, 30];      // poin leaderboard juara + podium
+
+const fs = require('fs');
+const path = require('path');
+// File rekor kemenangan per room. Di produksi modul ini jalan dari
+// salinan folder games milik room, jadi __dirname adalah folder room
+// itu sendiri. Test mengarahkan ke file temp lewat env supaya repo
+// template tidak kotor data juara test.
+const REKOR_FILE = process.env.ARENA_BLADE_REKOR_FILE
+  || path.join(__dirname, 'rekor-menang.json');
+let rekorMenang = null; // { nama: jumlahMenang }, dimuat sekali malas
+function muatRekor() {
+  if (rekorMenang) return rekorMenang;
+  rekorMenang = {};
+  try {
+    const data = JSON.parse(fs.readFileSync(REKOR_FILE, 'utf8'));
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      for (const [nama, n] of Object.entries(data)) {
+        const jumlah = Math.floor(Number(n));
+        if (nama && jumlah > 0) rekorMenang[String(nama).slice(0, 64)] = jumlah;
+      }
+    }
+  } catch (e) { /* belum ada file / rusak: mulai dari kosong, jangan crash */ }
+  return rekorMenang;
+}
+function simpanRekor() {
+  try {
+    const tmp = REKOR_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(rekorMenang), 'utf8');
+    fs.renameSync(tmp, REKOR_FILE); // atomik: restart di tengah tidak merusak
+  } catch (e) { /* rekor gagal simpan tidak boleh menjatuhkan ronde */ }
+}
+function catatKemenangan(nama) {
+  if (!nama) return;
+  const rekor = muatRekor();
+  rekor[nama] = (rekor[nama] || 0) + 1;
+  // Jaga file tetap ramping: simpan 200 teratas saja.
+  const entri = Object.entries(rekor);
+  if (entri.length > 200) {
+    entri.sort((a, b) => b[1] - a[1]);
+    rekorMenang = Object.fromEntries(entri.slice(0, 200));
+  }
+  simpanRekor();
+}
+function rekorTeratas() {
+  return Object.entries(muatRekor())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 5)
+    .map(([player, menang]) => ({ player: String(player).slice(0, 24), menang }));
+}
 
 // Damage tabrakan: tier dari jumlah bilah penyerang untuk yang kecil,
 // lalu 5% bilah sendiri untuk yang besar, tanpa batas atas. Contoh:
@@ -369,6 +423,8 @@ function selesaiRonde(alasan) {
   state.podium = urutBilah.slice(0, 3).map((p) => ({ player: namaPendek(p.nama), bilah: Math.max(0, p.bilah) }));
   catat('juara', `${juara ? juara.nama : '-'} juara bilah terbanyak (${juara ? Math.max(0, juara.bilah) : 0} bilah)!`,
     { player: juara ? juara.nama : '' });
+  // Rekor kemenangan persisten per room: juara ronde +1 menang.
+  if (juara) catatKemenangan(juara.nama);
   // Poin leaderboard sekali di akhir: juara 100, podium berikutnya 60/30.
   if (typeof addScoreFn === 'function') {
     state.podium.forEach((p, i) => {
@@ -626,6 +682,7 @@ module.exports = {
       feed: state.feed.map(({ waktu, ...f }) => f),
       juara: state.juara,
       podium: state.podium,
+      rekorMenang: rekorTeratas(),
       endReason: state.endReason
     };
   },
@@ -646,6 +703,7 @@ module.exports = {
   _cekRonde: cekRonde,
   _cekKO: cekKO,
   _pemainUntukTest: () => state.players,
+  _rekorTeratas: rekorTeratas,
   _damageBilah: damageBilah,
   _pengaliCepat: pengaliCepat
 };

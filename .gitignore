@@ -25,3 +25,6 @@ client/src/.hermes-tmp.*
 
 # Keluaran alat audit bank (laporan + cache AI)
 server/tools/out/
+
+# Rekor kemenangan Arena Blade per room (data, bukan kode)
+server/games/arena-blade/rekor-menang.json

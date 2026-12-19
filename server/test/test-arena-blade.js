@@ -2,6 +2,10 @@
 // Jalankan: node --test server/test/test-arena-blade.js
 'use strict';
 
+// Rekor kemenangan test diarahkan ke file temp, jangan mengotori repo.
+process.env.ARENA_BLADE_REKOR_FILE = require('node:path').join(
+  require('node:os').tmpdir(), 'arena-blade-rekor-test-' + process.pid + '.json');
+try { require('node:fs').unlinkSync(process.env.ARENA_BLADE_REKOR_FILE); } catch (e) {}
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -564,4 +568,41 @@ test('foto profil: path cache lokal lolos sanitize dan sampai ke bola', () => {
   assert.equal(pemain('Berfoto').img, lokal);
   game.handleGift({ sender: 'GiftBerfoto', giftName: 'Rose', giftCoins: 1, profileUrl: lokal });
   assert.equal(pemain('GiftBerfoto').img, lokal);
+});
+
+test('rekor kemenangan: juara +1, tersimpan persisten, payload 5 teratas', () => {
+  game.init();
+  jawabBenar('RekorSatu'); jawabBenar('RekorDua');
+  const map = game._pemainUntukTest();
+  map.get('RekorSatu').bilah = 50;
+  map.get('RekorDua').bilah = 10;
+  const sebelum = (game._rekorTeratas().find((r) => r.player === 'RekorSatu') || {}).menang || 0;
+  const t0 = game.buildStatePayload().startedAt;
+  game._cekRonde(t0 + 180000);
+  const s = game.buildStatePayload();
+  assert.equal(s.juara, 'RekorSatu');
+  const entri = s.rekorMenang.find((r) => r.player === 'RekorSatu');
+  assert.ok(entri, 'juara harus masuk rekorMenang payload');
+  assert.equal(entri.menang, sebelum + 1);
+  assert.ok(s.rekorMenang.length <= 5);
+  // Urut menurun jumlah menang.
+  for (let i = 1; i < s.rekorMenang.length; i++) {
+    assert.ok(s.rekorMenang[i - 1].menang >= s.rekorMenang[i].menang);
+  }
+  // Persisten di file: isi file memuat hitungan yang sama.
+  const diFile = JSON.parse(fs.readFileSync(process.env.ARENA_BLADE_REKOR_FILE, 'utf8'));
+  assert.equal(diFile.RekorSatu, sebelum + 1);
+  game.init();
+});
+
+test('overlay: panel rekor menang kanan atas transparan, soal dibesarkan', () => {
+  const html = fs.readFileSync(
+    path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');
+  assert.ok(html.includes('id="rekorMenang"'), 'panel rekor menang ada');
+  assert.ok(html.includes('👑 Rekor Menang'), 'judul rekor menang');
+  assert.ok(html.includes('#rekorMenang{position:absolute;top:8px;right:8px'),
+    'panel di kanan atas arena');
+  assert.ok(html.includes('background:rgba(10,12,28,.55)'), 'latar agak transparan');
+  assert.ok(html.includes('renderRekor(s.rekorMenang)'), 'rekor dirender dari payload');
+  assert.ok(html.includes('font-size:clamp(21px,6.4vw,26px)'), 'angka soal dibesarkan 21-26px responsif');
 });

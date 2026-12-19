@@ -14,7 +14,7 @@
 body{margin:0;font-family:'Baloo 2',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff;display:flex;justify-content:center;overflow:hidden}
 .wrap{width:min(520px,100vw);height:100dvh;padding:10px 12px;background:radial-gradient(120% 60% at 50% 0%,#1d2650 0%,#0b0e1a 60%);display:flex;flex-direction:column}
 h1{font-size:21px;font-weight:800;margin:0;text-align:center}
-#arena{position:relative;height:44dvh;margin-top:8px;min-height:320px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
+#arena{position:relative;height:40dvh;margin-top:8px;min-height:280px;border:3px solid #4a57a0;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(140,160,255,.05) 0 1px,transparent 1px 44px),radial-gradient(90% 90% at 50% 45%,#232c5c 0%,#121733 55%,#0a0d20 100%)}
 #kanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
 .pop{position:absolute;font-weight:900;color:#7CFC9A;text-shadow:0 1px 4px #000;animation:naik 1.4s ease-out forwards;pointer-events:none;z-index:9;display:flex;align-items:center;gap:4px;transform:translateX(-50%)}
 .pop img{width:34px;height:34px;object-fit:contain}
@@ -22,6 +22,12 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #bannerGift img{width:30px;height:30px;object-fit:contain}
 #bannerGift b{color:#ffd166}
 @keyframes naik{to{transform:translateY(-46px);opacity:0}}
+#rekorMenang{position:absolute;top:8px;right:8px;z-index:8;pointer-events:none;background:rgba(10,12,28,.55);border:1px solid rgba(255,209,102,.35);border-radius:12px;padding:7px 10px;min-width:132px;max-width:48%;font-size:12.5px;font-weight:800;color:#eef1ff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+#rekorMenang .judulRekor{color:#ffd166;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;white-space:nowrap}
+#rekorMenang .barisRekor{display:flex;align-items:center;gap:6px;line-height:1.45}
+#rekorMenang .peringkat{color:#ffd166;width:14px;text-align:right}
+#rekorMenang .namaRekor{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:88px}
+#rekorMenang .jumlahRekor{color:#ffd166}
 #juara{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,20,.78);text-align:center;padding:16px}
 #juara.tampil{animation:juaraMasuk .45s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes juaraMasuk{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
@@ -29,12 +35,12 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 #juara .namaJuara{font-size:30px;font-weight:800;color:#ffd166;text-shadow:0 2px 10px rgba(255,170,0,.65);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #juara .podium{font-size:16px;font-weight:800;color:#dfe6ff;line-height:1.65;margin-top:8px}
 #juara .podium div{white-space:nowrap}
-.qhead{text-align:center;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffd166;margin:10px 0 7px}
-#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:7px 3px;text-align:center;font-size:18px;font-weight:900;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .18s,background .18s}
-.soalbox small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.6px;opacity:.72;text-transform:uppercase}
+.qhead{text-align:center;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#ffd166;margin:8px 0 6px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.soalbox{background:linear-gradient(180deg,#ffb300,#ff8a00);color:#231300;border-radius:13px;padding:9px 2px;text-align:center;font-size:clamp(21px,6.4vw,26px);line-height:1.15;font-weight:900;white-space:nowrap;box-shadow:0 5px 16px rgba(255,150,0,.28);transition:transform .18s,background .18s}
+.soalbox small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;opacity:.72;text-transform:uppercase}
 .soalbox.kena{background:#2fbf71;color:#062b18;transform:scale(1.06)}
-#feed{flex:1 1 auto;min-height:52px;overflow:hidden;margin-top:9px;background:rgba(255,255,255,.05);border:1px solid #2b3468;border-radius:14px;padding:7px 11px;font-size:13px;line-height:1.5}
+#feed{flex:1 1 auto;min-height:44px;overflow:hidden;margin-top:9px;background:rgba(255,255,255,.05);border:1px solid #2b3468;border-radius:14px;padding:7px 11px;font-size:13px;line-height:1.5}
 #feed b{color:#ffd166}
 #feed img.giftFeed{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:4px}
 #bsuara{border:0;border-radius:12px;padding:10px 6px;font-size:13.5px;font-weight:800;cursor:pointer;background:#39437a;color:#fff;margin-top:8px;font-family:inherit}
@@ -52,6 +58,7 @@ h1{font-size:21px;font-weight:800;margin:0;text-align:center}
 <h1>⚔️ Arena Blade Matematika</h1>
 <div id="arena">
  <canvas id="kanvas"></canvas>
+ <div id="rekorMenang"><div class="judulRekor">👑 Rekor Menang</div><div id="daftarRekor"></div></div>
  <div id="juara"></div>
 </div>
 <div id="bannerGift"><img src="/cache-img/d568060888663f54cc25bba90901f011" alt="Rose" onerror="this.remove()"><span>Gift <b>1 koin = 5 Blade</b></span><img src="/cache-img/e4a6b3d845c705eadd462c0ffcd983b9" alt="Finger Heart" onerror="this.remove()"><img src="/cache-img/90f44aad4d4be8a281189a42c7626711" alt="Heart" onerror="this.remove()"></div>
@@ -325,9 +332,31 @@ function jadwalRenderFeed(daftar){
  feedJadwal=setTimeout(renderFeed,tunggu);
 }
 
+const daftarRekor=document.getElementById('daftarRekor');
+const barisRekor=[];
+for(let i=0;i<5;i++){const d=document.createElement('div');d.className='barisRekor';d.style.display='none';
+ const rk=document.createElement('span');rk.className='peringkat';
+ const nm=document.createElement('span');nm.className='namaRekor';
+ const jm=document.createElement('span');jm.className='jumlahRekor';
+ d.append(rk,nm,jm);daftarRekor.appendChild(d);barisRekor.push({d,rk,nm,jm});}
+let rekorTanda='';
+function renderRekor(daftar){
+ const tampil=(daftar||[]).slice(0,5);
+ const tanda=tampil.map(r=>r.player+':'+r.menang).join('|');
+ if(tanda===rekorTanda)return;rekorTanda=tanda;
+ barisRekor.forEach((baris,i)=>{
+  const r=tampil[i];
+  if(!r&&i===0){baris.d.style.display='';baris.rk.textContent='';
+   baris.nm.textContent='belum ada juara';baris.jm.textContent='';return;}
+  if(!r){baris.d.style.display='none';return;}
+  baris.d.style.display='';
+  baris.rk.textContent=i+1;baris.nm.textContent=r.player;
+  baris.jm.textContent=r.menang+'×';});
+}
 function terimaState(s){
  if(!s||!Array.isArray(s.players))return;
  stateTerakhir=s;
+ renderRekor(s.rekorMenang);
  faseSekarang=s.sudahMenyusut||(s.faseRonde&&s.faseRonde.sudahMenyusut)?'menyusut':s.phase;
  selisihJam=(s.serverTime||Date.now())-Date.now();
  catatSnapshot(s);
@@ -341,7 +370,7 @@ function terimaState(s){
  for(const nama of pemainCanvas.keys()){if(!terlihat.has(nama))pemainCanvas.delete(nama);}
  const soalKey=(s.soal||[]).join('|');
  if(soalKey!==soalTerakhir){soalTerakhir=soalKey;
-  (s.soal||[]).forEach((t,i)=>{if(soalEls[i])soalEls[i].sp.textContent=t+' = ?';});}
+  (s.soal||[]).forEach((t,i)=>{if(soalEls[i])soalEls[i].sp.textContent=t;});}
 
  if(s.bentrokSeq>bentrokTerakhir){bentrokTerakhir=s.bentrokSeq;bunyi('bentrok');}
 
