@@ -40,17 +40,14 @@ test('parse komentar: angka jawaban saja, huruf tukar sudah tidak ada', () => {
   assert.equal(game.parseComment('halo semua'), null);
 });
 
-test('tangga damage dari jumlah bilah', () => {
-  assert.equal(game._damageBilah(1), 1);
-  assert.equal(game._damageBilah(4), 1);
-  assert.equal(game._damageBilah(5), 2);
-  assert.equal(game._damageBilah(9), 2);
-  assert.equal(game._damageBilah(10), 3);
-  assert.equal(game._damageBilah(19), 3);
-  assert.equal(game._damageBilah(20), 4);
-  assert.equal(game._damageBilah(34), 4);
-  assert.equal(game._damageBilah(35), 5);
-  // Di atas 100 bilah damage-nya 5% bilah sendiri, tanpa batas atas.
+test('damage 5% murni dari jumlah bilah, minimal 1, tanpa tingkatan', () => {
+  // 1-29 bilah damage 1: yang 10 bilah pukulannya sama dengan yang 5.
+  for (const bilah of [1, 4, 5, 9, 10, 19, 29]) {
+    assert.equal(game._damageBilah(bilah), 1, `${bilah} bilah`);
+  }
+  assert.equal(game._damageBilah(30), 2);
+  assert.equal(game._damageBilah(49), 2);
+  assert.equal(game._damageBilah(50), 3);
   assert.equal(game._damageBilah(100), 5);
   assert.equal(game._damageBilah(200), 10);
   assert.equal(game._damageBilah(600), 30);
@@ -114,32 +111,35 @@ test('gift raksasa dibatasi maks +100 bilah, semua gift sama', () => {
   assert.equal(pemain('Biasa').mati, false);
 });
 
-test('tabrakan 5 lawan 5: dua-duanya kurang 2', async () => {
+test('tabrakan 5 lawan 5: dua-duanya kurang 1', async () => {
   game.init();
   jawabBenar('A'); jawabBenar('B');
   await tabrakkan('A', 5, 'B', 5);
-  assert.equal(pemain('A').bilah, 3);
-  assert.equal(pemain('B').bilah, 3);
+  assert.equal(pemain('A').bilah, 4);
+  assert.equal(pemain('B').bilah, 4);
   assert.equal(pemain('A').mati, false);
   assert.equal(pemain('B').mati, false);
 });
 
-test('tabrakan 5 lawan 12: yang kecil kurang 3, yang besar kurang 2', async () => {
+test('duel kecil 10 lawan 5: dua-duanya damage 1', async () => {
   game.init();
-  jawabBenar('Kecil'); jawabBenar('Besar');
-  await tabrakkan('Kecil', 5, 'Besar', 12);
-  assert.equal(pemain('Kecil').bilah, 2);
-  assert.equal(pemain('Besar').bilah, 10);
+  jawabBenar('Besar'); jawabBenar('Kecil');
+  await tabrakkan('Besar', 10, 'Kecil', 5);
+  // Yang 10 unggul karena bilahnya lebih banyak, bukan pukulannya.
+  assert.equal(pemain('Besar').bilah, 9);
+  assert.equal(pemain('Kecil').bilah, 4);
+  assert.equal(pemain('Besar').mati, false);
+  assert.equal(pemain('Kecil').mati, false);
 });
 
-test('tabrakan 3 lawan 12: yang kecil mati, pengeksekusi +3 bilah bonus', async () => {
+test('tabrakan 1 lawan 12: yang kecil mati, pengeksekusi +1 bilah bonus', async () => {
   game.init();
   jawabBenar('Kecil'); jawabBenar('Besar');
-  await tabrakkan('Kecil', 3, 'Besar', 12);
+  await tabrakkan('Kecil', 1, 'Besar', 12);
   assert.equal(pemain('Kecil').mati, true);
   assert.equal(pemain('Kecil').bilah, 0);
-  // Besar: 12 - 1 damage Kecil + 3 bonus eksekusi = 14.
-  assert.equal(pemain('Besar').bilah, 14);
+  // Besar: 12 - 1 damage Kecil + 1 bonus eksekusi = 12.
+  assert.equal(pemain('Besar').bilah, 12);
   const s = game.buildStatePayload();
   assert.ok(s.feed.some((f) => f.teks.includes('bonus eksekusi')));
   assert.ok(s.feed.some((f) => f.jenis === 'pop' && f.teks.includes('eksekusi')));
@@ -239,8 +239,8 @@ test('juara bilah terbanyak yang masih hidup, leaderboard 100/60/30', () => {
   map.get('Dimas').bilah = 25;
   map.get('Rara').bilah = 99;
   map.get('Rara').bilah = 0;
-  game._cekKO(map.get('Rara'), map.get('Sinta')); // Sinta 40 + 3 bonus
-  assert.equal(pemain('Sinta').bilah, 43);
+  game._cekKO(map.get('Rara'), map.get('Sinta')); // Sinta 40 + 1 bonus
+  assert.equal(pemain('Sinta').bilah, 41);
   const t0 = game.buildStatePayload().startedAt;
   game._cekRonde(t0 + 180000);
   const s = game.buildStatePayload();

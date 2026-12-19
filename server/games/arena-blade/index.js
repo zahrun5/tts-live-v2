@@ -17,15 +17,18 @@
 //                            Heart 5 koin +25), semua gift sama,
 //                            tidak ada efek khusus; gain dibatasi
 //                            maks +100 bilah per gift (usulan pus)
-//   damage tabrakan        : yang terbesar antara tier bilah penyerang
-//                            (1-4 damage 1, 5-9 damage 2, 10-19
-//                            damage 3, 20-34 damage 4, 35+ damage 5)
-//                            dan 5% bilah penyerang, tanpa batas atas
-//                            (keputusan Paman 2026-12-19, supaya duel
-//                            raksasa seperti 600 lawan 700 bisa selesai
-//                            dengan ada yang mati). Tabrakan dua-duanya
-//                            kena damage lawan bersamaan.
-//   bonus eksekusi         : +3 bilah per korban yang mati olehmu
+//   damage tabrakan        : 5% bilah penyerang dibulatkan, minimal 1,
+//                            tanpa tingkatan lantai dan tanpa batas
+//                            atas (keputusan Paman 2026-12-19: 1-29
+//                            bilah damage 1, 30-49 damage 2, 50
+//                            damage 3, 100 damage 5, 600 damage 30).
+//                            Yang besar unggul karena bilahnya lebih
+//                            banyak, bukan pukulannya lebih sakit di
+//                            ukuran kecil, dan duel raksasa seperti
+//                            600 lawan 700 tetap bisa selesai dengan
+//                            ada yang mati. Tabrakan dua-duanya kena
+//                            damage lawan bersamaan.
+//   bonus eksekusi         : +1 bilah per korban yang mati olehmu
 //   bilah habis (<= 0)     : mati, tapi BISA HIDUP LAGI di ronde yang
 //                            sama (keputusan Paman 2026-12-19): jawab
 //                            benar pertama sesudah mati = hidup lagi
@@ -76,7 +79,7 @@ const BILAH_BENAR = 1;                 // jawab benar lagi +1 bilah
 const BILAH_PER_KOIN = 5;              // gift +5 bilah per koin (1 koin = 5 Blade)
 const SISA_SATU_MS = 10 * 1000;        // hitung mundur akhir saat sisa 1 pemain sesudah menyusut
 const MAKS_BILAH_GIFT = 100;           // batas gain per gift (usulan pus)
-const BONUS_EKSEKUSI = 3;              // +3 bilah per eksekusi
+const BONUS_EKSEKUSI = 1;              // +1 bilah per eksekusi
 const ARENA_W = 100;                   // ruang fisika: lebar 100 satuan
 const ARENA_H = 72;                    // tinggi 72 satuan (rasio arena di layar)
 const TICK_MS = 50;                    // fisika 20x/detik
@@ -135,17 +138,12 @@ function rekorTeratas() {
     .map(([player, menang]) => ({ player: String(player).slice(0, 24), menang }));
 }
 
-// Damage tabrakan: tier dari jumlah bilah penyerang untuk yang kecil,
-// lalu 5% bilah sendiri untuk yang besar, tanpa batas atas. Contoh:
-// 35 bilah damage 5, 100 damage 5, 200 damage 10, 600 damage 30,
-// 700 damage 35. Penyerang tetap ikut kena damage lawan.
+// Damage tabrakan: 5% bilah penyerang dibulatkan, minimal 1, tanpa
+// tingkatan lantai dan tanpa batas atas. Contoh: 1-29 bilah damage 1,
+// 30-49 damage 2, 50 damage 3, 100 damage 5, 600 damage 30, 700
+// damage 35. Penyerang tetap ikut kena damage lawan.
 function damageBilah(bilah) {
-  let tier = 1;
-  if (bilah >= 35) tier = 5;
-  else if (bilah >= 20) tier = 4;
-  else if (bilah >= 10) tier = 3;
-  else if (bilah >= 5) tier = 2;
-  return Math.max(tier, Math.round(bilah * 0.05));
+  return Math.max(1, Math.round(bilah * 0.05));
 }
 
 // Ukuran bola mengikuti jumlah bilah (bilah menipis = mengecil jelas),
@@ -459,7 +457,7 @@ function selesaiRonde(alasan) {
 function cekKO(p, oleh) {
   if (p.bilah > 0 || p.mati) return;
   p.mati = true;
-  // Bonus eksekusi: +3 bilah per korban ke pengeksekusinya. Kalau
+  // Bonus eksekusi: +1 bilah per korban ke pengeksekusinya. Kalau
   // pengeksekusi ikut mati di kejadian yang sama (bilah sudah <= 0 atau
   // sudah mati), tidak ada bonus dan tidak ada yang hidup lagi. Bunuh
   // diri tidak memberi bonus.
