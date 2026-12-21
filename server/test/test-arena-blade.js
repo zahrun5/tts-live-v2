@@ -656,6 +656,22 @@ test('rekor kemenangan: juara +1, tersimpan persisten, payload 5 teratas', () =>
   game.init();
 });
 
+test('reset rekor menang: backup bertanggal dibuat, rekor kosong di memori+file', () => {
+  const file = process.env.ARENA_BLADE_REKOR_FILE;
+  const sebelum = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.ok(Object.keys(sebelum).length > 0, 'ada data rekor sebelum reset');
+  const hasil = game.resetRekorMenang();
+  assert.equal(hasil.jumlahSebelumnya, Object.keys(sebelum).length);
+  assert.match(hasil.backup, /\.bak-\d{8}-\d{6}(-\d+)?$/, 'nama backup bertanggal');
+  const backupPath = path.join(path.dirname(file), hasil.backup);
+  assert.deepEqual(JSON.parse(fs.readFileSync(backupPath, 'utf8')), sebelum,
+    'isi backup sama dengan data sebelum reset');
+  assert.deepEqual(game._rekorTeratas(), [], 'rekor teratas kosong sesudah reset');
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')), {}, 'file rekor kosong');
+  assert.deepEqual(game.buildStatePayload().rekorMenang, [], 'payload overlay langsung kosong');
+  fs.unlinkSync(backupPath);
+});
+
 test('overlay: panel rekor menang kanan atas transparan, soal dibesarkan', () => {
   const html = fs.readFileSync(
     path.join(__dirname, '..', 'public', 'arena-blade', 'index.html'), 'utf8');

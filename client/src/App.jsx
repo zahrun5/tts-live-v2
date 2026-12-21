@@ -391,6 +391,18 @@ function Dashboard() {
     }
   };
 
+  const resetRekorMenang = async () => {
+    if (!window.confirm('Yakin ingin mereset Rekor Menang Arena Blade (panel kanan atas arena) jadi kosong? Ini beda dari Reset Skor poin. Data lama di-backup server sebelum dikosongkan.')) return;
+    setStatusMsg({ text: 'Mereset rekor menang...', type: 'info' });
+    try {
+      await axios.post('/api/sys/game/reset-rekor-menang');
+      setStatusMsg({ text: 'Rekor menang berhasil direset!', type: 'success' });
+      setTimeout(() => setStatusMsg({text:'', type:''}), 2000);
+    } catch (err) {
+      setStatusMsg({ text: err.response?.data?.error || 'Gagal mereset rekor menang', type: 'error' });
+    }
+  };
+
   const skipRound = async () => {
     setStatusMsg({ text: 'Memuat soal baru...', type: 'info' });
     try {
@@ -615,7 +627,11 @@ function Dashboard() {
                 <button onClick={resetLeaderboard} className="min-h-[48px] rounded-xl border border-gray-600 px-3 py-2.5 text-sm font-medium text-gray-100 transition hover:border-red-400 hover:text-red-300">
                   Reset Skor
                 </button>
+                <button onClick={resetRekorMenang} title="Kosongkan panel Rekor Menang Arena Blade (bukan skor poin)" className="col-span-2 min-h-[48px] rounded-xl border border-amber-600/60 px-3 py-2.5 text-sm font-medium text-amber-200 transition hover:border-red-400 hover:text-red-300">
+                  👑 Reset Rekor Menang
+                </button>
               </div>
+              <p className="mt-2 text-xs text-gray-400">Reset Skor mengosongkan poin pemain. Reset Rekor Menang mengosongkan panel juara ronde Arena Blade; data lama di-backup server dulu.</p>
             </section>
 
             <section className="rounded-2xl border border-gray-700 bg-[#1f2937] p-5">

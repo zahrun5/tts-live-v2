@@ -367,6 +367,39 @@ const listen = (app) => new Promise(r => { const s = http.createServer(app); s.l
   const res2 = await ac.handleGoogleProfile({ googleId: 'g-baru', email: 'ab@x.com', name: 'x' });
   ok(res2.user.username.length >= 3, 'username dari email pendek tetap >= 3 karakter (' + res2.user.username + ')');
 
+  // ───────────────── reset rekor menang (dashboard) ─────────────────
+  console.log('\n[reset rekor menang]');
+  {
+    const direset = [];
+    const roomPalsu = (nama) => ({
+      resetRekorMenang: () => { direset.push(nama); return { ok: true, backup: 'rekor-menang.json.bak-20261221-000000', jumlahSebelumnya: 3 }; },
+      resetLeaderboard: () => { direset.push(nama + ':skor'); }
+    });
+    stub('../models/User', {});
+    stub('../models/Subscription', {});
+    stub('../services/tiktokManager', { getStatus: () => false });
+    stub('../services/youtubeManager', { getStatus: () => false });
+    stub('../services/roomManager', { getRoom: async (u) => roomPalsu(u) });
+    delete require.cache[require.resolve('../routes/api')];
+    const express = require('express');
+    const jwt = require('jsonwebtoken');
+    const { JWT_SECRET } = require('../config');
+    const app = express();
+    app.use(express.json());
+    app.use('/api/sys', require('../routes/api'));
+    const srv = await listen(app);
+    let r = await request(srv, 'POST', '/api/sys/game/reset-rekor-menang', {});
+    ok(r.status === 401, 'reset rekor tanpa token -> 401 ditolak');
+    r = await request(srv, 'POST', '/api/sys/game/reset-rekor-menang', {}, { Authorization: 'Bearer token-palsu' });
+    ok(r.status === 401, 'reset rekor token palsu -> 401 ditolak');
+    ok(direset.length === 0, 'tanpa otorisasi tidak ada room yang direset');
+    const token = jwt.sign({ id: 'u1', username: 'pemilik' }, JWT_SECRET);
+    r = await request(srv, 'POST', '/api/sys/game/reset-rekor-menang', {}, { Authorization: 'Bearer ' + token });
+    ok(r.status === 200 && r.json.backup.includes('.bak-'), 'pemilik room bisa reset, backup dilaporkan');
+    ok(direset.length === 1 && direset[0] === 'pemilik', 'hanya room pemilik token yang direset, room lain tidak tersentuh');
+    srv.close();
+  }
+
   console.log(`\n${pass} lulus, ${fail} gagal`);
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error('TEST CRASH:', e); process.exit(1); });

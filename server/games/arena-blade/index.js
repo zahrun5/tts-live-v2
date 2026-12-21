@@ -139,6 +139,33 @@ function catatKemenangan(nama) {
   }
   simpanRekor();
 }
+// Reset rekor menang dari dashboard pemilik room: data lama di-backup
+// dulu ke berkas bertanggal di folder yang sama, baru dikosongkan di
+// memori + file, jadi panel overlay langsung kosong tanpa restart dan
+// data lama masih bisa dikembalikan manual kalau berubah pikiran.
+function resetRekorMenang() {
+  const lama = { ...muatRekor() };
+  const kini = new Date();
+  const cap = kini.getFullYear()
+    + String(kini.getMonth() + 1).padStart(2, '0')
+    + String(kini.getDate()).padStart(2, '0')
+    + '-' + String(kini.getHours()).padStart(2, '0')
+    + String(kini.getMinutes()).padStart(2, '0')
+    + String(kini.getSeconds()).padStart(2, '0');
+  let backup = REKOR_FILE + '.bak-' + cap;
+  for (let i = 2; fs.existsSync(backup); i++) backup = REKOR_FILE + '.bak-' + cap + '-' + i;
+  fs.writeFileSync(backup, JSON.stringify(lama), 'utf8');
+  rekorMenang = {};
+  try {
+    const tmp = REKOR_FILE + '.tmp';
+    fs.writeFileSync(tmp, '{}', 'utf8');
+    fs.renameSync(tmp, REKOR_FILE);
+  } catch (e) {
+    rekorMenang = lama; // gagal kosongkan file: jangan pura-pura berhasil
+    throw e;
+  }
+  return { backup: path.basename(backup), jumlahSebelumnya: Object.keys(lama).length };
+}
 function rekorTeratas() {
   return Object.entries(muatRekor())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -749,6 +776,7 @@ module.exports = {
   _cekRonde: cekRonde,
   _cekKO: cekKO,
   _pemainUntukTest: () => state.players,
+  resetRekorMenang,
   _rekorTeratas: rekorTeratas,
   _damageBilah: damageBilah,
   _pengaliCepat: pengaliCepat

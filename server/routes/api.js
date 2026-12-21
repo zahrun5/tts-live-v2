@@ -218,6 +218,16 @@ router.post('/game/reset-leaderboard', auth, wrap(async (req, res) => {
   res.json({ message: 'Leaderboard direset' });
 }));
 
+// Reset Rekor Menang Arena Blade (panel kanan atas arena), beda dari
+// Reset Skor poin. Auth sama, hanya room milik user yang login; data
+// lama di-backup server sebelum dikosongkan.
+router.post('/game/reset-rekor-menang', auth, wrap(async (req, res) => {
+  const room = await roomManager.getRoom(req.user.username);
+  const result = room.resetRekorMenang();
+  if (!result.ok) return res.status(400).json({ error: result.error });
+  res.json({ message: 'Rekor menang direset', backup: result.backup, jumlahSebelumnya: result.jumlahSebelumnya });
+}));
+
 // Komentar palsu lewat jalur yang SAMA dengan chat TikTok asli
 // (bubble -> vote -> parse -> validasi -> skor), buat ngetes tanpa live.
 router.post('/game/test-comment', auth, wrap(async (req, res) => {

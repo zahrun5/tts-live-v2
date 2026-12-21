@@ -527,6 +527,22 @@ class Room {
     this.emit('leaderboard:update', this.buildLeaderboardPayload()); this.emit('scores:update', this.buildFullScorePayload());
   }
 
+  // Reset Rekor Menang Arena Blade room ini saja (beda dari Reset Skor
+  // poin di atas). Modul arena mem-backup data lama sebelum mengosongkan;
+  // kalau arena sedang aktif, state disiarkan ulang supaya panel rekor
+  // di overlay langsung kosong tanpa restart/refresh.
+  resetRekorMenang() {
+    const arena = this.games && this.games['arena-blade'];
+    if (!arena || typeof arena.resetRekorMenang !== 'function') {
+      return { ok: false, error: 'Game Arena Blade tidak tersedia di room ini' };
+    }
+    const hasil = arena.resetRekorMenang();
+    if (this.activeGameId === 'arena-blade' && this.activeGame) {
+      this.emit('update', this.activeGame.buildStatePayload());
+    }
+    return { ok: true, ...hasil };
+  }
+
   // ---------- statistik & papan hasil ronde ----------
 
   resetRoundStats() {
