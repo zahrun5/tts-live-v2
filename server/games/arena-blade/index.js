@@ -282,12 +282,12 @@ function posisiSpawn() {
   return best;
 }
 
-function buatPemain(nama, profileUrl) {
+function buatPemain(nama, profileUrl, kunci) {
   const pos = posisiSpawn();
   const sudut = Math.random() * Math.PI * 2;
   const cepat = 9 + Math.random() * 6; // satuan/detik, dikencangkan dari 7-12
   return {
-    nama, profileUrl: profileUrl || '', bilah: BILAH_AWAL,
+    nama, kunci: kunci || nama, profileUrl: profileUrl || '', bilah: BILAH_AWAL,
     x: pos.x, y: pos.y, vx: Math.cos(sudut) * cepat, vy: Math.sin(sudut) * cepat,
     cdUntil: 0, mati: false, joinedAt: Date.now()
   };
@@ -296,7 +296,7 @@ function buatPemain(nama, profileUrl) {
 // Hidup lagi sesudah mati: persis pendatang baru (posisi spawn baru,
 // kecepatan baru, bilah mulai BILAH_AWAL), foto profil tetap.
 function hidupLagi(p, profileUrl) {
-  const segar = buatPemain(p.nama, profileUrl || p.profileUrl);
+  const segar = buatPemain(p.nama, profileUrl || p.profileUrl, p.kunci);
   Object.assign(p, segar);
   return p;
 }
@@ -320,7 +320,7 @@ function tambahBilah(p, jumlah, teksPop, extraPop) {
       state.feed.splice(state.feed.indexOf(lama), 1);
       state.feed.unshift(lama);
     } else {
-      catat('pop', teksPop, { player: p.nama, jumlahPop: jumlah, ...(extraPop || {}) });
+      catat('pop', teksPop, { player: p.nama, playerKey: p.kunci || p.nama, jumlahPop: jumlah, ...(extraPop || {}) });
     }
   }
   if (damageBilah(p.bilah) > damageSebelum) {
@@ -637,7 +637,7 @@ module.exports = {
 
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { ok: false, msg: 'Arena penuh' };
-      p = buatPemain(nama, profileUrl);
+      p = buatPemain(nama, profileUrl, kunci);
       state.players.set(kunci, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena! ${BILAH_AWAL} bilah`, { player: nama });
@@ -672,7 +672,7 @@ module.exports = {
     }
     if (!p) {
       if (state.players.size >= MAKS_PEMAIN) return { handled: false, reason: 'arena-penuh' };
-      p = buatPemain(nama, profileUrl);
+      p = buatPemain(nama, profileUrl, kunci);
       state.players.set(kunci, p);
       catatPesertaBaru();
       catat('masuk', `${nama} masuk arena lewat gift! ${BILAH_AWAL} bilah`, { player: nama });
@@ -740,7 +740,12 @@ module.exports = {
       pola: state.pola,
       totalPlayers: state.players.size,
       alive: h.length,
-      players: [...state.players.values()].map((p) => ({
+      // k = kunci identitas per platform. Overlay WAJIB memakai ini,
+      // bukan nama tampil: nama sama dari TikTok dan YouTube adalah
+      // dua peserta, dan kunci nama membuat bola YouTube tertimpa
+      // bola TikTok sehingga peserta YouTube tidak kelihatan masuk.
+      players: [...state.players.entries()].map(([kunci, p]) => ({
+        k: kunci,
         n: namaPendek(p.nama),
         img: p.profileUrl || '',
         bilah: Math.max(0, p.bilah),

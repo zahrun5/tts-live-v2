@@ -784,4 +784,20 @@ test('multi stream: nama sama dari TikTok dan YouTube jadi dua bola terpisah', (
   assert.ok(r.handled);
   assert.equal(map.get('youtube:Lia').bilah, sebelumYT);
   assert.ok(map.get('tiktok:Lia').bilah > sebelumYT);
+  // Payload overlay membawa kunci identitas per platform: overlay yang
+  // mengunci bola dari nama tampil menimpa bola YouTube dengan bola
+  // TikTok bernama sama, peserta YouTube jadi tidak kelihatan masuk
+  // padahal soalnya terjawab (laporan live 2026-12-21).
+  const payload = game.buildStatePayload();
+  assert.equal(payload.players.length, 2);
+  assert.deepEqual(payload.players.map((pl) => pl.k).sort(),
+    ['tiktok:Lia', 'youtube:Lia']);
+  assert.ok(payload.players.every((pl) => pl.n === 'Lia'),
+    'nama tampil tetap bersih tanpa embel-embel platform');
+  const html = require('fs').readFileSync(
+    require('path').join(__dirname, '../public/arena-blade/index.html'), 'utf8');
+  assert.ok(html.includes('const idPemain=p=>p.k||p.n'),
+    'overlay mengunci bola dari kunci identitas, bukan nama tampil');
+  assert.ok(!html.includes('pemainCanvas.set(p.n'),
+    'overlay tidak lagi menimpa bola bernama sama');
 });

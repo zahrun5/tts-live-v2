@@ -261,11 +261,14 @@ function renderSoal(daftar){
 // TikTok jalan. Sekarang ring dan foto jadi sprite offscreen yang
 // digambar sekali lalu di-drawImage berputar; angka tengah tidak ikut
 // berputar karena digambar terpisah sesudah ring.
-const pemainCanvas=new Map(); // nama -> {x,y,tx,ty,bilah,mati,img,fase}
+// Kunci identitas per platform (p.k), BUKAN nama tampil: nama sama
+// dari TikTok dan YouTube dua peserta, bola tidak boleh tertimpa.
+const idPemain=p=>p.k||p.n;
+const pemainCanvas=new Map(); // id -> {nama,x,y,tx,ty,bilah,mati,img,fase}
 function buatPemain(p){
  let fase=0;for(const c of p.n)fase=(fase*31+c.charCodeAt(0))%628;
- const b={x:p.x,y:p.y,tx:p.x,ty:p.y,bilah:p.bilah,mati:p.mati,img:p.img||'',fase:fase/100};
- pemainCanvas.set(p.n,b);
+ const b={nama:p.n,x:p.x,y:p.y,tx:p.x,ty:p.y,bilah:p.bilah,mati:p.mati,img:p.img||'',fase:fase/100};
+ pemainCanvas.set(idPemain(p),b);
  return b;
 }
 // Buffer interpolasi posisi. Cara lama mengekstrapolasi dari snapshot
@@ -287,7 +290,7 @@ function catatSnapshot(s){
  const terakhir=snapshotPosisi[snapshotPosisi.length-1];
  if(terakhir&&t<=terakhir.t)return;
  const pos=new Map();
- for(const p of s.players)pos.set(p.n,{x:p.x,y:p.y});
+ for(const p of s.players)pos.set(idPemain(p),{x:p.x,y:p.y});
  snapshotPosisi.push({t,pos});
  while(snapshotPosisi.length>2&&snapshotPosisi[0].t<t-1000)snapshotPosisi.shift();
  const now=performance.now();
@@ -454,14 +457,14 @@ function renderKlasemen(){
  }
  const kepala=s.phase==='menunggu'?'menunggu pemain':hidup+' hidup'+(sisa?' · '+sisa:'');
  if(sisaWaktuKlasemen.textContent!==kepala)sisaWaktuKlasemen.textContent=kepala;
- const tanda=tampil.map(p=>p.n+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'')).join('|')
+ const tanda=tampil.map(p=>idPemain(p)+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'')).join('|')
   +'#'+urut.length;
  if(tanda===klasemenTanda)return;klasemenTanda=tanda;
  kosongKlasemen.style.display=tampil.length?'none':'';
  barisKlasemen.forEach((baris,i)=>{
   const p=tampil[i];
   if(!p){baris.d.style.display='none';baris.tanda='';return;}
-  const tandaBaris=p.n+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'');
+  const tandaBaris=idPemain(p)+':'+p.bilah+':'+(p.mati?1:0)+':'+(p.img||'');
   if(baris.tanda===tandaBaris&&baris.d.style.display!=='none')return;
   baris.tanda=tandaBaris;
   baris.d.style.display='';
@@ -550,12 +553,14 @@ function terimaState(s){
  catatSnapshot(s);
  const terlihat=new Set();
  for(const p of s.players){
-  terlihat.add(p.n);
-  let b=pemainCanvas.get(p.n);if(!b)b=buatPemain(p);
+  const id=idPemain(p);
+  terlihat.add(id);
+  let b=pemainCanvas.get(id);if(!b)b=buatPemain(p);
+  b.nama=p.n;
   b.tx=p.x;b.ty=p.y; // posisi terbaru buat pop; gambar pakai interpolasi
   b.bilah=p.bilah;b.mati=p.mati;if(p.img)b.img=p.img;
  }
- for(const nama of pemainCanvas.keys()){if(!terlihat.has(nama))pemainCanvas.delete(nama);}
+ for(const id of pemainCanvas.keys()){if(!terlihat.has(id))pemainCanvas.delete(id);}
  renderSoal(s.soal);
  // Tema warna + pola lantai arena berganti tiap ronde, kayak rumput
  // stadion: beda ronde beda tampilan lapangannya.
@@ -573,7 +578,7 @@ function terimaState(s){
   const baru=daftarFeed.filter(f=>f.id>feedTerakhir).reverse();
   feedTerakhir=daftarFeed[0].id;
   for(const f of baru){
-   if(f.jenis==='pop'){const b=pemainCanvas.get(f.player);const eks=f.teks.includes('eksekusi');
+   if(f.jenis==='pop'){const b=pemainCanvas.get(f.playerKey||f.player);const eks=f.teks.includes('eksekusi');
     if(b)popDi(b.tx,b.ty,f.teks,eks?'#ffd166':undefined,f.giftImg,f.player,typeof f.jumlahPop==='number'?f.jumlahPop:undefined);if(eks)bunyi('upgrade');}
    else{
     if(['benar','masuk','gift','upgrade','eliminasi','gerbang','juara','sisa-satu'].includes(f.jenis))bunyi(f.jenis==='sisa-satu'?'gerbang':f.jenis);
@@ -732,9 +737,10 @@ function gambarArena(){
  let hidup=0;for(const b of pemainCanvas.values())if(!b.mati)hidup++;
  const ukuranNama=9+3*Math.max(.7,Math.min(1,Math.sqrt(10/Math.max(10,hidup))));
  ctx.textAlign='center';ctx.textBaseline='middle';
- for(const [nama,b] of pemainCanvas){
+ for(const [id,b] of pemainCanvas){
   if(b.mati)continue;
-  const pos=posisiInterpolasi(nama,b);b.x=pos.x;b.y=pos.y;
+  const nama=b.nama||id;
+  const pos=posisiInterpolasi(id,b);b.x=pos.x;b.y=pos.y;
   const px=b.x/100*arenaW,py=b.y/100*arenaH;
   const uk=ukuran(b,hidup),dr=uk*1.6,dmg=damageBilah(b.bilah);
   // Ring berputar: sprite digambar sekali per jumlah bilah/tier.
